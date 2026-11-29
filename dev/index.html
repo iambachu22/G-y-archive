@@ -166,6 +166,7 @@ tr.chg td:first-child{box-shadow:inset 4px 0 0 #f3b400}
     <button data-tab="test">⚔️ 전투 테스트</button>
     <button data-tab="msg">💬 메신저</button>
     <button data-tab="memo">🎬 메모리얼</button>
+    <button data-tab="gift">🎁 제조 · 선물</button>
     <button data-tab="alert">📢 알림 · 선물</button>
     <button data-tab="deploy">🚀 배포</button>
     <button data-tab="set">⚙️ 설정</button>
@@ -247,6 +248,11 @@ tr.chg td:first-child{box-shadow:inset 4px 0 0 #f3b400}
       <h1>🎬 메모리얼 대사</h1><p>인연 랭크 10에 열리는 메모리얼 로비의 대사예요. <b>영상 자막 3줄</b>로 나오고, 로비에서 학생을 누르면 이 대사를 차례로 말해요. 비워 두면 인연 스토리 5화의 학생 대사를 그대로 써요.</p>
       <div class="row" style="margin-bottom:10px"><input type="text" id="memoQ" placeholder="이름으로 찾기" style="width:220px"><label class="row hint"><input type="checkbox" id="memoOnly"> 바뀐 것만</label></div>
       <div id="memoL" class="res" style="grid-template-columns:repeat(auto-fill,minmax(460px,1fr))"></div>
+    </section>
+    <section id="t-gift">
+      <h1>🎁 제조 · 선물 아이템</h1><p>제조에서 만들고 카페에서 선물하는 아이템이에요. 추가 · 삭제 · 이름 · 인연 수치 · 재료 · 좋아하는 학생을 바꿀 수 있어요. 좋아하는 학생이 받으면 인연이 <b>×2</b>, 비워 두면 「모든 학생이 좋아해요」로 나와요. 🚀 배포해야 유저에게 적용돼요.</p>
+      <div class="row" style="margin-bottom:10px"><button class="btn" id="gfAdd">＋ 새 아이템</button><button class="btn" id="gfPv">▶ 제조 화면 미리보기</button><span class="sp" style="flex:1"></span><button class="btn r" id="gfReset">전부 원래대로</button></div>
+      <div id="gfL" class="res" style="grid-template-columns:repeat(auto-fill,minmax(520px,1fr))"></div>
     </section>
     <!-- ALERT -->
     <section id="t-alert">
@@ -342,6 +348,7 @@ $('dataF').onload=function(){
       ETYPE:G.ETYPE,STAGES:G.STAGES.map(function(S){return {id:S.id,name:S.name,desc:S.desc,lv:S.lv,ap:S.ap,gold:S.gold,exp:S.exp,sexp:S.sexp,gems:S.gems,bf:S.bf,en:S.en,ev:S.ev};}),
       STORY:G.STORY.map(function(V){return {t:V.t,n:V.n,ch:V.ch.map(function(C){return {t:C.t,n:C.n,ep:C.ep.map(function(E){return {k:E.k,t:E.t,s:E.s,L:E.L||null};})};})};}),
       SPKX:G.SPKX,ver:G.ver,CSTT:G.CSTT||[],CSIDS:Object.keys(G.CST||{}).map(Number),MSGIDS:Object.keys(G.MSG||{}).map(Number),MSGBIDS:Object.keys(G.MSGB||{}).map(Number),
+      GIFTS:G.GIFTS||[],GIFT_IC:G.GIFT_IC||[],
       EVSTORY:(G.EVSTORY||[]).map(function(E){return {k:E.k,t:E.t,s:E.s,L:E.L||null,hidden:!!E.hidden};})}));
     O=JSON.parse(JSON.stringify(G.ORIG));
     $('dataF').src='about:blank';
@@ -360,7 +367,7 @@ $('dataF').src=GAME_SRC+'?data='+Date.now();
 document.querySelectorAll('#nav [data-tab]').forEach(function(b){b.onclick=function(){
   document.querySelectorAll('#nav [data-tab]').forEach(function(x){x.classList.toggle('on',x===b);});
   document.querySelectorAll('main section').forEach(function(s){s.classList.toggle('on',s.id==='t-'+b.dataset.tab);});
-  var t=b.dataset.tab;if(t==='deploy')renderDeploy();if(t==='alert'){renderHist();loadAlerts();}if(t==='bal')renderBal();if(t==='test')renderTeam();if(t==='ai')aiProvUI();if(t==='msg')renderMsg();if(t==='memo')renderMemo();
+  var t=b.dataset.tab;if(t==='deploy')renderDeploy();if(t==='alert'){renderHist();loadAlerts();}if(t==='bal')renderBal();if(t==='test')renderTeam();if(t==='ai')aiProvUI();if(t==='msg')renderMsg();if(t==='memo')renderMemo();if(t==='gift')renderGift();
 };});
 
 /* ---------- 변경 비교 ---------- */
@@ -381,7 +388,7 @@ function setSk(id,i,f,v){
 }
 function countChanges(){
   var n=Object.keys(PT.st).length+Object.keys(PT.en).length+Object.keys(PT.stage).length+Object.keys(PT.epL).length;
-  PT.story.ch.forEach(function(C){n+=C.ep.length;});Object.keys(PT.cst).forEach(function(id){n+=Object.keys(PT.cst[id]).length;});n+=Object.keys(PT.msg).length+Object.keys(PT.msgb).length+Object.keys(PT.memo).length;return n;
+  PT.story.ch.forEach(function(C){n+=C.ep.length;});Object.keys(PT.cst).forEach(function(id){n+=Object.keys(PT.cst[id]).length;});n+=Object.keys(PT.msg).length+Object.keys(PT.msgb).length+Object.keys(PT.memo).length+(PT.gift?1:0);return n;
 }
 function updCount(){$('chgCount').textContent='변경 '+countChanges()+'개 (배포 전)';var c=cfg();$('tokSt').textContent=c.tok?'GitHub 연결됨 · '+c.repo.split('/')[1]:'GitHub 토큰 없음 → ⚙️ 설정';}
 
@@ -580,6 +587,48 @@ $('memoL').addEventListener('click',function(e){var t=e.target;
   if(t.dataset.meplay){var id=+t.dataset.meplay;preview({t:'memo',id:id},'메모리얼 미리보기 · '+(NAME[id]||''));}
 });
 
+/* ================= 제조 · 선물 ================= */
+var GIC_N={rose:'장미',choco:'초콜릿',kimbap:'삼각김밥',ball:'축구공',cap:'캡 모자',cape:'브로치',keyb:'키보드',bell:'덤벨',steth:'청진기'};
+function gfNorm(g){var m={};['gold','gg','bf'].forEach(function(k){var v=Math.max(0,Math.round(+((g.m||{})[k])||0));if(v)m[k]=v;});var o={id:g.id,n:g.n,b:+g.b||60,fav:(g.fav||[]).map(Number),m:m,c:g.c||'#8a7ff0'};if(g.ic)o.ic=g.ic;if(g.e)o.e=g.e;return o;}
+function gfOrig(){return (O.gift||[]).map(gfNorm);}
+function gfCur(){return PT.gift?PT.gift:gfOrig();}
+function gfPut(L){L=L.map(gfNorm);if(same(L,gfOrig()))delete PT.gift;else PT.gift=L;saveDraft();renderGift();}
+function gfBox(g){return g.ic==='box'||(!g.ic&&!GIC_N[g.id]);}
+function gfIcon(g){var k=g.ic||g.id;if(!gfBox(g)&&GIC_N[k])return '<span class="tag">'+GIC_N[k]+' 모양</span>';return '<span class="tag" style="background:'+esc(g.c)+'33">🎁 상자'+(g.e?' '+esc(g.e):'')+'</span>';}
+function renderGift(){
+  if(!O.gift){$('gfL').innerHTML='<p class="hint">게임 파일이 1.44.0 이상이어야 제조 아이템을 편집할 수 있어요.</p>';return;}
+  var L=gfCur(),og={};gfOrig().forEach(function(g){og[g.id]=g;});
+  var stO=D.ST.filter(function(c){return !c.npc;}).map(function(c){return [c.id,c.name];});
+  var h=L.map(function(g,i){var o=og[g.id],st=!o?'<span class="tag g">새 아이템</span>':(!same(o,g)?'<span class="tag y">수정됨</span>':'');
+    var isBox=gfBox(g),curIc=isBox?'box':(g.ic||g.id);var icSel='<select data-gf="ic"><option value="box"'+(isBox?' selected':'')+'>🎁 선물 상자 (+이모지)</option>'+D.GIFT_IC.map(function(k){return '<option value="'+k+'"'+(curIc===k?' selected':'')+'>'+(GIC_N[k]||k)+' 모양</option>';}).join('')+'</select>';
+    return '<div class="card" data-gfi="'+i+'"><div class="row"><b style="font-size:16px;flex:1">'+esc(g.n)+' <span class="hint">#'+esc(g.id)+'</span></b>'+st+gfIcon(g)+
+      '<button class="btn sm" data-gfmv="-1"'+(i?'':' disabled')+'>▲</button><button class="btn sm" data-gfmv="1"'+(i<L.length-1?'':' disabled')+'>▼</button>'+
+      (o&&!same(o,g)?'<button class="btn sm" data-gfrs="1">원래대로</button>':'')+'<button class="btn sm r" data-gfdel="1">삭제</button></div>'+
+      '<div class="row" style="margin-top:8px;flex-wrap:wrap;gap:10px"><label class="f">이름<input type="text" maxlength="20" data-gf="n" value="'+esc(g.n)+'" style="width:160px"></label>'+
+      '<label class="f">인연 +<input type="number" min="1" step="10" data-gf="b" value="'+g.b+'" style="width:80px"></label>'+
+      '<label class="f">색<input type="color" data-gf="c" value="'+esc(/^#[0-9a-fA-F]{6}$/.test(g.c)?g.c:'#8a7ff0')+'"></label>'+
+      '<label class="f">아이콘'+icSel+'</label>'+(isBox?'<label class="f">이모지<input type="text" maxlength="4" data-gf="e" value="'+esc(g.e||'')+'" style="width:60px" placeholder="🍰"></label>':'')+'</div>'+
+      '<div class="row" style="margin-top:8px;gap:10px"><span class="hint" style="width:64px">재료(1개)</span><label class="f">크레딧<input type="number" min="0" step="1000" data-gfm="gold" value="'+(g.m.gold||0)+'" style="width:100px"></label><label class="f">게이그마<input type="number" min="0" data-gfm="gg" value="'+(g.m.gg||0)+'" style="width:70px"></label><label class="f">벨레프<input type="number" min="0" data-gfm="bf" value="'+(g.m.bf||0)+'" style="width:70px"></label></div>'+
+      '<div class="row" style="margin-top:8px;flex-wrap:wrap"><span class="hint" style="width:64px">좋아하는 학생</span>'+(g.fav.length?g.fav.map(function(id,j){return '<span class="chip">'+esc(NAME[id]||id)+'<button data-gffr="'+j+'">✕</button></span>';}).join(''):'<span class="hint">없음 (모든 학생이 좋아해요)</span>')+
+      (g.fav.length<8?'<select data-gffa="1"><option value="">+ 학생 추가</option>'+opts(stO.filter(function(x){return g.fav.indexOf(x[0])<0;}),'')+'</select>':'')+'</div></div>';}).join('');
+  $('gfL').innerHTML=h||'<p class="hint">아이템이 하나도 없어요. 최소 1개는 있어야 해요.</p>';
+}
+$('gfL').addEventListener('change',function(e){var t=e.target,card=t.closest('[data-gfi]');if(!card)return;var L=JSON.parse(JSON.stringify(gfCur())),g=L[+card.dataset.gfi];
+  if(t.dataset.gf){var f=t.dataset.gf,v=t.value;if(f==='n'){v=v.trim();if(!v){toast('이름을 비울 수 없어요');renderGift();return;}}if(f==='b')v=Math.max(1,Math.round(+v||60));if(f==='ic'){if(v==='box'&&!GIC_N[g.id])delete g.ic;else if(v===g.id)delete g.ic;else g.ic=v;}else if(f==='e'){if(v)g.e=v;else delete g.e;}else g[f]=v;}
+  else if(t.dataset.gfm){g.m=g.m||{};g.m[t.dataset.gfm]=Math.max(0,Math.round(+t.value||0));}
+  else if(t.dataset.gffa){if(!t.value)return;g.fav.push(+t.value);}
+  gfPut(L);});
+$('gfL').addEventListener('click',function(e){var t=e.target,card=t.closest('[data-gfi]');if(!card)return;var i=+card.dataset.gfi,L=JSON.parse(JSON.stringify(gfCur()));
+  if(t.dataset.gffr!=null){L[i].fav.splice(+t.dataset.gffr,1);gfPut(L);}
+  else if(t.dataset.gfdel){if(L.length<=1){toast('최소 1개는 있어야 해요');return;}if(!confirm('「'+L[i].n+'」을(를) 제조 목록에서 뺄까요?\n(이미 가지고 있는 유저의 아이템은 안 보이게 돼요)'))return;L.splice(i,1);gfPut(L);}
+  else if(t.dataset.gfrs){var o=gfOrig().filter(function(x){return x.id===L[i].id;})[0];if(o){L[i]=o;gfPut(L);}}
+  else if(t.dataset.gfmv){var j=i+(+t.dataset.gfmv);if(j<0||j>=L.length)return;var x=L[i];L[i]=L[j];L[j]=x;gfPut(L);}
+});
+$('gfAdd').onclick=function(){var n=prompt('새 아이템 이름','딸기 케이크');if(!n||!n.trim())return;var L=JSON.parse(JSON.stringify(gfCur())),k=1;while(L.some(function(g){return g.id==='item'+k;}))k++;
+  L.push({id:'item'+k,n:n.trim().slice(0,20),b:100,fav:[],m:{gold:8000,gg:2},c:'#ff8fb1',e:'🎁'});gfPut(L);setTimeout(function(){var c=$('gfL').lastElementChild;if(c)c.scrollIntoView({behavior:'smooth'});},50);};
+$('gfReset').onclick=function(){if(!PT.gift){toast('바뀐 게 없어요');return;}if(!confirm('제조 아이템을 모두 원래대로 돌릴까요?'))return;delete PT.gift;saveDraft();renderGift();};
+$('gfPv').onclick=function(){preview({t:'craft'},'제조 화면 미리보기');};
+
 /* ================= 미리보기 ================= */
 var PVCMD=null;
 function buildPatch(){var p=JSON.parse(JSON.stringify(PT));p.story.ch=p.story.ch.filter(function(C){return C.ep.length;});return p;}
@@ -755,6 +804,7 @@ function sumHTML(p){
   Object.keys(p.epL||{}).forEach(function(k){var E=origEp(k);L.push('스토리 수정 <b>'+esc(E?E.t:k)+'</b>');});
   Object.keys(p.cst||{}).forEach(function(id){Object.keys(p.cst[id]).forEach(function(i){L.push('인연 스토리 수정 <b>'+esc(NAME[id]||id)+' '+(+i+1)+'화</b>');});});
   Object.keys(p.memo||{}).forEach(function(id){L.push('메모리얼 대사 <b>'+esc(NAME[id]||id)+'</b>');});
+  if(Array.isArray(p.gift)&&p.gift.length){var og={};(O.gift||[]).forEach(function(g){og[g.id]=g;});var ng={};p.gift.forEach(function(g){ng[g.id]=1;var o=og[g.id];if(!o)L.push('제조 아이템 추가 <b>'+esc(g.n)+'</b>');else if(!same(o,g))L.push('제조 아이템 수정 <b>'+esc(g.n)+'</b>');});(O.gift||[]).forEach(function(g){if(!ng[g.id])L.push('제조 아이템 삭제 <b>'+esc(g.n)+'</b>');});}
   Object.keys(p.msg||{}).forEach(function(id){L.push('메신저(일상) <b>'+esc(NAME[id]||id)+'</b>');});Object.keys(p.msgb||{}).forEach(function(id){L.push('메신저(인연 초대) <b>'+esc(NAME[id]||id)+'</b>');});
   ((p.story&&p.story.ch)||[]).forEach(function(C){C.ep.forEach(function(E){L.push('외전 <b>'+esc((C.n||C.t)+' · '+E.t)+'</b> ('+(E.L||[]).length+'줄)');});});
   return L.length?'<ul class="chgl">'+L.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>':'<p class="hint">변경 없음 (원래 게임 그대로)</p>';
@@ -1069,7 +1119,7 @@ $('sFbPush').onclick=function(){
   }).catch(function(e){$('sFbMsg').textContent='❌ '+e.message;});
 };
 
-function renderAll(){renderEpList();renderEpEdit();if($('t-msg').classList.contains('on'))renderMsg();if($('t-memo').classList.contains('on'))renderMemo();if($('t-bal').classList.contains('on'))renderBal();if($('t-deploy').classList.contains('on'))renderDeploy();updCount();}
+function renderAll(){if($('t-gift').classList.contains('on'))renderGift();renderEpList();renderEpEdit();if($('t-msg').classList.contains('on'))renderMsg();if($('t-memo').classList.contains('on'))renderMemo();if($('t-bal').classList.contains('on'))renderBal();if($('t-deploy').classList.contains('on'))renderDeploy();updCount();}
 function initAll(){
   // 패치 대상이 없어진 값 정리
   Object.keys(PT.st).forEach(function(id){if(!O.st[id])delete PT.st[id];});Object.keys(PT.en).forEach(function(k){if(!O.en[k])delete PT.en[k];});
