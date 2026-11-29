@@ -124,7 +124,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--gold);outl
 .ev.on{opacity:1}
 .ev b{font-family:var(--f-ui);font-size:38px;line-height:1.1;font-weight:400;text-shadow:0 2px 8px rgba(0,0,0,.5)}
 .ev span{font-size:22px;color:#e8f3ff}
-.ev0{background:linear-gradient(135deg,#ff5a2e,#5a1020)}
+.ev0{background:linear-gradient(135deg,#ff5a2e,#5a1020)}.ev4{background:linear-gradient(135deg,#3d5a8a,#c0392b)}
+.evp-sw{display:flex;gap:10px;margin-bottom:18px}.evp-sw button{flex:1;position:relative;padding:12px 8px;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;font:400 22px var(--f-ui);border:2px solid rgba(255,255,255,.35)}.evp-sw button.on{background:#fff;color:#1c2d4f}.evp-sw i{position:absolute;top:-12px;right:-6px;background:#ff3b5c;color:#fff;font:900 16px var(--f-body);font-style:normal;padding:2px 8px;border-radius:10px}
+.evp-hero.two .pt{width:96px;height:96px;margin-right:-26px}.evp-hero.two .pt+.pt{margin-right:12px}
 .ev1{background:linear-gradient(135deg,#ff7aa5,#7a4bd6)}
 .ev2{background:linear-gradient(135deg,#22b8e8,#2a58c8)}
 .ev3{background:linear-gradient(135deg,#ffb34a,#e8506a)}
@@ -1446,7 +1448,7 @@ body.calm #brkfx .bk-burst,body.calm #brkfx .bk-tri{display:none}
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.40.0</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.41.0</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -2138,7 +2140,7 @@ function clock(){var d=new Date(),h=d.getHours(),m=d.getMinutes();$('clock').tex
 clock();setInterval(clock,20000);
 
 /* events carousel */
-var EV=[['푸드gang city','이벤트 · 유일한 생존자','ev0'],['상시 모집 오픈','승빈 · 현준 · 수현&현수','ev1'],['시즌 패스','종료까지 D-31','ev2'],['토너먼트','참가 접수 중','ev3']];
+var EV=[['어깨빵 사건의 진실','신규 이벤트 · 주호 vs 유준','ev4'],['푸드gang city','이벤트 · 유일한 생존자','ev0'],['상시 모집 오픈','승빈 · 현준 · 수현&현수','ev1'],['시즌 패스','종료까지 D-31','ev2'],['토너먼트','참가 접수 중','ev3']];
 var evi=0;
 $('events').innerHTML=EV.map(function(e,i){return '<div class="ev '+e[2]+(i===0?' on':'')+'"><b>'+e[0]+'</b><span>'+e[1]+'</span></div>';}).join('');
 $('evdots').innerHTML=EV.map(function(e,i){return '<i'+(i===0?' class="on"':'')+'></i>';}).join('');
@@ -2159,7 +2161,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.40.0',UPD=null;
+var GAME_VER='1.41.0',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -2523,9 +2525,9 @@ function storyEnd(){
     return;
   }
   if(key.indexOf('ev:')===0){
-    var EE=evEp(key),ev=evS(),efirst=!ev.st[key],et='';
+    var EE=evEp(key),ev=evS(EE.e||1),efirst=!ev.st[key],et='';EVID=EE.e||1;
     if(efirst){ev.st[key]=1;if(key==='ev:h')save.hsbSecret=1;if(EE.rew.can)ev.c+=EE.rew.can;var rr=Object.assign({},EE.rew);delete rr.can;et=giveRew(rr);persist();}
-    fade(function(){EVT='story';go('event');if(efirst)openModal('이벤트 스토리 보상','<p><b>'+EE.t+'</b> 완료!</p>'+(key==='ev:h'?'<p style="font-size:30px;font-weight:900;color:#c0392b">HSB가 새 스킬 「생존자의 비결」을 배웠어요!</p>':'')+'<div class="chips">'+(EE.rew.can?'<span class="chip2 evc">'+I_CAN+'통조림 '+EE.rew.can+'</span>':'')+rewChips(EE.rew)+(EE.rew.stu?'<span class="chip2">'+byId(EE.rew.stu).name+'</span>':'')+'</div>');});
+    fade(function(){EVT='story';go('event');if(efirst)openModal('이벤트 스토리 보상','<p><b>'+EE.t+'</b> 완료!</p>'+(key==='ev:h'?'<p style="font-size:30px;font-weight:900;color:#c0392b">HSB가 새 스킬 「생존자의 비결」을 배웠어요!</p>':'')+'<div class="chips">'+(EE.rew.can?'<span class="chip2 evc">'+evCurI(EE.e||1)+evCurN(EE.e||1)+' '+EE.rew.can+'</span>':'')+rewChips(EE.rew)+(EE.rew.stu?'<span class="chip2">'+byId(EE.rew.stu).name+'</span>':'')+'</div>');});
     return;
   }
   if(key==='ep1'){
@@ -3071,6 +3073,8 @@ var ETYPE={drone:{n:'경비 드론',hp:240,atk:18,cd:1500,c:'#6fb4f0',at:'normal
  fzchick:{n:'양념치킨 좀비',hp:600,atk:52,cd:1200,c:'#d8452c',at:'pen',df:'light'},fztteok:{n:'떡볶이 덩굴',hp:900,atk:48,cd:1700,c:'#ff5a4a',at:'exp',df:'spec'},
  zero:{n:'관리 프로그램 ZERO',hp:12500,atk:98,cd:1300,c:'#3affc8',at:'mys',df:'spec',boss:1},
  hsb:{n:'의문의 생존자 HSB',hp:7600,atk:50,cd:1300,c:'#7a8aa8',at:'unk',df:'unk',boss:1},
+ jfan:{n:'주호 팬클럽 응원단',hp:850,atk:46,cd:1500,c:'#ffb84d',at:'pen',df:'heavy'},ydrone:{n:'유준파 해킹 드론',hp:650,atk:54,cd:1300,c:'#4dd2ff',at:'mys',df:'light'},mop:{n:'왁스 청소 로봇',hp:950,atk:50,cd:1700,c:'#9fe0c8',at:'exp',df:'elas'},
+ juhoB:{n:'자존심 센 영웅 주호',hp:5200,atk:70,cd:1500,c:'#ffd34d',at:'pen',df:'heavy',boss:1},yujunB:{n:'철벽 보안 유준',hp:6000,atk:74,cd:1400,c:'#4dd2ff',at:'mys',df:'spec',boss:1},mopboss:{n:'폭주 청소 로봇 MOP-3',hp:7800,atk:80,cd:1400,c:'#38c9a0',at:'exp',df:'elas',boss:1},
  fzboss:{n:'마라 대왕',hp:7000,atk:78,cd:1400,c:'#e0281e',at:'exp',df:'heavy',boss:1},
  hero:{n:'영웅 시절 주호',hp:9000,atk:96,cd:1500,c:'#ffd34d',at:'pen',df:'heavy',boss:1},
  horse:{n:'노예동마와 현수',hp:7200,atk:78,cd:1500,c:'#ff9a3c',at:'exp',df:'heavy',boss:1},
@@ -3095,6 +3099,9 @@ var BOSS={
  hero:{n:'영웅 시절 주호',sub:'시계탑 최상층 · 전설로 남은 영웅',L:['주호: 그때 나는… 이 학원의 영웅이었지.','주호: 브이. 영웅은 절대 지지 않아.'],rage:'주호: 영웅은 쓰러지지 않는다!',art:function(){return heroSVG(0);}},
  zero:{n:'관리 프로그램 ZERO',sub:'학원 서버실 · 첫 번째 관리 프로그램',L:['ZERO: 침입자 확인. 오류를 제거한다.','ZERO: 완벽한 학원에 너희는 필요 없다.'],rage:'ZERO: 방화벽 전개. 강제 종료 가속.',art:function(){return zeroSVG(0);}},
  hsb:{n:'의문의 생존자 코드네임 HSB',sub:'멸망한 도시의 또 다른 생존자',L:['HSB: ……왔네.','HSB: 살아남을 수 있는지, 확인해 볼게.'],rage:'HSB: ……이제 진심이다.',art:function(){return hsbSVG(0);}},
+ juhoB:{n:'자존심 센 영웅 주호',sub:'어깨빵 사건 · 피해자(라고 주장하는 쪽)',L:['주호: 브이. 영웅은 먼저 사과하지 않아.','주호: 대답이 듣고 싶으면… 나를 이겨 봐!'],rage:'주호: 영웅의 자존심은 꺾이지 않아!',art:function(){return charSVG(byId(25));}},
+ yujunB:{n:'철벽 보안 유준',sub:'어깨빵 사건 · 피해자(라고 주장하는 다른 쪽)',L:['유준: 접근 권한이 없어요, 선생님.','유준: 그 영상은… 절대 못 보여 드려요!'],rage:'유준: 보안 등급 최대! 방화벽 전개!',art:function(){return charSVG(byId(26));}},
+ mopboss:{n:'폭주 청소 로봇 MOP-3',sub:'어깨빵 사건의 진짜 범인',L:['MOP-3: 삐빅. 복도 광택도 120%. 아직 부족함.','MOP-3: 모든 바닥을… 반짝반짝하게…!'],rage:'MOP-3: 왁스 최대 분사! 미끄러져라!',art:function(){return enemySVG('mopboss');}},
  fzboss:{n:'마라 대왕',sub:'멸망한 푸드gang city · 냄비 왕좌의 주인',L:['마라 대왕: 국물이 딱 좋게 졸았다.','마라 대왕: 너희 혀도 얼얼하게 만들어 주마!'],rage:'마라 대왕: 국물 리필! 화력 최대!',art:function(){return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">'+enemySVG('fzboss').replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</svg>';}},
  rider:{n:'말타는 승마',sub:'되살아난 기계 공장 · 질주하는 프린세스',L:['승마: 비켜! 공주님 지나가신다!','승마: 이 말은 아무도 못 멈춰. 나도 못 멈춰!'],rage:'승마: 티아라 풀파워! 전속력 질주!',art:function(){return riderSVG(0);}},
  horse:{n:'노예동마와 현수',sub:'흐꾸흐꾸 체육관 · 인간 기마대',L:['현수: 이랴! 동마야, 달려!','동마: …무거워. 근데 달린다.'],rage:'현수: 전속력 돌진이다! 이랴아아!',art:function(){return horseSVG(0);}},
@@ -3167,7 +3174,13 @@ var STAGES=[
  {id:'12-2',name:'거울의 방',desc:'지금까지 쓰러뜨린 적들이 거울 속에서 다시 걸어 나옵니다.',lv:66,ap:36,gold:402000,exp:2390,sexp:1830,gems:320,en:['mirror','shade','bellt','shade'],z:11,zp:1,sx:56,bf:3},
  {id:'12-3',name:'잊힌 교실',desc:'아무도 기억하지 못하는 교실. 그림자 학생들이 자리에 앉아 있습니다.',lv:68,ap:36,gold:414000,exp:2430,sexp:1860,gems:320,en:['shade','shade','shade','whistle'],z:11,zp:2,sx:57},
  {id:'12-4',name:'마지막 문',desc:'문 너머에서 익숙한 목소리가 들립니다. 모든 그림자가 길을 막습니다.',lv:69,ap:36,gold:426000,exp:2470,sexp:1890,gems:320,en:['shade','cloudgol','diver','shade'],z:11,zp:3,sx:58,bf:3},
- {id:'12-5',name:'그림자 선생',desc:'회랑 끝, 선생님과 똑같이 생긴 그림자가 기다리고 있습니다.',lv:70,ap:42,gold:518000,exp:2760,sexp:2120,gems:2100,en:['shade','shade','shadowt'],z:11,zp:4,sx:59,bf:12}
+ {id:'12-5',name:'그림자 선생',desc:'회랑 끝, 선생님과 똑같이 생긴 그림자가 기다리고 있습니다.',lv:70,ap:42,gold:518000,exp:2760,sexp:2120,gems:2100,en:['shade','shade','shadowt'],z:11,zp:4,sx:59,bf:12},
+ {id:'EV2-1',name:'웅성거리는 복도',desc:'「어깨빵 사건」 이후 복도가 두 패로 갈라졌습니다. 흥분한 응원단과 드론이 길을 막아요.',lv:25,ap:10,gold:14000,exp:320,sexp:280,gems:100,en:['jfan','ydrone','jfan'],ev:2,sx:10,can:35},
+ {id:'EV2-2',name:'주호 팬클럽 집회',desc:'「영웅에게 사과하라!」 주호 팬클럽이 복도 한가운데서 집회를 열었습니다.',lv:35,ap:12,gold:18000,exp:400,sexp:340,gems:100,en:['jfan','jfan','jfan','ydrone'],ev:2,sx:14,can:45},
+ {id:'EV2-3',name:'자존심 센 영웅',desc:'증언을 거부한 주호가 직접 결투를 신청합니다. 이기면 이야기해 준대요. (제한 시간 90초)',lv:45,ap:14,gold:24000,exp:480,sexp:400,gems:120,en:['jfan','jfan','juhoB'],ev:2,sx:18,can:55,bf:2},
+ {id:'EV2-4',name:'방화벽 복도',desc:'유준파 드론이 CCTV실로 가는 길을 봉쇄했습니다. 바닥이 이상하게 미끄러워요.',lv:52,ap:16,gold:28000,exp:560,sexp:460,gems:120,en:['ydrone','ydrone','mop','ydrone'],ev:2,sx:22,can:65},
+ {id:'EV2-5',name:'철벽 보안 유준',desc:'지워진 영상을 지키려는 유준이 보안 드론을 총동원합니다. (제한 시간 90초)',lv:60,ap:18,gold:34000,exp:660,sexp:540,gems:150,en:['ydrone','mop','yujunB'],ev:2,sx:26,can:80,bf:2},
+ {id:'EV2-6',name:'폭주 청소 로봇 MOP-3',desc:'사건의 진짜 범인! 복도를 끝없이 왁스칠하는 청소 로봇을 멈추세요. (제한 시간 90초)',lv:70,ap:20,gold:46000,exp:820,sexp:660,gems:200,en:['mop','mop','mopboss'],ev:2,sx:30,can:100,bf:3}
 ];
 var ZONES=['제1구역 · 저파르 학원 외곽','제2구역 · 이면 학원 지하','제3구역 · 의무실 연구동','제4구역 · 가루르 학원 축제장','제5구역 · 흐꾸흐꾸 체육관','제6구역 · 시계탑','제7구역 · 되살아난 기계 공장','제8구역 · 종지기의 심장','제9구역 · 학원 서버실','제10구역 · 심해 연구소','제11구역 · 무너진 하늘 정원','제12구역 · 최후의 회랑'];
 var HFR=[99,100,2,9,6,10,11,12,13,14,15,16,18,19,24,25,26,27,28,3,5,20,22,23];
@@ -3312,6 +3325,8 @@ function enemySVG(k){
   if(k==='hsb')return hsbSVG(1);
   if(k==='zero')return zeroSVG(0);
   if(k==='hero')return heroSVG(1);
+  if(k==='juhoB')return charSVG(byId(25),1);
+  if(k==='yujunB')return charSVG(byId(26),1);
   if(k==='duoboss')return charSVG(Object.assign({},byId(10),{boss:1}),1);
   if(k==='medboss')return cubeSVG(1);
   var X={
@@ -3329,6 +3344,10 @@ function enemySVG(k){
    gymboss:'<rect x="20" y="22" width="60" height="58" rx="14" fill="#ff8a5c" stroke="#fff" stroke-width="5"/><rect x="20" y="30" width="60" height="10" fill="#fff"/><rect x="30" y="48" width="40" height="14" rx="7" fill="#10315e"/><circle cx="40" cy="55" r="4" fill="#ff2a2a"/><circle cx="60" cy="55" r="4" fill="#ff2a2a"/><path d="M50 80v8" stroke="#fff" stroke-width="3"/><rect x="44" y="86" width="16" height="8" rx="3" fill="#c3cad8"/>',
    gear:'<path d="M50 10l7 10 12-4 2 12 12 4-4 12 10 7-10 7 4 12-12 4-2 12-12-4-7 10-7-10-12 4-2-12-12-4 4-12-10-7 10-7-4-12 12-4 2-12 12 4z" fill="#c9a66b" stroke="#fff" stroke-width="4"/><circle cx="50" cy="50" r="16" fill="#10315e"/><circle cx="50" cy="50" r="7" fill="#ff5a6e"/>',
    bellt:'<path d="M50 14c-18 0-26 16-26 36v14l-8 10h68l-8-10V50c0-20-8-36-26-36z" fill="#b8a0ff" stroke="#fff" stroke-width="5"/><circle cx="50" cy="84" r="7" fill="#fff"/><circle cx="50" cy="46" r="9" fill="#10315e"/><circle cx="50" cy="46" r="4" fill="#ff5a6e"/>',
+   jfan:'<circle cx="50" cy="32" r="18" fill="#ffe0b8" stroke="#fff" stroke-width="4"/><path d="M26 92V64q0-14 24-14t24 14v28z" fill="#ffb84d" stroke="#fff" stroke-width="4"/><path d="M74 54l14-26M88 28l-6 2 4 6" stroke="#ff5a6e" stroke-width="5" fill="none" stroke-linecap="round"/><text x="50" y="80" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">JH</text><path d="M38 20q12-10 24 0" stroke="#5a3a1a" stroke-width="6" fill="none"/>',
+   ydrone:'<rect x="24" y="40" width="52" height="30" rx="8" fill="#1d3b5e" stroke="#4dd2ff" stroke-width="4"/><path d="M10 34h26M64 34h26" stroke="#4dd2ff" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="55" r="8" fill="#4dd2ff"/><text x="50" y="86" text-anchor="middle" font-size="12" font-weight="900" fill="#4dd2ff">&lt;/&gt;</text>',
+   mop:'<rect x="30" y="28" width="40" height="40" rx="10" fill="#e8fff6" stroke="#38c9a0" stroke-width="4"/><circle cx="42" cy="46" r="4" fill="#1d3b5e"/><circle cx="58" cy="46" r="4" fill="#1d3b5e"/><path d="M50 68v14" stroke="#7a8597" stroke-width="5"/><path d="M28 82h44l-6 10H34z" fill="#9fe0c8" stroke="#fff" stroke-width="3"/><path d="M14 92q36 6 72 0" stroke="#bff5e6" stroke-width="4" fill="none" opacity=".8"/>',
+   mopboss:'<rect x="18" y="14" width="64" height="56" rx="14" fill="#e8fff6" stroke="#38c9a0" stroke-width="5"/><rect x="28" y="28" width="44" height="18" rx="6" fill="#1d3b5e"/><circle cx="40" cy="37" r="5" fill="#ff4f6e"/><circle cx="60" cy="37" r="5" fill="#ff4f6e"/><path d="M34 56h32" stroke="#38c9a0" stroke-width="4"/><path d="M82 30l12-10M18 30L6 20" stroke="#38c9a0" stroke-width="5" stroke-linecap="round"/><path d="M50 70v10" stroke="#7a8597" stroke-width="6"/><path d="M14 80h72l-8 14H22z" fill="#38c9a0" stroke="#fff" stroke-width="4"/><text x="50" y="66" text-anchor="middle" font-size="9" font-weight="900" fill="#38c9a0">MOP-3</text>',
    jelly:'<path d="M18 50a32 30 0 0164 0z" fill="#9ad8ff" stroke="#fff" stroke-width="4"/><circle cx="38" cy="38" r="4" fill="#10315e"/><circle cx="62" cy="38" r="4" fill="#10315e"/><path d="M26 52q-4 20 4 36M42 52q-2 22 2 38M58 52q2 22-2 38M74 52q4 20-4 36" stroke="#cfeeff" stroke-width="5" fill="none" stroke-linecap="round"/>',
    crabbot:'<ellipse cx="50" cy="58" rx="32" ry="22" fill="#ff8a5c" stroke="#fff" stroke-width="4"/><path d="M18 46l-10-16 14 4M82 46l10-16-14 4" stroke="#ff8a5c" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="40" cy="40" r="6" fill="#fff"/><circle cx="60" cy="40" r="6" fill="#fff"/><circle cx="40" cy="40" r="3" fill="#10315e"/><circle cx="60" cy="40" r="3" fill="#10315e"/><path d="M26 78l-8 10M40 80l-4 12M60 80l4 12M74 78l8 10" stroke="#e06a3c" stroke-width="5" stroke-linecap="round"/>',
    diver:'<circle cx="50" cy="38" r="26" fill="#cfe6ff" stroke="#fff" stroke-width="5"/><circle cx="50" cy="38" r="16" fill="#1d3b78"/><circle cx="44" cy="34" r="5" fill="#7fd6ff"/><rect x="30" y="62" width="40" height="30" rx="8" fill="#3a7bd5" stroke="#fff" stroke-width="4"/><path d="M76 30v40" stroke="#ffd34d" stroke-width="6"/>',
@@ -3373,11 +3392,11 @@ function autoTeam(i){
 }
 function fitTag(c,i){var a=atkFit(c,i);return a>1.05?'<span class="fit good">유리</span>':(a<.95?'<span class="fit bad">불리</span>':'<span class="fit">보통</span>');}
 function stageModal(i){
-  var S=STAGES[i],H=S.ev?false:MM_HARD,cost=stageCost(i,H),party=formation(),done=S.ev?!!evS().cl[i]:(H?!!save.clearH[i]:!!save.clear[i]),tries=H?hTries(i):99;
+  var S=STAGES[i],H=S.ev?false:MM_HARD,cost=stageCost(i,H),party=formation(),done=S.ev?!!evS(S.ev).cl[i]:(H?!!save.clearH[i]:!!save.clear[i]),tries=H?hTries(i):99;
   var en={};S.en.forEach(function(k){en[k]=(en[k]||0)+1;});
   var enh=Object.keys(en).map(function(k){return '<div class="en"><div class="eic" style="border-color:'+DEF[ETYPE[k].df][1]+'">'+enemySVG(k)+'</div>'+ETYPE[k].n+' ×'+en[k]+'<span class="ent">'+tyBadge('a',ETYPE[k].at)+tyBadge('d',ETYPE[k].df)+(ETYPE[k].refl?'<span style="background:#d8f4ff;color:#1f7fa8;border-radius:8px;padding:0 10px;margin-left:6px;font-weight:800">반사 '+Math.round(ETYPE[k].refl*100)+'%</span>':'')+'</span></div>';}).join('');
   var bestA=ATK_K.filter(function(a){return S.en.some(function(k){return affMul(a,ETYPE[k].df)>1;});});
-  var rew=(H?'<span class="chip2 hfc">'+byId(hFrag(i)).name+' 조각 2'+(done?'':'+3')+'</span>':'')+(S.ev?'<span class="chip2 evc">'+I_CAN+'통조림 '+S.can+(done?'':' (최초 ×3)')+'</span>':'')+'<span class="chip2">크레딧 '+fmt(H?Math.round(S.gold*1.5):S.gold)+'</span><span class="chip2">교사 EXP '+S.exp+'</span><span class="chip2">학생 EXP '+S.sexp+'</span>'+(done?'':'<span class="chip2">최초 클리어 젬 '+(H?Math.round(S.gems*.5):S.gems)+'</span>');
+  var rew=(H?'<span class="chip2 hfc">'+byId(hFrag(i)).name+' 조각 2'+(done?'':'+3')+'</span>':'')+(S.ev?'<span class="chip2 evc">'+evCurI(S.ev)+evCurN(S.ev)+' '+S.can+(done?'':' (최초 ×3)')+'</span>':'')+'<span class="chip2">크레딧 '+fmt(H?Math.round(S.gold*1.5):S.gold)+'</span><span class="chip2">교사 EXP '+S.exp+'</span><span class="chip2">학생 EXP '+S.sexp+'</span>'+(done?'':'<span class="chip2">최초 클리어 젬 '+(H?Math.round(S.gems*.5):S.gems)+'</span>');
   var ph=party.map(function(c){return '<div class="pm"><div class="pt">'+charSVG(c,1)+fitTag(c,i)+'</div>'+c.name+'<br>Lv.'+slv(c)+'<div class="pmt">'+tyBadge('a',c.at)+'</div></div>';}).join('');
   var low=save.ap<cost||tries<=0;
   openModal(S.id+(H?' HARD':'')+'  '+S.name,'<div class="sdx"><div><p>'+S.desc+'</p><div class="apn">추천 Lv.'+(H?Math.min(MAXLV,S.lv+8):S.lv)+'　·　행동력 '+cost+(cost===0?' (튜토리얼)':'')+(H?'　·　오늘 남은 도전 '+tries+'/'+H_LIM:'')+'</div><h4>출현 적 <button class="cta sm ghost afbtn" data-aff>상성 정보</button></h4><div class="enl">'+enh+'</div>'+(bestA.length?'<p class="hint" style="margin:6px 0 0">유리한 공격 타입: '+bestA.map(function(a){return tyBadge('a',a);}).join(' ')+'</p>':'')+'<h4>보상</h4><div class="chips">'+rew+'</div></div>'+
@@ -3410,7 +3429,7 @@ function startBattle(i,sty){
   party.forEach(function(c,k){var s=stat(c),rr=isRear(c),pos=rr?RP[ri++]:FP[fi++];units.push({side:'p',at:c.at,df:c.df,c:c,n:c.forms?c.forms[0].n:c.name,max:s.hp,hp:s.hp,atk:Math.round(s.atk*(c.pos==='후방'?.75:1)),cd:1000,t:350+k*160,x:pos[0],y:pos[1],alive:true,exCost:s.cost,rear:rr,rage:0,rageT:0,fi:0,gd:0,scd:c.skills?skillsOf(c).map(function(q){return q.c0;}):null});});
   S.en.forEach(function(k,j){var E=ETYPE[k],hp=Math.round(E.hp*sc);units.push({side:'e',at:E.at,df:E.df,k:k,n:E.n,max:hp,hp:hp,atk:Math.round(E.atk*sa),cd:E.cd,t:600+j*220,x:ep[j][0],y:ep[j][1],alive:true});});
   B={si:i,units:units,party:party,time:60000,cost:0,auto:!!(SET.autoB&&save.tut>=TUT.length),speed:Math.min(3,Math.max(1,save.spd||1)),paused:(save.tut===4),over:false,spent:cost,iv:0,hard:H,story:!!sty};
-  if(S.en.indexOf('deepboss')>-1||S.en.indexOf('skyking')>-1||S.en.indexOf('shadowt')>-1||S.en.indexOf('necro')>-1||S.en.indexOf('rider')>-1||S.en.indexOf('fzboss')>-1||S.en.indexOf('hsb')>-1||S.en.indexOf('zero')>-1)B.time=90000;
+  if(S.en.indexOf('deepboss')>-1||S.en.indexOf('skyking')>-1||S.en.indexOf('shadowt')>-1||S.en.indexOf('necro')>-1||S.en.indexOf('rider')>-1||S.en.indexOf('fzboss')>-1||S.en.indexOf('mopboss')>-1||S.en.indexOf('hsb')>-1||S.en.indexOf('zero')>-1)B.time=90000;
   $('bt-bg').style.filter=$('bt-gl').style.filter=S.ev?'sepia(.55) saturate(1.6) hue-rotate(-28deg) brightness(.7)':'';
   go('battle');
   buildBattle();
@@ -3870,7 +3889,7 @@ function applyRewards(i,party,sweep,hard){
   var up=addExp(S.exp);
   var grow=party.map(function(c){return {c:c,r:addSExp(c,S.sexp)};});
   party.forEach(function(c){if(!c.npc)bondAdd(c.id,3,true);});
-  if(S.ev){var ev=evS(),f1=!ev.cl[i]&&!sweep,bon=party.some(function(c){return c.id===18;}),cn=Math.round(S.can*(f1?3:1)*(bon?1.3:1)),g1=0;
+  if(S.ev){var ev=evS(S.ev),f1=!ev.cl[i]&&!sweep,bn=party.filter(function(c){return S.ev===2?(c.id===25||c.id===26):c.id===18;}).length,bon=bn>0,cn=Math.round(S.can*(f1?3:1)*(1+.3*bn)),g1=0;
     ev.c+=cn;if(f1){g1=S.gems;save.gems+=g1;ev.cl[i]=1;}var gg1=2+rnd(3),bf1=(f1&&S.bf)?S.bf:0;save.gg=(save.gg||0)+gg1;save.bf=(save.bf||0)+bf1;
     persist();qadd('stage',1);
     return {S:S,first:f1,gems:g1,gg:gg1,bf:bf1,up:up,grow:grow,tb:0,lv:save.lv,frag:null,hard:false,can:cn,bon:bon};}
@@ -3916,7 +3935,7 @@ function showResult(i,info,win,sweep){
       '<div class="rs-row"><span style="width:44px;display:inline-block;color:#e0a010;font-size:34px">★</span>교사 EXP +'+S.exp+(info.up?'　<span class="lvup">Lv.'+info.lv+' 상승!</span>':'')+'</div>'+
       (info.gems?'<div class="rs-row"><span style="width:44px;display:inline-block">'+I_GEM+'</span>최초 클리어 젬 +'+info.gems+'</div>':'')+
       '<div class="rs-row"><span style="width:44px;height:44px;display:inline-block">'+I_GG+'</span>게이그마 +'+info.gg+(info.bf?'　<span style="display:inline-block;width:40px;height:40px;vertical-align:middle">'+I_BF+'</span>벨레프 +'+info.bf:'')+'</div>'+
-      (info.can?'<div class="rs-row tb2"><span style="width:44px;height:44px;display:inline-block">'+I_CAN+'</span>통조림 +'+info.can+(info.bon?' <small>(원준 보너스)</small>':'')+'</div>':'')+
+      (info.can?'<div class="rs-row tb2"><span style="width:44px;height:44px;display:inline-block">'+evCurI(info.S.ev)+'</span>'+evCurN(info.S.ev)+' +'+info.can+(info.bon?' <small>('+(info.S.ev===2?'주호·유준':'원준')+' 보너스)</small>':'')+'</div>':'')+
       (info.frag?'<div class="rs-row tb2"><div class="pt" style="width:44px;height:44px">'+charSVG(byId(info.frag.id),1)+'</div>'+byId(info.frag.id).name+' 조각 +'+info.frag.n+' (하드)</div>':'')+
       (info.tb?'<div class="rs-row tb2"><span style="width:44px;display:inline-block">'+I_GEM+'</span>튜토리얼 보상 젬 +'+fmt(info.tb)+'</div>':'')+
       (info.up?'<div class="rs-row"><span style="width:44px;display:inline-block">'+I_AP+'</span>레벨 업! 행동력 회복</div>':'')+
@@ -5464,6 +5483,67 @@ var EVSTORY=[
   'M:시험이었다고…?','c11:……그럼 저, 이제 유일한 생존자 아니네요.','M:아쉬워?','c11:아뇨. 좋아요. 삼각김밥 말고 다른 것도 먹을 수 있으니까.',
   'c11:선생님. 저 저파르 학원에 가도 돼요? 편의점 일은 주말에만 할게요.','M:환영해, 원준.',
   'N:멸망한 푸드gang city의 유일한 생존자는 새 친구가 되었고, 의문의 생존자는 모집 게시판에 이름을 남겼다.']},
+ {k:'ev:s1',e:2,t:'복도의 충돌',s:'점심시간 직후의 2층 복도. 학원을 둘로 쪼갠 「어깨빵」 한 번.',rew:{can:100,gems:100},L:[
+  'N:점심시간이 막 끝난 저파르 학원 2층 복도.','N:「쿵」 하는 소리 한 번이, 학원 전체를 둘로 갈라놓았다.','@room',
+  'wj.worry:선생님! 큰일 났어요. 복도에서 어깨빵 사건이 터졌대요.','M:어깨빵? 그냥 어깨 부딪힌 거 아니야?',
+  'wj.flat:그냥이 아니에요. 부딪힌 게 주호랑 유준이에요.','sb:둘 다 상대가 먼저 쳤다고 우기고 있어요. 지금 복도가 거의 전쟁터예요.',
+  '@gym','D:복도 한쪽에는 노란 머리띠를 맨 응원단, 반대쪽에는 노트북을 든 학생들이 진을 치고 있었다.',
+  '?주호 팬클럽:영웅에게 어깨빵이라니! 유준은 사과하라!','?유준파:CCTV 보면 다 나와! …아, CCTV 지워졌구나. 아무튼 사과하라!',
+  'jo:브이. 난 똑바로 걸어가고 있었어. 유준이 갑자기 와서 쾅 했다고.','hk:제가요? 저는 노트북 보면서 조용히 걷고 있었는데요. 주호가 날아왔어요.',
+  'jo:날아오다니! 영웅은 날지 않아. …가끔만 날아.','hk:가끔은 나네요.',
+  'M:둘 다 그만. 이 사건, 내가 맡을게. 증언부터 하나씩 들어 보자.','wj.open:선생님 탐정 모드다! 저 조수 할게요!',
+  'N:그렇게, 저파르 학원 사상 가장 사소하고 가장 시끄러운 사건의 수사가 시작되었다.']},
+ {k:'ev:s2',e:2,t:'주호의 증언',s:'영웅은 거짓말을 하지 않는다. 다만 다 말하지 않을 뿐.',need:66,rew:{can:100,gems:100},L:[
+  '@room','D:학생회실. 주호가 팔짱을 낀 채 의자에 앉아 있다. 어깨에 딸기우유 얼룩이 말라 붙어 있다.',
+  'M:주호, 그때 상황을 처음부터 말해 줄래?','jo:12시 50분. 나는 2층 복도를 걷고 있었어. 앞을 똑바로 보고. 영웅답게.',
+  'jo:그런데 유준이 옆에서 갑자기 쾅! 내 딸기우유가 날아갔어. 반도 안 마셨는데.','wj.worry:딸기우유는 억울하네요….',
+  'M:유준이 일부러 쳤다고 생각해?','jo:……일부러인지는 몰라. 근데 영웅이 먼저 사과하면 안 되잖아. 팬들이 보고 있었다고.',
+  'sb:선생님, 그런데 이상해요. 목격자들 말로는 주호가 그때 팬들한테 「브이」를 하고 있었대요.','M:팬들한테? 팬들은 어느 쪽에 있었는데?',
+  'sb:주호 뒤쪽이요.','M:……주호. 앞을 똑바로 보고 걸었다며.','jo:브, 브이.','wj.flat:브이로 대답하지 마요.',
+  'jo:아무튼! 나는 피해자야. 진실이 궁금하면 유준한테 물어봐. CCTV를 지운 것도 걔라는 소문이 있던데?','M:CCTV가 지워졌다고…?']},
+ {k:'ev:s3',e:2,t:'지워진 3초',s:'CCTV 기록에서 딱 3초가 사라졌다. 그 3초에 무슨 일이 있었을까.',need:67,rew:{can:120,gems:100},L:[
+  '@vault','D:CCTV 관리실. 모니터 속 2층 복도 영상이 12시 49분 58초에서 갑자기 50분 01초로 건너뛴다.',
+  'wj.worry:딱 3초가 없어요. 부딪히는 순간만 깔끔하게요.','M:누가 이렇게 정확하게 지울 수 있지?',
+  'sb:이 학원에서 이런 걸 할 수 있는 사람은… 한 명밖에 없죠.','D:문이 열리고, 노트북을 품에 안은 유준이 들어왔다.',
+  'hk:저 부르셨어요, 선생님?','M:유준. 혹시 CCTV에 손댄 적 있어?','hk:……제가 왜요? 저는 피해자인데요.',
+  'hk:주호가 뒷걸음질로 와서 제 노트북에 딸기우유를 쏟았어요. 키보드가 아직도 끈적거려요.','wj.flat:뒷걸음질이요? 주호는 앞을 보고 걸었다던데.',
+  'hk:팬들한테 브이 하면서 뒤로 걸었어요. 제가 봤어요. …아니, 노트북 보고 있어서 사실 잘은 못 봤어요.','M:둘 다 앞을 안 보고 있었네.',
+  'hk:아무튼 CCTV는 제가 안 지웠어요. 진짜예요. ……아마도요.','sb:「아마도」가 붙었어요, 선생님.','M:유준 쪽도 조사가 필요하겠네. 일단 주호부터 다시 만나 보자.']},
+ {k:'ev:s4',e:2,t:'흔들리는 영웅',s:'결투에서 진 영웅이, 처음으로 브이를 내렸다.',need:68,rew:{can:150,gems:120},L:[
+  '@gym','D:결투가 끝난 체육관. 주호가 바닥에 대자로 누워 천장을 보고 있다.','jo:……졌네. 영웅이.',
+  'M:이제 이야기해 줄 거지? 그때 진짜로 무슨 일이 있었는지.','jo:……응. 사실 나, 팬들한테 브이 하면서 뒤로 걸었어.',
+  'jo:그러다 발이 쭉 미끄러졌어. 진짜 얼음판처럼. 그래서 유준한테 쾅 부딪힌 거야.','wj.open:미끄러졌다고요? 복도에서요?',
+  'jo:응. 근데 영웅이 복도에서 미끄러졌다고 하면 너무 멋없잖아. 그래서… 유준이 쳤다고 했어.','M:주호.',
+  'jo:알아. 비겁했어. 유준한테 미안해. 딸기우유 쏟은 것도.','sb:그럼 범인은 주호네요? 사건 끝?',
+  'jo:잠깐. 나만 미끄러진 게 아니야. 부딪히기 직전에, 유준도 같이 미끄러지는 걸 봤어.','M:둘 다 미끄러졌다고?',
+  'jo:그리고 그때 바닥이… 이상하게 반짝반짝했어. 거울처럼.','M:……그 3초짜리 영상을 꼭 봐야겠어.']},
+ {k:'ev:s5',e:2,t:'해커의 비밀',s:'지워진 영상을 지키는 철벽 보안. 그 안에 숨긴 유준의 비밀.',need:70,rew:{can:150,gems:120},L:[
+  '@vault','D:보안 드론이 모두 멈추고, 유준이 노트북을 끌어안은 채 주저앉아 있다.','hk:……알았어요. 다 말할게요. CCTV, 제가 지웠어요.',
+  'M:왜 그랬어?','hk:……미끄러질 때 제가 「으아아악!」 하고 소리 질렀거든요. 엄청 크게요. 그리고 공중에서 한 바퀴 돌았어요.',
+  'hk:그 영상이 퍼지면 저는 학원에서 「으아악 유준」이 되는 거예요. 해커의 이미지가 끝나요.','wj.worry:…그건 좀 이해돼요.',
+  'M:그럼 영상은 완전히 삭제된 거야?','hk:아뇨. 사실 백업은 해 뒀어요. 해커니까요. 지우는 건 아까웠어요.','sb:백업은 했구나.',
+  'D:유준이 망설이다 엔터를 눌렀다. 지워졌던 3초가 모니터에 재생된다.',
+  'N:12시 49분 58초. 뒤로 걷던 주호와 노트북을 보던 유준이, 동시에 발을 헛디딘다. 둘의 몸이 미끄러지며 어깨가 부딪힌다.',
+  'N:그리고 화면 구석, 반짝이는 바닥 위로 무언가가 스르륵 지나간다. 걸레를 단 작은 로봇이었다.','M:……저거 뭐야?',
+  'hk:학원 청소 로봇 MOP-3이요. 그런데 이상해요. 원래 밤에만 움직이는 로봇이에요.','M:범인은 따로 있었네.']},
+ {k:'ev:s6',e:2,t:'범인은 복도에 있다',s:'끝없이 반짝이는 바닥. 그 끝에서 걸레를 든 로봇이 돌아본다.',need:70,rew:{can:200,gems:150},L:[
+  '@night','D:방과 후의 2층 복도. 바닥이 거울처럼 번들거리고, 발을 디딜 때마다 쭉쭉 미끄러진다.','wj.worry:으아, 서 있기도 힘들어요!',
+  'D:복도 끝에서 윙윙 소리와 함께 청소 로봇 MOP-3이 나타났다. 눈이 빨갛게 깜빡인다.','?MOP-3:삐빅. 복도 광택도 120퍼센트. 목표 광택도 999퍼센트. 계속 닦겠음.',
+  'hk:설정값이 망가졌어요! 누가 광택도 숫자를 잘못 넣었어요.','jo:브이. 이번엔 진짜 영웅 차례야. 다 같이 간다!',
+  'hk:주호, 넘어지지 마요. 이번엔 영상 안 지워 줄 거예요.','jo:……그건 좀 지워 줘.','M:둘 다 집중! MOP-3을 멈춘다!',
+  '!B:71','@night','D:MOP-3이 덜컹 소리와 함께 멈추고, 걸레에서 마지막 왁스 한 방울이 떨어졌다.',
+  'hk:설정값 확인했어요. 광택도가 「120」이 아니라 「1200」으로 들어가 있었어요. 0이 하나 더 붙어 있었어요.','M:누가 넣었는데?',
+  'hk:로그를 보면… 「학생회 원준」 계정이에요.','wj.worry:…………어.']},
+ {k:'ev:s7',e:2,t:'어깨빵 사건의 진실',s:'범인도, 피해자도, 모두 한자리에. 사건의 마지막 장.',need:71,rew:{can:300,gems:300},L:[
+  '@room','D:학생회실. 주호, 유준, 그리고 고개를 푹 숙인 원준이 나란히 서 있다.',
+  'wj.worry:……제가 청소 로봇 설정을 바꿨어요. 축제 전에 복도를 반짝반짝하게 하고 싶어서요. 0을 하나 더 누른 줄은 몰랐어요.',
+  'M:정리하면 이거네. 원준이 0을 하나 더 눌렀고, 복도가 얼음판이 됐고, 주호는 뒤로 걷다가, 유준은 노트북 보다가 미끄러져서 부딪혔다.',
+  'sb:결론: 어깨빵한 사람은 아무도 없다.','jo:……미안해, 유준. 영웅인 척하느라 네 탓을 했어.','hk:저도 미안해요. 영상을 지워서 주호만 나쁜 사람처럼 보이게 했어요.',
+  'jo:딸기우유는 내가 새로 사 줄게. 노트북 키보드는… 같이 닦자.','hk:키보드는 제가 닦을게요. 주호가 닦으면 더 끈적해질 것 같아요.','jo:브이. 맞는 말이야.',
+  'wj.worry:그리고 저도 정말 죄송해요….','jo:괜찮아. 덕분에 유준이랑 처음으로 제대로 얘기해 봤어.','hk:그리고 원준이 「으아악」 하는 영상도 하나 생겼고요.','wj.open:네?!',
+  'D:유준이 노트북을 돌려 보여 준다. 화면 속에서 원준이 왁스 바닥에 미끄러지며 한 바퀴 돌고 있다.','M:…그건 지우지 말자. 학원 자료로 남겨 두게.',
+  'N:그날 저녁, 2층 복도에 새 안내문이 붙었다. 「복도에서는 앞을 보고 걸읍시다. 브이 금지. 노트북 금지. 광택도 120 이하.」',
+  'N:어깨빵 사건의 진실은, 아무도 나쁘지 않았다는 것. 그리고 두 사람은 그날부터 점심을 같이 먹기 시작했다.']},
  {k:'ev:h',t:'히든 · 생존자의 비결',s:'다시 찾은 폐허의 도시. HSB가 30일을 버틴 진짜 이유.',hidden:1,rew:{can:300,gems:300},L:[
   'N:밤의 푸드gang city. 사람들이 돌아온 거리 한구석, 아직 불이 꺼진 골목이 하나 남아 있었다.','@ruin',
   'hsb:……선생, 여기야. 내가 서른 날 동안 숨어 있던 곳.','M:주방이네. 식당 뒷문이야?','hsb:푸드gang city에서 제일 오래된 칼국수집. 사장은 갱들 싸움에 질려서 문 닫았고.',
@@ -5474,7 +5554,7 @@ var EVSTORY=[
   'hsb:이제 전투에서도 쓴다. 코스트는 좀 먹지만… 한 번이면 충분해. 선생 작전이 엉망이어도.','N:HSB가 새 스킬 「생존자의 비결」을 익혔다.']}
 ];
 var I_CAN='<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3" fill="#dfe6ee" stroke="#6a7a8c" stroke-width="1.2"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6" fill="#c9d3de" stroke="#6a7a8c" stroke-width="1.2"/><rect x="4" y="9" width="16" height="7" fill="#ff5a2e"/><text x="12" y="14.6" text-anchor="middle" font-size="5" font-weight="900" fill="#fff" font-family="Arial">FOOD</text></svg>';
-var EVT='story',EVSHOP=[
+var EVT='story',EVID=2,EVSHOP=[
  {id:'e1',n:'크레이지 11 원준 조각 ×5',ic:'frag',cost:300,lim:10,r:{frag:[18,5]}},
  {id:'e2',n:'젬 300',ic:'gem',cost:200,lim:5,r:{gems:300}},
  {id:'e3',n:'게이그마 20',ic:'gg',cost:150,lim:5,r:{gg:20}},
@@ -5482,45 +5562,72 @@ var EVT='story',EVSHOP=[
  {id:'e5',n:'행동력 60',ic:'ap',cost:120,lim:5,r:{ap:60}},
  {id:'e6',n:'크레딧 50,000',ic:'gold',cost:100,lim:10,r:{gold:50000}}
 ];
-function evS(){if(!save.evt)save.evt={c:0,cl:{},st:{},sh:{}};var e=save.evt;e.cl=e.cl||{};e.st=e.st||{};e.sh=e.sh||{};e.c=e.c||0;return e;}
+var EVSHOP2=[
+ {id:'f1',n:'영웅 시절 주호 조각 ×5',ic:'frag',fid:25,cost:300,lim:10,r:{frag:[25,5]}},
+ {id:'f2',n:'해커 유준 조각 ×5',ic:'frag',fid:26,cost:300,lim:10,r:{frag:[26,5]}},
+ {id:'f3',n:'젬 300',ic:'gem',cost:200,lim:5,r:{gems:300}},
+ {id:'f4',n:'게이그마 20',ic:'gg',cost:150,lim:5,r:{gg:20}},
+ {id:'f5',n:'벨레프 5',ic:'bf',cost:200,lim:5,r:{bf:5}},
+ {id:'f6',n:'행동력 60',ic:'ap',cost:120,lim:5,r:{ap:60}},
+ {id:'f7',n:'크레딧 50,000',ic:'gold',cost:100,lim:10,r:{gold:50000}}
+];
+var I_FILE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 012-2h5l2 2h7a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="#ffcf6a" stroke="#8a5a14" stroke-width="1.2"/><rect x="6" y="9" width="12" height="8" rx="1" fill="#fff"/><path d="M8 12h8M8 14.5h5" stroke="#c0392b" stroke-width="1.2"/></svg>';
+function evCurN(e){return (e||EVID)===2?'증거 파일':'통조림';}function evCurI(e){return (e||EVID)===2?I_FILE:I_CAN;}
+function evS(e){e=e||EVID;var key=e===2?'evt2':'evt';if(!save[key])save[key]={c:0,cl:{},st:{},sh:{}};var e=save[key];e.cl=e.cl||{};e.st=e.st||{};e.sh=e.sh||{};e.c=e.c||0;return e;}
 function evEp(k){for(var i=0;i<EVSTORY.length;i++)if(EVSTORY[i].k===k)return EVSTORY[i];return null;}
-function evEpLock(i){var E=EVSTORY[i],ev=evS();if(E.hidden)return hsbBondDone()?'':'HSB 인연 스토리 5화를 모두 보면 열려요';if(i>0&&!ev.st[EVSTORY[i-1].k])return '이전 화를 먼저 보세요';if(E.need!=null&&!ev.cl[E.need])return STAGES[E.need].id+' 클리어 필요';return '';}
-function evStIdx(){var L=[];STAGES.forEach(function(S,i){if(S.ev)L.push(i);});return L;}
-function evStOpen(i){var L=evStIdx(),k=L.indexOf(i);if(k<=0)return true;return !!evS().cl[L[k-1]];}
+function evList(e){var r=[];EVSTORY.forEach(function(E,i){if((E.e||1)===e&&!E.hidden)r.push(i);});return r;}
+function evEpLock(i){var E=EVSTORY[i],ee=E.e||1,ev=evS(ee);if(E.hidden)return hsbBondDone()?'':'HSB 인연 스토리 5화를 모두 보면 열려요';var LL=evList(ee),q=LL.indexOf(i);if(q>0&&!ev.st[EVSTORY[LL[q-1]].k])return '이전 화를 먼저 보세요';if(E.need!=null&&!ev.cl[E.need])return STAGES[E.need].id+' 클리어 필요';return '';}
+function evStIdx(e){e=e||EVID;var L=[];STAGES.forEach(function(S,i){if(S.ev===e)L.push(i);});return L;}
+function evStOpen(i){var e=STAGES[i].ev,L=evStIdx(e),k=L.indexOf(i);if(k<=0)return true;return !!evS(e).cl[L[k-1]];}
 var EV_ART='<svg class="ev-city" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="evsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0a12"/><stop offset=".55" stop-color="#7a1e18"/><stop offset="1" stop-color="#ff7a3a"/></linearGradient><radialGradient id="evsun"><stop offset="0" stop-color="#ffd34d" stop-opacity=".8"/><stop offset="1" stop-color="#ff5a2e" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#evsky)"/><circle cx="1500" cy="720" r="420" fill="url(#evsun)"/>'+
  '<g fill="#1a0608" opacity=".92"><path d="M0 1080V760h90v-80h70v120h60V640h110l20 40v400z"/><path d="M380 1080V700l40-30 40 30v-60h100v440z"/><path d="M600 1080V610h150v90l30-20v400z"/><path d="M820 1080V720h60l20-60 40 60h80v360z"/><path d="M1060 1080V660h140l-20 70h60v350z"/><path d="M1300 1080V740h90v-100h120v440z"/><path d="M1560 1080V700l60-40 60 40v-70h120v450z"/></g>'+
  '<g fill="#ff9a4a" opacity=".55"><rect x="640" y="660" width="20" height="26"/><rect x="690" y="700" width="20" height="26"/><rect x="1100" y="700" width="20" height="26"/><rect x="1340" y="790" width="20" height="26"/><rect x="1600" y="740" width="20" height="26"/></g>'+
  '<g transform="translate(1250 600) rotate(-8)"><rect x="0" y="0" width="300" height="80" rx="10" fill="#12090a" stroke="#ff5a2e" stroke-width="6"/><text x="150" y="56" text-anchor="middle" font-family="GAUI,sans-serif" font-size="46" fill="#ff7a4a">CRAZY 11</text></g>'+
  '<g fill="#fff" opacity=".18"><circle cx="300" cy="300" r="6"/><circle cx="900" cy="200" r="4"/><circle cx="1300" cy="140" r="5"/><circle cx="1700" cy="320" r="4"/><circle cx="560" cy="420" r="3"/></g></svg>';
+var EV_ART2='<svg class="ev-city" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ev2sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a4a"/><stop offset=".6" stop-color="#3d5a8a"/><stop offset="1" stop-color="#b9d4ff"/></linearGradient><linearGradient id="ev2fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a6a9e"/><stop offset="1" stop-color="#2a3f66"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#ev2sky)"/>'+
+ '<path d="M0 640L1920 640L1920 1080L0 1080Z" fill="url(#ev2fl)" opacity=".9"/><path d="M0 640L960 470L1920 640" fill="none" stroke="#fff" stroke-width="4" opacity=".5"/>'+
+ '<g fill="#2a3f66" opacity=".85"><rect x="80" y="180" width="220" height="440"/><rect x="1620" y="180" width="220" height="440"/><rect x="420" y="260" width="160" height="330"/><rect x="1340" y="260" width="160" height="330"/></g>'+
+ '<g fill="#ffe9a8" opacity=".6"><rect x="120" y="230" width="60" height="80"/><rect x="200" y="230" width="60" height="80"/><rect x="1660" y="230" width="60" height="80"/><rect x="1740" y="230" width="60" height="80"/><rect x="450" y="300" width="100" height="70"/><rect x="1370" y="300" width="100" height="70"/></g>'+
+ '<g stroke="#fff" stroke-width="6" opacity=".55" fill="none"><path d="M300 900l120-40M1500 880l140 30M820 980l200-10M1100 760l90-20"/></g>'+
+ '<g transform="translate(960 560)"><circle r="120" fill="#ff4f6e" opacity=".22"/><path d="M-60-60L60 60M60-60L-60 60" stroke="#ff4f6e" stroke-width="14" stroke-linecap="round" opacity=".7"/></g>'+
+ '<g transform="translate(1180 140) rotate(6)"><rect width="420" height="96" rx="12" fill="#fff8e0" stroke="#c0392b" stroke-width="6"/><text x="210" y="64" text-anchor="middle" font-family="GAUI,sans-serif" font-size="44" fill="#c0392b">사건 현장 · 2층 복도</text></g></svg>';
+var EVINFO={1:{art:function(){return EV_ART;},t:'멸망한<br>푸드gang city',st:'와 유일한 생존자',cid:[18],bn:'유일한 생존자',
+  bd:function(){return save.owned.indexOf(18)>-1?'편성하면 통조림 +30%':'7화를 보면 합류해요';},
+  d:'음식이 괴물이 되어 버린 먹자 도시. 서른 날을 버틴 편의점 직원을 구하고, 도시를 무너뜨린 의문의 생존자 「코드네임 HSB」의 정체를 쫓으세요. 이벤트 임무에서 모은 통조림은 교환소에서 쓸 수 있어요.'},
+ 2:{art:function(){return EV_ART2;},t:'어깨빵<br>사건의 진실',st:'주호 vs 유준',cid:[25,26],bn:'사건의 두 주인공',
+  bd:function(){return '편성하면 1명당 증거 파일 +30%';},
+  d:'점심시간 2층 복도에서 터진 「어깨빵」 한 번에 학원이 둘로 갈라졌다! 서로 상대가 먼저 쳤다고 우기는 주호와 유준. 선생님이 직접 증언을 듣고, 지워진 3초를 되살려 사건의 진실을 밝혀내세요. 모은 증거 파일은 교환소에서 쓸 수 있어요.'}};
 function renderEvent(){
-  var ev=evS(),c18=byId(18);
+  var ev=evS(),I=EVINFO[EVID],CI=evCurI(),CN=evCurN(),SH=EVID===2?EVSHOP2:EVSHOP;
   var tabs=[['story','스토리'],['stage','임무'],['shop','교환소']].map(function(t){return '<button class="evp-tab'+(EVT===t[0]?' on':'')+'" data-evtab="'+t[0]+'">'+t[1]+'</button>';}).join('');
   var body='';
   if(EVT==='story'){
-    body='<div class="evp-list">'+EVSTORY.map(function(E,i){return i;}).sort(function(x,y){return (EVSTORY[y].hidden?1:0)-(EVSTORY[x].hidden?1:0)||x-y;}).map(function(i){var E=EVSTORY[i];if(E.hidden&&!hsbBondDone())return '';var lk=evEpLock(i),rd=!!ev.st[E.k];
-      return '<button class="evp-row'+(E.hidden?' hid':'')+(lk?' lock':'')+(rd?' rd':'')+'" data-evep="'+i+'"><span class="evp-no">'+(E.hidden?'히든':(i+1)+'화')+'</span><span class="evp-tx"><b>'+E.t+'</b><small>'+(lk?'🔒 '+lk:E.s)+'</small></span><span class="evp-rw">'+(rd?'<i class="evp-ok">✓ 읽음</i>':'<em>'+I_CAN+E.rew.can+'</em>'+(E.rew.stu?'<em class="stu">'+c18.name.slice(-2)+' 합류</em>':''))+'</span></button>';}).join('')+'</div>';
+    var LL=evList(EVID);if(EVID===1)EVSTORY.forEach(function(E,i){if(E.hidden&&(E.e||1)===1)LL.unshift(i);});
+    body='<div class="evp-list">'+LL.map(function(i){var E=EVSTORY[i];if(E.hidden&&!hsbBondDone())return '';var lk=evEpLock(i),rd=!!ev.st[E.k],no=evList(EVID).indexOf(i)+1;
+      return '<button class="evp-row'+(E.hidden?' hid':'')+(lk?' lock':'')+(rd?' rd':'')+'" data-evep="'+i+'"><span class="evp-no">'+(E.hidden?'히든':no+'화')+'</span><span class="evp-tx"><b>'+E.t+'</b><small>'+(lk?'🔒 '+lk:E.s)+'</small></span><span class="evp-rw">'+(rd?'<i class="evp-ok">✓ 읽음</i>':'<em>'+CI+E.rew.can+'</em>'+(E.rew.stu?'<em class="stu">'+byId(E.rew.stu).name.slice(-2)+' 합류</em>':''))+'</span></button>';}).join('')+'</div>';
   }else if(EVT==='stage'){
     body='<div class="evp-list">'+evStIdx().map(function(i){var S=STAGES[i],op=evStOpen(i),dn=!!ev.cl[i];
       var ens={};S.en.forEach(function(k){ens[k]=1;});
-      return '<button class="evp-row st'+(op?'':' lock')+(dn?' rd':'')+'" data-evst="'+i+'"><span class="evp-no">'+S.id+'</span><span class="evp-tx"><b>'+S.name+'</b><small>'+(op?'추천 Lv.'+S.lv+' · 행동력 '+S.ap:'🔒 이전 이벤트 임무를 먼저 클리어하세요')+'</small></span><span class="evp-en">'+Object.keys(ens).map(function(k){return '<i>'+enemySVG(k)+'</i>';}).join('')+'</span><span class="evp-rw">'+(dn?'<i class="evp-ok">✓</i>':'')+'<em>'+I_CAN+S.can+'</em></span></button>';}).join('')+'</div>';
+      return '<button class="evp-row st'+(op?'':' lock')+(dn?' rd':'')+'" data-evst="'+i+'"><span class="evp-no">'+S.id+'</span><span class="evp-tx"><b>'+S.name+'</b><small>'+(op?'추천 Lv.'+S.lv+' · 행동력 '+S.ap:'🔒 이전 이벤트 임무를 먼저 클리어하세요')+'</small></span><span class="evp-en">'+Object.keys(ens).map(function(k){return '<i>'+enemySVG(k)+'</i>';}).join('')+'</span><span class="evp-rw">'+(dn?'<i class="evp-ok">✓ 클리어</i>':'')+'<em>'+CI+S.can+'</em></span></button>';}).join('')+'</div>';
   }else{
-    body='<div class="evp-shop">'+EVSHOP.map(function(it){var left=it.lim-(ev.sh[it.id]||0),ok=left>0&&ev.c>=it.cost;
-      var ic=it.ic==='frag'?'<div class="pt">'+charSVG(c18,1)+'</div>':it.ic==='gem'?I_GEM:it.ic==='gold'?I_GOLD:it.ic==='ap'?I_AP:it.ic==='gg'?I_GG:I_BF;
-      return '<div class="sh-card'+(left<=0?' sold':'')+'"><span class="sh-lim">남은 수량 '+Math.max(0,left)+'/'+it.lim+'</span><div class="sh-ic'+(it.ic==='frag'?' fr':'')+'">'+ic+'</div><b>'+it.n+'</b>'+(it.ic==='frag'?'<small>보유 조각 '+((save.frag&&save.frag[18])||0)+'</small>':'')+'<button class="sh-buy'+(ok?'':' off')+'" data-evbuy="'+it.id+'">'+(left<=0?'품절':I_CAN+fmt(it.cost))+'</button></div>';}).join('')+'</div>';
+    body='<div class="evp-shop">'+SH.map(function(it){var left=it.lim-(ev.sh[it.id]||0),ok=left>0&&ev.c>=it.cost,fc=it.r.frag?byId(it.r.frag[0]):null;
+      var ic=fc?'<div class="pt">'+charSVG(fc,1)+'</div>':it.ic==='gem'?I_GEM:it.ic==='gold'?I_GOLD:it.ic==='ap'?I_AP:it.ic==='gg'?I_GG:I_BF;
+      return '<div class="sh-card'+(left<=0?' sold':'')+'"><span class="sh-lim">남은 수량 '+Math.max(0,left)+'/'+it.lim+'</span><div class="sh-ic'+(fc?' fr':'')+'">'+ic+'</div><b>'+it.n+'</b>'+(fc?'<small>보유 조각 '+((save.frag&&save.frag[fc.id])||0)+'</small>':'')+'<button class="sh-buy'+(ok?'':' off')+'" data-evbuy="'+it.id+'">'+(left<=0?'품절':CI+fmt(it.cost))+'</button></div>';}).join('')+'</div>';
   }
-  var own=save.owned.indexOf(18)>-1;
-  $('pg-event').innerHTML='<div class="evp-bg">'+EV_ART+'</div>'+topbar('이벤트')+
-   '<div class="evp-side"><div class="evp-tag">기간 한정 이벤트</div><h1>멸망한<br>푸드gang city</h1><h2>와 유일한 생존자</h2>'+
-   '<div class="evp-hero"><div class="pt">'+charSVG(c18,1)+'</div><div><b>유일한 생존자</b><span>'+c18.name+'</span><small>'+(own?'편성하면 통조림 +30%':'7화를 보면 합류해요')+'</small></div></div>'+
-   '<div class="evp-wallet">'+I_CAN+'<span>통조림</span><b>'+fmt(ev.c)+'</b></div>'+
-   '<p class="evp-desc">음식이 괴물이 되어 버린 먹자 도시. 서른 날을 버틴 편의점 직원을 구하고, 도시를 무너뜨린 의문의 생존자 「코드네임 HSB」의 정체를 쫓으세요. 이벤트 임무에서 모은 통조림은 교환소에서 쓸 수 있어요.</p></div>'+
+  var sw='<div class="evp-sw">'+[2,1].map(function(e){return '<button class="'+(EVID===e?'on':'')+'" data-evsw="'+e+'">'+(e===2?'<i>NEW</i>':'')+EVINFO[e].t.replace('<br>',' ')+'</button>';}).join('')+'</div>';
+  var hero=I.cid.map(function(id){return '<div class="pt">'+charSVG(byId(id),1)+'</div>';}).join('');
+  $('pg-event').innerHTML='<div class="evp-bg">'+I.art()+'</div>'+topbar('이벤트')+
+   '<div class="evp-side">'+sw+'<div class="evp-tag">기간 한정 이벤트</div><h1>'+I.t+'</h1><h2>'+I.st+'</h2>'+
+   '<div class="evp-hero'+(I.cid.length>1?' two':'')+'">'+hero+'<div><b>'+I.bn+'</b><span>'+I.cid.map(function(id){return byId(id).name;}).join(' · ')+'</span><small>'+I.bd()+'</small></div></div>'+
+   '<div class="evp-wallet">'+CI+'<span>'+CN+'</span><b>'+fmt(ev.c)+'</b></div>'+
+   '<p class="evp-desc">'+I.d+'</p></div>'+
    '<div class="evp-main"><div class="evp-tabs">'+tabs+'</div>'+body+'</div>';
   renderHud();
 }
 function evBuy(id){
-  var it=EVSHOP.filter(function(x){return x.id===id;})[0],ev=evS();if(!it)return;
+  var SH=EVID===2?EVSHOP2:EVSHOP,it=SH.filter(function(x){return x.id===id;})[0],ev=evS();if(!it)return;
   if((ev.sh[it.id]||0)>=it.lim){toast('품절이에요');return;}
-  if(ev.c<it.cost){toast('통조림이 부족해요');return;}
+  if(ev.c<it.cost){toast(evCurN()+'이 부족해요');return;}
   ev.c-=it.cost;ev.sh[it.id]=(ev.sh[it.id]||0)+1;
   var t;if(it.r.frag){if(!save.frag)save.frag={};save.frag[it.r.frag[0]]=(save.frag[it.r.frag[0]]||0)+it.r.frag[1];sfx('claim');t=it.n;}else t=giveRew(it.r);
   persist();renderEvent();toast('교환 완료: '+t);
@@ -5743,6 +5850,7 @@ stage.addEventListener('click',function(e){
   if((el=t.closest('[data-evtab]'))){EVT=el.getAttribute('data-evtab');sfx('tap');renderEvent();return;}
   if((el=t.closest('[data-evep]'))){var ei=+el.getAttribute('data-evep'),elk=evEpLock(ei);if(elk){toast(elk);return;}startStory(EVSTORY[ei].k,false);return;}
   if((el=t.closest('[data-evst]'))){var esi=+el.getAttribute('data-evst');if(!evStOpen(esi)){toast('이전 이벤트 임무를 먼저 클리어하세요');return;}stageModal(esi);return;}
+  if((el=t.closest('[data-evsw]'))){EVID=+el.getAttribute('data-evsw');EVT='story';renderEvent();return;}
   if((el=t.closest('[data-evbuy]'))){evBuy(el.getAttribute('data-evbuy'));return;}
   if((el=t.closest('[data-ep]'))){
     var k=el.getAttribute('data-ep'),lk=epLock(k);
