@@ -165,6 +165,7 @@ tr.chg td:first-child{box-shadow:inset 4px 0 0 #f3b400}
     <button data-tab="bal">⚖️ 밸런스 · 데이터</button>
     <button data-tab="test">⚔️ 전투 테스트</button>
     <button data-tab="msg">💬 메신저</button>
+    <button data-tab="memo">🎬 메모리얼</button>
     <button data-tab="alert">📢 알림 · 선물</button>
     <button data-tab="deploy">🚀 배포</button>
     <button data-tab="set">⚙️ 설정</button>
@@ -241,6 +242,12 @@ tr.chg td:first-child{box-shadow:inset 4px 0 0 #f3b400}
       <div class="row" style="margin-bottom:10px"><input type="text" id="msgQ" placeholder="이름으로 찾기" style="width:220px"><label class="row hint"><input type="checkbox" id="msgOnly"> 바뀐 것만</label></div>
       <div id="msgL" class="res" style="grid-template-columns:repeat(auto-fill,minmax(460px,1fr))"></div>
     </section>
+    <!-- MEMO -->
+    <section id="t-memo">
+      <h1>🎬 메모리얼 대사</h1><p>인연 랭크 10에 열리는 메모리얼 로비의 대사예요. <b>영상 자막 3줄</b>로 나오고, 로비에서 학생을 누르면 이 대사를 차례로 말해요. 비워 두면 인연 스토리 5화의 학생 대사를 그대로 써요.</p>
+      <div class="row" style="margin-bottom:10px"><input type="text" id="memoQ" placeholder="이름으로 찾기" style="width:220px"><label class="row hint"><input type="checkbox" id="memoOnly"> 바뀐 것만</label></div>
+      <div id="memoL" class="res" style="grid-template-columns:repeat(auto-fill,minmax(460px,1fr))"></div>
+    </section>
     <!-- ALERT -->
     <section id="t-alert">
       <h1>📢 알림 · 선물 보내기</h1><p>모든 유저에게 공지를 띄우고 선물을 우편함으로 보내요. 「휴대폰 알림창」을 켜면 앱이 꺼져 있어도 알림이 가요.</p>
@@ -314,7 +321,7 @@ var ROLES=['스트라이커','탱커','스페셜','서포터'];
 var BGS=[['court','학원 광장'],['room','실내(교실)'],['night','밤'],['sunset','노을'],['fest','축제'],['gym','체육관'],['med','의무실'],['vault','금고'],['tower','탑'],['ruin','폐허'],['rain','비 오는 날'],['snow','눈 오는 날']];
 var EXPR=[['','기본'],['open','놀람·외침'],['happy','기쁨'],['smile','미소'],['flat','무표정'],['worry','걱정·슬픔']];
 var PT=LS.get('gdt-draft',null)||{};
-function ptNorm(){PT.cst=PT.cst||{};PT.msg=PT.msg||{};PT.msgb=PT.msgb||{};PT.st=PT.st||{};PT.en=PT.en||{};PT.stage=PT.stage||{};PT.epL=PT.epL||{};PT.story=PT.story||{t:'외전',n:'추가 이야기',ch:[]};if(!PT.story.ch)PT.story.ch=[];}
+function ptNorm(){PT.memo=PT.memo||{};PT.cst=PT.cst||{};PT.msg=PT.msg||{};PT.msgb=PT.msgb||{};PT.st=PT.st||{};PT.en=PT.en||{};PT.stage=PT.stage||{};PT.epL=PT.epL||{};PT.story=PT.story||{t:'외전',n:'추가 이야기',ch:[]};if(!PT.story.ch)PT.story.ch=[];}
 ptNorm();
 function saveDraft(){LS.set('gdt-draft',PT);updCount();}
 function cfg(){return {repo:LS.get('gdt-repo','iambachu22/G-y-archive'),tok:LS.get('gdt-tok','')};}
@@ -325,7 +332,7 @@ window.GAY_DEV={nopatch:true,mute:true};
 $('dataF').onload=function(){
   try{
     var G=$('dataF').contentWindow.GAY_DATA;if(!G)throw new Error('GAY_DATA 없음 (게임 파일이 1.29.0 이상이어야 해요)');
-    D=JSON.parse(JSON.stringify({ST:G.ST.map(function(c){return {id:c.id,name:c.name,dual:!!(c.forms||c.duo),duo:!!c.duo,role:c.role,stars:c.stars,at:c.at,df:c.df,npc:c.npc,school:c.school,mul:c.mul,hpx:c.hpx,atx:c.atx,exc:c.exc,skills:c.skills?c.skills.map(function(q){return {n:q.n,cd:q.cd,c0:q.c0,d:q.d,lock:q.lock};}):null};}),
+    D=JSON.parse(JSON.stringify({ST:G.ST.map(function(c){return {id:c.id,name:c.name,dual:!!(c.forms||c.duo),duo:!!c.duo,lines:(c.forms?c.forms[0].lines:c.lines)||[],role:c.role,stars:c.stars,at:c.at,df:c.df,npc:c.npc,school:c.school,mul:c.mul,hpx:c.hpx,atx:c.atx,exc:c.exc,skills:c.skills?c.skills.map(function(q){return {n:q.n,cd:q.cd,c0:q.c0,d:q.d,lock:q.lock};}):null};}),
       ETYPE:G.ETYPE,STAGES:G.STAGES.map(function(S){return {id:S.id,name:S.name,desc:S.desc,lv:S.lv,ap:S.ap,gold:S.gold,exp:S.exp,sexp:S.sexp,gems:S.gems,bf:S.bf,en:S.en,ev:S.ev};}),
       STORY:G.STORY.map(function(V){return {t:V.t,n:V.n,ch:V.ch.map(function(C){return {t:C.t,n:C.n,ep:C.ep.map(function(E){return {k:E.k,t:E.t,s:E.s,L:E.L||null};})};})};}),
       SPKX:G.SPKX,ver:G.ver,CSTT:G.CSTT||[],CSIDS:Object.keys(G.CST||{}).map(Number),MSGIDS:Object.keys(G.MSG||{}).map(Number),MSGBIDS:Object.keys(G.MSGB||{}).map(Number),
@@ -347,7 +354,7 @@ $('dataF').src=GAME_SRC+'?data='+Date.now();
 document.querySelectorAll('#nav [data-tab]').forEach(function(b){b.onclick=function(){
   document.querySelectorAll('#nav [data-tab]').forEach(function(x){x.classList.toggle('on',x===b);});
   document.querySelectorAll('main section').forEach(function(s){s.classList.toggle('on',s.id==='t-'+b.dataset.tab);});
-  var t=b.dataset.tab;if(t==='deploy')renderDeploy();if(t==='alert'){renderHist();loadAlerts();}if(t==='bal')renderBal();if(t==='test')renderTeam();if(t==='ai')aiProvUI();if(t==='msg')renderMsg();
+  var t=b.dataset.tab;if(t==='deploy')renderDeploy();if(t==='alert'){renderHist();loadAlerts();}if(t==='bal')renderBal();if(t==='test')renderTeam();if(t==='ai')aiProvUI();if(t==='msg')renderMsg();if(t==='memo')renderMemo();
 };});
 
 /* ---------- 변경 비교 ---------- */
@@ -368,7 +375,7 @@ function setSk(id,i,f,v){
 }
 function countChanges(){
   var n=Object.keys(PT.st).length+Object.keys(PT.en).length+Object.keys(PT.stage).length+Object.keys(PT.epL).length;
-  PT.story.ch.forEach(function(C){n+=C.ep.length;});Object.keys(PT.cst).forEach(function(id){n+=Object.keys(PT.cst[id]).length;});n+=Object.keys(PT.msg).length+Object.keys(PT.msgb).length;return n;
+  PT.story.ch.forEach(function(C){n+=C.ep.length;});Object.keys(PT.cst).forEach(function(id){n+=Object.keys(PT.cst[id]).length;});n+=Object.keys(PT.msg).length+Object.keys(PT.msgb).length+Object.keys(PT.memo).length;return n;
 }
 function updCount(){$('chgCount').textContent='변경 '+countChanges()+'개 (배포 전)';var c=cfg();$('tokSt').textContent=c.tok?'GitHub 연결됨 · '+c.repo.split('/')[1]:'GitHub 토큰 없음 → ⚙️ 설정';}
 
@@ -541,6 +548,31 @@ $('msgL').addEventListener('change',function(e){
   setTimeout(renderMsg,0);
 });
 $('msgL').addEventListener('click',function(e){var id=e.target.dataset.mrs;if(!id)return;delete PT.msg[id];delete PT.msgb[id];saveDraft();renderMsg();});
+
+
+/* ================= 메모리얼 ================= */
+function memoDef(id){
+  var A=O.cst[id];
+  if(A&&A.length){var L=csGet(id,A.length-1),out=[];L.slice(2).forEach(function(x){var k=x.charAt(0);if(k==='C'||k==='A'||k==='B')out.push(x.slice(2));});out=out.slice(-3);if(out.length)return out;}
+  var c=D.ST.filter(function(x){return x.id===id;})[0];return ((c&&c.lines)||[]).slice(0,3);
+}
+function memoCur(id){return PT.memo[id]||memoDef(id);}
+function memoPut(id,L){L=L.map(function(t){return String(t||'').trim();}).filter(Boolean).slice(0,3);if(!L.length||same(L,memoDef(id)))delete PT.memo[id];else PT.memo[id]=L;saveDraft();}
+function renderMemo(){
+  var q=$('memoQ').value.trim(),only=$('memoOnly').checked,h='';
+  D.ST.forEach(function(c){if(c.npc)return;var id=c.id;if(q&&String(c.name).indexOf(q)<0)return;var ch=!!PT.memo[id];if(only&&!ch)return;
+    var L=memoCur(id),df=memoDef(id);
+    h+='<div class="card" data-meid="'+id+'"><div class="row"><b style="font-size:16px;flex:1">'+esc(c.name)+'</b>'+(ch?'<span class="tag y">수정됨</span><button class="btn sm r" data-mers="'+id+'">원래대로</button>':'')+'<button class="btn sm" data-meplay="'+id+'">▶ 영상 미리보기</button></div>'+
+      [0,1,2].map(function(i){return '<div class="row" style="margin-top:6px"><span class="hint" style="width:52px">자막 '+(i+1)+'</span><input type="text" style="flex:1" maxlength="60" data-mel="'+i+'" value="'+esc(L[i]||'')+'" placeholder="'+esc(df[i]||'(비어 있음)')+'" class="'+(ch&&!same(L[i],df[i])?'chg':'')+'"></div>';}).join('')+'</div>';
+  });
+  $('memoL').innerHTML=h||'<p class="hint">찾는 학생이 없어요.</p>';
+}
+$('memoQ').oninput=renderMemo;$('memoOnly').onchange=renderMemo;
+$('memoL').addEventListener('change',function(e){var t=e.target,card=t.closest('[data-meid]');if(!card||t.dataset.mel==null)return;var id=+card.dataset.meid,L=memoCur(id).slice();while(L.length<3)L.push('');L[+t.dataset.mel]=t.value;memoPut(id,L);setTimeout(renderMemo,0);});
+$('memoL').addEventListener('click',function(e){var t=e.target;
+  if(t.dataset.mers){delete PT.memo[t.dataset.mers];saveDraft();renderMemo();return;}
+  if(t.dataset.meplay){var id=+t.dataset.meplay;preview({t:'memo',id:id},'메모리얼 미리보기 · '+(NAME[id]||''));}
+});
 
 /* ================= 미리보기 ================= */
 var PVCMD=null;
@@ -716,6 +748,7 @@ function sumHTML(p){
   Object.keys(p.stage||{}).forEach(function(i){L.push('임무 <b>'+esc(D.STAGES[i]?D.STAGES[i].id:i)+'</b>: '+Object.keys(p.stage[i]).join(', '));});
   Object.keys(p.epL||{}).forEach(function(k){var E=origEp(k);L.push('스토리 수정 <b>'+esc(E?E.t:k)+'</b>');});
   Object.keys(p.cst||{}).forEach(function(id){Object.keys(p.cst[id]).forEach(function(i){L.push('인연 스토리 수정 <b>'+esc(NAME[id]||id)+' '+(+i+1)+'화</b>');});});
+  Object.keys(p.memo||{}).forEach(function(id){L.push('메모리얼 대사 <b>'+esc(NAME[id]||id)+'</b>');});
   Object.keys(p.msg||{}).forEach(function(id){L.push('메신저(일상) <b>'+esc(NAME[id]||id)+'</b>');});Object.keys(p.msgb||{}).forEach(function(id){L.push('메신저(인연 초대) <b>'+esc(NAME[id]||id)+'</b>');});
   ((p.story&&p.story.ch)||[]).forEach(function(C){C.ep.forEach(function(E){L.push('외전 <b>'+esc((C.n||C.t)+' · '+E.t)+'</b> ('+(E.L||[]).length+'줄)');});});
   return L.length?'<ul class="chgl">'+L.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>':'<p class="hint">변경 없음 (원래 게임 그대로)</p>';
@@ -781,7 +814,7 @@ $('sGemSave').onclick=function(){var k=$('sGem').value.trim()||LS.get('gdt-gemke
 $('sGemDel').onclick=function(){localStorage.removeItem('gdt-gemkey');localStorage.removeItem('gdt-gemmodel');$('sGemMsg').textContent='지웠어요';aiProvUI();};
 var AI_JSON='\n\n# 답하는 형식 (아주 중요)\n다른 말 없이 아래 모양의 JSON 하나만 출력해. 코드블록(```)도 쓰지 마.\n{"message":"개발자에게 하는 설명(한국어)","changes":[ ... ]}\n분석·질문만 할 때는 "changes":[] 로.\nchanges 항목 모양:\n'+
  '{"op":"set_student","id":학생id,"field":"role|stars|at|df|atx|hpx|mul|exc","value":값}\n{"op":"set_skill","id":학생id,"index":스킬번호,"field":"n|cd|c0|d","value":값}\n{"op":"set_enemy","key":"적key","field":"n|hp|atk|cd|at|df","value":값}\n{"op":"set_stage","index":임무index,"field":"name|desc|lv|ap|gold|exp|gems|bf|en","value":값(en은 적 key 배열)}\n'+
- '{"op":"set_episode_lines","key":"이야기key(ev:… 포함)","lines":["줄",...]}  ← 아래에 원문이 있는 이야기만\n{"op":"set_bond_lines","key":"cs:학생id:화번호","lines":["배경코드","N:첫 내레이션","C:학생 대사","M:선생님",...]}  ← 아래에 원문이 있는 것만\n{"op":"set_msg","id":학생id,"o":["학생 메시지",...],"c":[["선생님 선택지","학생 답장"],["선생님 선택지","학생 답장"]]}\n{"op":"set_msgb","id":학생id,"lines":["1화 초대","2화","3화","4화","5화"]}\n{"op":"add_episode","chapter":"외전 장 이름","title":"제목","summary":"한 줄 소개","need":임무index 또는 null,"rew":{"gems":100,"gold":5000},"lines":["@court","wj.happy:대사",...]}';
+ '{"op":"set_episode_lines","key":"이야기key(ev:… 포함)","lines":["줄",...]}  ← 아래에 원문이 있는 이야기만\n{"op":"set_bond_lines","key":"cs:학생id:화번호","lines":["배경코드","N:첫 내레이션","C:학생 대사","M:선생님",...]}  ← 아래에 원문이 있는 것만\n{"op":"set_msg","id":학생id,"o":["학생 메시지",...],"c":[["선생님 선택지","학생 답장"],["선생님 선택지","학생 답장"]]}\n{"op":"set_msgb","id":학생id,"lines":["1화 초대","2화","3화","4화","5화"]}\n{"op":"set_memo","id":학생id,"lines":["자막1","자막2","자막3"]}\n{"op":"add_episode","chapter":"외전 장 이름","title":"제목","summary":"한 줄 소개","need":임무index 또는 null,"rew":{"gems":100,"gold":5000},"lines":["@court","wj.happy:대사",...]}';
 function aiSysJSON(){return AI_SYS.replace('- 변경은 반드시 propose_changes 도구로 제안해. 대화로 답만 할 때(분석·질문)는 changes를 빈 배열로.\n','').replace('- 기존 이야기를 고치려면 먼저 get_episode로 원문을 읽고, set_episode_lines로 전체 줄을 다시 줘. 편집 불가(코드 스토리)는 못 고쳐.\n','- 기존 이야기는 이 글 아래에 원문이 실린 것만 set_episode_lines로 고칠 수 있어(전체 줄을 다시 줘). 원문이 없는 이야기를 고쳐 달라고 하면, 스토리 편집 탭에서 그 이야기를 열어 두고 다시 요청해 달라고 message로 안내해.\n').replace('- 새 이야기는 add_episode (chapter: 외전 장 이름, 없으면 새로 생김).\n','- 새 이야기는 add_episode (chapter: 외전 장 이름, 없으면 새로 생김).\n');}
 function aiMention(q){
   var out=[],seen={};
@@ -857,6 +890,8 @@ function aiCtx(){
   o.push('\n## 메신저 (학생id|이름|일상 메시지 o[학생이 보내는 줄들]|선택지 c[[선생님 선택지, 학생 답장] 2개]|인연 초대 msgb[1~5화 열릴 때 오는 한 줄])');
   var mids={};D.MSGIDS.concat(D.MSGBIDS).forEach(function(id){mids[id]=1;});
   Object.keys(mids).forEach(function(id){var m=msgGet(id),b=msgbGet(id);o.push(id+'|'+(NAME[id]||id)+'|o='+JSON.stringify(m?m.o:null)+'|c='+JSON.stringify(m?m.c:null)+'|msgb='+JSON.stringify(b));});
+  o.push('\n## 메모리얼 대사 (학생id|이름|현재 3줄) — 인연 랭크 10 메모리얼 로비 영상 자막·로비 터치 대사. set_memo로 고침');
+  D.ST.forEach(function(c){if(!c.npc)o.push(c.id+'|'+c.name+'|'+JSON.stringify(memoCur(c.id)));});
   o.push('\n## 외전(새 이야기) — 패치로 추가된 장');
   if(!PT.story.ch.length)o.push('(아직 없음)');
   PT.story.ch.forEach(function(C,ci){o.push('장 '+ci+': '+(C.n||C.t));C.ep.forEach(function(E){o.push('  '+E.k+'|'+E.t+'|'+(E.L||[]).length+'줄');});});
@@ -869,14 +904,14 @@ function aiCtx(){
 var AI_SYS='너는 "G@Y Archive"(블루 아카이브풍 수집형 RPG, 등장인물은 모두 남학생, 한국어 게임)의 개발자 툴에 들어 있는 AI 도우미야. 개발자의 요청을 듣고 밸런스·스토리 변경안을 만들어.\n'+
  '규칙:\n- 변경은 반드시 propose_changes 도구로 제안해. 대화로 답만 할 때(분석·질문)는 changes를 빈 배열로.\n- 값은 아래 데이터의 "현재 값" 기준으로 계산해. "20% 낮춰"는 현재 배율×0.8 (예: 1.2→0.96). 배율은 소수 둘째 자리까지.\n- cd·c0(스킬 쿨타임)는 밀리초(ms) 숫자. 적 cd도 ms.\n- 속성 코드: 공격 normal/exp/pen/mys/son, 방어 normal/light/heavy/spec/elas. 역할: 스트라이커/탱커/스페셜/서포터.\n- 스킬 피해 %는 게임 코드에 있어서 바꿀 수 없어. 세기를 바꾸려면 atx(공격 배율)를 써. 스킬 설명(d)은 바꿀 수 있어.\n'+
  '- 스토리 한 줄 형식: "@배경코드" | "N:검은 화면 내레이션" | "D:지문" | "M:선생님(플레이어) 대사" | "화자코드.표정:대사"(표정 생략 가능, 예 wj.happy:안녕!) | "?이름:목록에 없는 인물 대사" | "!B:임무index"(전투).\n- 화자 코드는 목록에 있는 것만 써. 첫 줄은 보통 @배경. 대사는 자연스러운 한국어, 캐릭터 말투 유지, 한 줄은 너무 길지 않게(60자 이하).\n'+
- '- 기존 이야기를 고치려면 먼저 get_episode로 원문을 읽고, set_episode_lines로 전체 줄을 다시 줘. 편집 불가(코드 스토리)는 못 고쳐.\n- 새 이야기는 add_episode (chapter: 외전 장 이름, 없으면 새로 생김).\n- 인연 스토리(cs:id:n)는 set_bond_lines로 고쳐(lines 첫 원소는 배경코드, 다음 줄은 반드시 N:). 이벤트 스토리(ev:)는 set_episode_lines.\n- 메신저는 set_msg(일상 메시지 o 배열과 선택지 c=[[선생님 선택지, 학생 답장],[...]] 2쌍)와 set_msgb(인연 초대 메시지 5줄 배열). 바꾸지 않을 부분도 현재 값 그대로 다 넣어.\n- 한 캐릭터의 말투를 바꿔 달라고 하면 그 캐릭터가 나오는 스토리·인연 스토리·이벤트·메신저를 모두 찾아서 바꿔.\n- 성적·폭력적으로 지나친 내용, 실존 인물 비방은 쓰지 마.\n- message에는 무엇을 왜 바꿨는지 짧게(3~6줄) 한국어로.';
+ '- 기존 이야기를 고치려면 먼저 get_episode로 원문을 읽고, set_episode_lines로 전체 줄을 다시 줘. 편집 불가(코드 스토리)는 못 고쳐.\n- 새 이야기는 add_episode (chapter: 외전 장 이름, 없으면 새로 생김).\n- 메모리얼 대사는 set_memo(id, lines: 1~3줄, 한 줄 40자 안팎). 영상 자막으로 순서대로 나오니 흐름이 이어지게.\n- 인연 스토리(cs:id:n)는 set_bond_lines로 고쳐(lines 첫 원소는 배경코드, 다음 줄은 반드시 N:). 이벤트 스토리(ev:)는 set_episode_lines.\n- 메신저는 set_msg(일상 메시지 o 배열과 선택지 c=[[선생님 선택지, 학생 답장],[...]] 2쌍)와 set_msgb(인연 초대 메시지 5줄 배열). 바꾸지 않을 부분도 현재 값 그대로 다 넣어.\n- 한 캐릭터의 말투를 바꿔 달라고 하면 그 캐릭터가 나오는 스토리·인연 스토리·이벤트·메신저를 모두 찾아서 바꿔.\n- 성적·폭력적으로 지나친 내용, 실존 인물 비방은 쓰지 마.\n- message에는 무엇을 왜 바꿨는지 짧게(3~6줄) 한국어로.';
 var AI_TOOLS=[
  {name:'get_episode',description:'스토리 한 화의 현재 대사 줄 전체를 읽어 온다(본편 key, ev: 이벤트 key, cs:id:n 인연 스토리 key). 고치기 전에 꼭 읽어.',input_schema:{type:'object',properties:{key:{type:'string'}},required:['key']}},
  {name:'propose_changes',description:'개발자에게 보여 줄 변경안과 설명. 개발자가 확인 후 적용한다.',input_schema:{type:'object',properties:{
    message:{type:'string',description:'개발자에게 하는 설명(한국어)'},
    changes:{type:'array',items:{type:'object',properties:{
-     op:{type:'string',enum:['set_student','set_skill','set_enemy','set_stage','set_episode_lines','add_episode','set_bond_lines','set_msg','set_msgb']},
-     id:{type:'integer',description:'학생 id (set_student, set_skill, set_msg, set_msgb)'},
+     op:{type:'string',enum:['set_student','set_skill','set_enemy','set_stage','set_episode_lines','add_episode','set_bond_lines','set_msg','set_msgb','set_memo']},
+     id:{type:'integer',description:'학생 id (set_student, set_skill, set_msg, set_msgb, set_memo)'},
      index:{type:'integer',description:'스킬 번호(set_skill) 또는 임무 index(set_stage)'},
      key:{type:'string',description:'적 key(set_enemy) · 이야기 key(set_episode_lines, ev: 포함) · 인연 스토리 key cs:id:n(set_bond_lines)'},
      field:{type:'string',description:'set_student: role|stars|at|df|atx|hpx|mul|exc · set_skill: n|cd|c0|d · set_enemy: n|hp|atk|cd|at|df · set_stage: name|desc|lv|ap|gold|exp|gems|bf|en'},
@@ -902,6 +937,7 @@ function chDesc(c){
     case 'set_episode_lines':var E=origEp(c.key)||patchEp(c.key);return '스토리 <b>'+esc(E?E.t:c.key)+'</b> 대사 다시 쓰기 ('+(c.lines||[]).length+'줄)';
     case 'set_bond_lines':var bp=String(c.key||'').split(':');return '💞 <b>'+esc(NAME[bp[1]]||bp[1])+'</b> 인연 스토리 '+((+bp[2])+1)+'화 다시 쓰기 ('+Math.max(0,(c.lines||[]).length-1)+'줄)';
     case 'set_msg':return '💬 <b>'+esc(NAME[c.id]||c.id)+'</b> 일상 메시지: '+esc((c.o||[]).join(' / ').slice(0,60))+'…';
+    case 'set_memo':return '🎬 <b>'+esc(NAME[c.id]||c.id)+'</b> 메모리얼 대사: '+esc((c.lines||[]).join(' / ').slice(0,70));
     case 'set_msgb':return '💬 <b>'+esc(NAME[c.id]||c.id)+'</b> 인연 초대 메시지 '+(c.lines||[]).length+'줄';
     case 'add_episode':return '외전 「'+esc(c.chapter||'새 이야기')+'」에 새 화 <b>'+esc(c.title||'')+'</b> ('+(c.lines||[]).length+'줄)';
   }return esc(c.op);
@@ -918,6 +954,7 @@ function chCheck(c){
   if(c.op==='add_episode'&&(!Array.isArray(c.lines)||!c.lines.length))return '대사가 비었음';
   if(c.op==='set_bond_lines'){var q=String(c.key||'').split(':');if(q[0]!=='cs'||!O.cst[q[1]]||!O.cst[q[1]][+q[2]])return '없는 인연 스토리';if(!Array.isArray(c.lines)||c.lines.length<3||/:/.test(c.lines[0])||!/^N:/.test(c.lines[1]))return '형식이 틀림(배경, N:로 시작)';if(c.lines.slice(1).some(function(l){return !/^[NCMAB]:/.test(l);}))return '줄 형식이 틀림';}
   if(c.op==='set_msg'){if(!O.msg[c.id])return '메신저가 없는 학생';if(!Array.isArray(c.o)||!c.o.length||!Array.isArray(c.c)||c.c.length!==O.msg[c.id].c.length||c.c.some(function(x){return !Array.isArray(x)||!x[0]||!x[1];}))return '메시지 모양이 틀림';}
+  if(c.op==='set_memo'){if(!O.st[c.id])return '없는 학생';if(!Array.isArray(c.lines)||!c.lines.length||c.lines.length>3||c.lines.some(function(x){return !x||String(x).length>80;}))return '1~3줄이어야 함';}
   if(c.op==='set_msgb'){if(!O.msgb[c.id])return '인연 메시지가 없는 학생';if(!Array.isArray(c.lines)||c.lines.length!==O.msgb[c.id].length||c.lines.some(function(x){return !x;}))return O.msgb[c.id].length+'줄이어야 함';}
   var nums={atx:1,hpx:1,mul:1,exc:1,stars:1,hp:1,atk:1,cd:1,c0:1,lv:1,ap:1,gold:1,exp:1,gems:1,bf:1};
   if(nums[c.field]&&(typeof c.value!=='number'||!isFinite(c.value)||c.value<0))return '숫자가 아님';
@@ -935,6 +972,7 @@ function chApply(c){
     case 'set_bond_lines':var q2=c.key.split(':');csPut(+q2[1],+q2[2],c.lines[0],c.lines.slice(1));break;
     case 'set_msg':msgPut(c.id,{o:c.o.slice(0,4).map(String),c:c.c.map(function(x){return [String(x[0]),String(x[1])];})});break;
     case 'set_msgb':msgbPut(c.id,c.lines.map(String));break;
+    case 'set_memo':memoPut(c.id,c.lines.map(String));break;
     case 'add_episode':
       var nm=c.chapter||'새 이야기',C=PT.story.ch.filter(function(x){return x.n===nm;})[0];
       if(!C){C={t:(PT.story.ch.length+1)+'장',n:nm,ep:[]};PT.story.ch.push(C);}
@@ -1006,7 +1044,7 @@ $('aiEx').onclick=function(e){if(e.target.tagName==='BUTTON'){$('aiIn').value=e.
 aiProvUI();
 aiLog('a','안녕하세요! 밸런스나 스토리를 어떻게 바꾸고 싶은지 말해 주세요.\n변경안을 보여 드리면, 확인하고 「적용」을 누르면 돼요. 적용한 뒤에도 🚀 배포 전까지는 유저에게 안 가요.');
 
-function renderAll(){renderEpList();renderEpEdit();if($('t-msg').classList.contains('on'))renderMsg();if($('t-bal').classList.contains('on'))renderBal();if($('t-deploy').classList.contains('on'))renderDeploy();updCount();}
+function renderAll(){renderEpList();renderEpEdit();if($('t-msg').classList.contains('on'))renderMsg();if($('t-memo').classList.contains('on'))renderMemo();if($('t-bal').classList.contains('on'))renderBal();if($('t-deploy').classList.contains('on'))renderDeploy();updCount();}
 function initAll(){
   // 패치 대상이 없어진 값 정리
   Object.keys(PT.st).forEach(function(id){if(!O.st[id])delete PT.st[id];});Object.keys(PT.en).forEach(function(k){if(!O.en[k])delete PT.en[k];});
