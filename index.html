@@ -1330,7 +1330,7 @@ body.noMemoAnim .mm-bg,body.noMemoAnim .mm-char,body.noMemoAnim .mm-rays,body.no
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.34.0</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.35.0</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -1528,8 +1528,11 @@ var ST=[
   lines:['의사 원준입니다. 어디가 아프신가요, 선생님?','도발 처방 나갑니다. 아프지 않게… 는 못 해 드려요.','환자는 제가 지킵니다. 반드시요.']},
  {id:20,name:'민재',school:'저파르 학원',role:'스트라이커',stars:1,g:'m',style:'short',hair:'#3a3f5c',hairD:'#22263a',eye:'#6aa8ff',suit:'#33456e',suit2:'#24314f',accent:'#ffb347',halo:'#9fd8ff',glasses:0,bow:0,ex:'속공 돌파',exType:'dmg',
   lines:['선생님, 달리기 시합 하실래요? 제가 이길 거지만요!','가만히 있으면 몸이 근질근질해요.','오늘도 제일 먼저 출동!']},
- {id:21,name:'태오',school:'흐꾸흐꾸 학원',role:'탱커',stars:1,g:'m',style:'spiky',hair:'#c0603a',hairD:'#8a3a20',eye:'#58c47a',suit:'#4a4f6e',suit2:'#30344a',accent:'#7fd0ff',halo:'#ffcf6b',glasses:0,bow:0,ex:'철벽 자세',exType:'dmg',
-  lines:['뒤는 걱정 마세요. 제가 다 막을게요.','현준 선배한테 근육 수업 받는 중이에요.','어깨가 넓으면 든든하잖아요?']},
+ {id:28,name:'도시를 지키는 유일한 영웅 태오',btn:'도시의 영웅<br>태오',school:'흐꾸흐꾸 학원 · 도시 수호대',role:'탱커',stars:3,g:'m',style:'spiky',hair:'#c0603a',hairD:'#8a3a20',eye:'#58c47a',suit:'#1d3b78',suit2:'#142a57',accent:'#ffd34d',halo:'#ffcf6b',halo2:1,glasses:0,bow:0,mul:1.25,hpx:2.1,tag:'1티어 탱커 · 도시의 방패',ex:'유일한 영웅',exType:'cityhero',exc:5,
+  skills:[{n:'영웅의 방패',cd:9000,c0:3000,d:'5초간 적의 공격을 자신에게 끌어들이고, 자신이 받는 피해 -50%. (쿨타임 9초)'},
+   {n:'도시의 맹세',cd:16000,c0:8000,d:'아군 전체 체력 15% 회복, 10초간 아군 전체 받는 피해 -30%. (쿨타임 16초)'}],
+  exDesc:'1티어 탱커. 코스트 5 [유일한 영웅]: 8초간 적의 공격을 모두 끌어들이고 3초간 무적. 적 전체에게 공격력의 220% 피해와 1.5초 기절, 아군 전체 10초간 받는 피해 -30%. 스킬 2개는 각자의 쿨타임으로 사용합니다.',
+  lines:['도시는 내가 지킨다. 선생님은 내 뒤에 계세요.','예전엔 방패 하나로 버텼는데, 이제는 도시 전체를 막아요.','영웅은 혼자 남아도 서 있어야 하니까요.']},
  {id:22,name:'시우',school:'이면 학원',role:'서포터',stars:1,g:'m',style:'short',hair:'#e8e2d6',hairD:'#b8ae9c',eye:'#a77bff',suit:'#2f3a52',suit2:'#222a3d',accent:'#c79bff',halo:'#e0c8ff',halo2:1,glasses:1,bow:0,ex:'응급 처치',exType:'heal',
   lines:['다치셨어요? 붕대는 항상 챙겨 다녀요.','조용한 곳이 좋아요. 선생님 옆처럼요.','무리하지 마세요. 제가 걱정되니까요.']},
  {id:23,name:'하준',school:'가루르 학원',role:'스페셜',stars:1,g:'m',style:'spiky',hair:'#ff9fb8',hairD:'#e0708e',eye:'#ff7aa0',suit:'#5a3a7a',suit2:'#3d2856',accent:'#ffd166',halo:'#ffd1e0',glasses:0,bow:0,ex:'응원 사격',exType:'dmg',
@@ -1542,7 +1545,7 @@ var ATK_K=['normal','exp','pen','mys','son'],DEF_K=['normal','light','heavy','sp
 var AFF={normal:{},light:{exp:2,pen:.5},heavy:{pen:2,mys:.5,son:.5},spec:{exp:.5,mys:2,son:1.5},elas:{exp:.5,son:2}};
 function affMul(at,df){if(at==='unk')return 2;var r=AFF[df]||{};return r[at]||1;}
 function affName(m){return m>=2?'Weak':m>1?'Effective':m<1?'Resist':'Normal';}
-var STY={27:['unk','unk'],26:['mys','light'],25:['pen','heavy'],24:['pen','light'],19:['mys','spec'],18:['pen','light'],16:['son','light'],15:['pen','heavy'],14:['exp','light'],13:['pen','light'],20:['exp','light'],21:['pen','heavy'],22:['mys','elas'],23:['son','spec'],99:['pen','light'],100:['mys','spec'],1:['mys','light'],2:['exp','heavy'],3:['pen','light'],9:['son','elas'],5:['exp','heavy'],6:['exp','heavy'],10:['exp','elas'],11:['son','heavy'],12:['pen','elas']};
+var STY={28:['son','heavy'],27:['unk','unk'],26:['mys','light'],25:['pen','heavy'],24:['pen','light'],19:['mys','spec'],18:['pen','light'],16:['son','light'],15:['pen','heavy'],14:['exp','light'],13:['pen','light'],20:['exp','light'],21:['pen','heavy'],22:['mys','elas'],23:['son','spec'],99:['pen','light'],100:['mys','spec'],1:['mys','light'],2:['exp','heavy'],3:['pen','light'],9:['son','elas'],5:['exp','heavy'],6:['exp','heavy'],10:['exp','elas'],11:['son','heavy'],12:['pen','elas']};
 ST.forEach(function(c){var t=STY[c.id]||['normal','normal'];c.at=t[0];c.df=t[1];});
 function posOf(c){return c.role==='탱커'?'FRONT':(isRear(c)?'BACK':'MIDDLE');}
 function tyBadge(kind,k,attr){var d=kind==='a'?ATK[k]:DEF[k];return '<span class="tyb" style="--c:'+d[1]+'"'+(attr||'')+'><i>'+(kind==='a'?I_SWORD:I_SHIELD)+'</i>'+d[0]+'</span>';}
@@ -1558,7 +1561,7 @@ function affModal(c){
   openModal('상성 도움말',top+'<div class="affwrap">'+affTable()+'<div class="afleg"><span><b class="af-resist">Resist</b> 50% 반감</span><span><b class="af-normal">Normal</b> 100% 평범</span><span><b class="af-effective">Effective</b> 150% 유리</span><span><b class="af-weak">Weak</b> 200% 특효</span></div></div>'+
     '<p class="afmsg">공격 타입과 상대의 방어 타입에 따라 주는 피해가 달라져요. <b>적의 HP 막대 색</b>이 방어 타입을 나타내요.</p><p class="afmsg">'+tyBadge('a','unk')+' <b>??? 공격</b>은 어떤 장갑이든 항상 <b>200%</b> 피해를 줘요. '+tyBadge('d','unk')+' <b>??? 장갑</b>은 모든 공격을 100%로 받아요. (코드네임 HSB 전용)</p><p class="hint">임무 정보 창에서 적의 공격·방어 타입을 확인하고, 상성이 좋은 학생으로 편성해 보세요. 적이 학생을 공격할 때도 같은 규칙이 적용돼요.</p>');
 }
-var POOL3=[100,2,9,10,6,11,12,13,14,18,19,24,25,26,27],POOL2=[3,5,16],POOL1=[20,21,22,23],STD3=[100,2,9,6];
+var POOL3=[100,2,9,10,6,11,12,13,14,18,19,24,25,26,27,28],POOL2=[3,5,16],POOL1=[20,22,23],STD3=[100,2,9,6];
 var KEY='gay-archive-save-v2',AP_MS=20000;
 function welcomeMail(){return {id:'welcome',title:'G@Y Archive에 오신 것을 환영합니다!',body:'신입 선생님을 위한 환영 선물이에요. 모집과 임무에 자유롭게 사용하세요.',gems:3000,ap:999,t:Date.now(),got:0};}
 function freshSave(){return {owned:[99],cur:99,gems:0,gold:0,ap:0,apT:Date.now(),lv:1,exp:0,name:'선생님',prologue:false,tut:0,tutBonus:0,tutPulled:0,slv:{99:1},sxp:{},clear:{},story:{},bk:{},wp:{},cst:{},frag:{},uni:0,pity:0,team:[99],mail:[welcomeMail()],q:{d:'',n:{},g:{}},an:{},ag:{},msg:{},bond:{},bmsg:{},cafeT:Date.now(),spd:1,gg:0,bf:0,clearH:{},att:{n:0,d:''},shop:{d:'',b:{}}};}
@@ -1575,6 +1578,8 @@ try{var s0=JSON.parse(localStorage.getItem(KEY)||'null');if(s0&&Array.isArray(s0
   if(!save.team.length)save.team=[save.owned[0]];
 }}catch(e){}
 /* 삭제된 학생 정리 (예: 1.9.0의 id 17) */
+var HAD21=(save.owned||[]).indexOf(21)>-1||(save.team||[]).indexOf(21)>-1;
+if(!save.taeoMig){['bond','bmsg','msg','slv','sxp','bk','wp','frag'].forEach(function(k){if(save[k]&&save[k][21]!=null){if(save[k][28]==null)save[k][28]=save[k][21];delete save[k][21];}});}
 (function(){var ok=function(id){return !!byId(id);};
   save.owned=(save.owned||[]).filter(ok);if(!save.owned.length)save.owned=[99];
   save.team=(save.team||[]).filter(ok);if(!save.team.length)save.team=[save.owned[0]];
@@ -1585,6 +1590,14 @@ if(!save.evShift){save.evShift=1;if(save.evt&&save.evt.cl){var nc={};Object.keys
 if(!save.fix24){save.fix24=1;if(save.owned.indexOf(20)>-1&&save.owned.indexOf(24)<0){save.owned.push(24);save.slv[24]=save.slv[20]||1;}}
 if(save.uni>0){save.bf=(save.bf||0)+save.uni*3;save.unix=save.uni;save.uni=0;}
 (save.mail||[]).forEach(function(m){if(m.id==='jio1'){m.title=m.title.replace('정지오','이수현');m.body=m.body.replace('정지오','이수현');}});
+if(!save.taeoMig){save.taeoMig=1;
+  var had21=HAD21||save.owned.indexOf(21)>-1;save.owned=save.owned.filter(function(x){return x!==21;});if(!save.owned.length)save.owned=[99];
+  save.team=(save.team||[]).filter(function(x){return x!==21;});if(!save.team.length)save.team=[save.owned[0]];if(save.cur===21)save.cur=save.owned[0];
+  ['bond','bmsg','msg','slv','sxp','bk','wp','frag'].forEach(function(k){if(save[k]&&save[k][21]!=null){if(save[k][28]==null)save[k][28]=save[k][21];delete save[k][21];}});
+  if(save.cst)Object.keys(save.cst).forEach(function(k){if(k.indexOf('21_')===0){save.cst['28_'+k.slice(3)]=save.cst[k];delete save.cst[k];}});
+  if(had21)save.mail.push({id:'taeo_mig',title:'태오 개편 안내 · 보상',body:'기존 태오(★1)가 「도시를 지키는 유일한 영웅 태오」(★3 탱커)로 새로 태어났어요. 기존 태오는 정리되고, 대신 10회 모집 젬을 드려요. 픽업 모집에서 새 태오를 만나 보세요! (인연은 그대로 이어져요)',t:Date.now(),got:0,gems:1200});
+  persist();
+}
 if(!save.jioMail){save.jioMail=1;save.mail.push({id:'jio1',title:'[초보 선생님 지원] 강도@@이수현 지급',body:'처음 시작한 선생님을 돕기 위해 복면 쓴 지원군이 왔어요! 받기를 누르면 강도@@이수현가 합류합니다.',stu:15,gems:300,t:Date.now(),got:0});}
 if(!save.roseMail){save.roseMail=1;save.mail.push({id:'rose10',title:'제조 오픈 기념 · 장미꽃 10개',body:'새로 생긴 제조 기능과 카페 선물을 기념해 장미꽃 10개를 보내요. 카페에 놀러 온 학생에게 선물해 보세요!',items:{rose:10},t:Date.now(),got:0});}
 if(!save.matMail){save.matMail=1;save.mail.push({id:'mat1',title:'신규 돌파 재료 지급',body:'게이그마와 벨레프가 추가됐어요! 학생 상세의 신비 해방에서 부족한 조각 대신 사용할 수 있어요.',gg:30,bf:12,t:Date.now(),got:0});}
@@ -2026,7 +2039,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.34.0',UPD=null;
+var GAME_VER='1.35.0',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -2539,7 +2552,7 @@ function fillRoster(){
   $('rgrid').innerHTML=h;
 }
 /* ================= RECRUIT ================= */
-var PICK=[{id:27,neo:1},{id:26,neo:1},{id:25,neo:1},{id:24,neo:1},{id:19,neo:1},{id:18,neo:1},{std:1}];
+var PICK=[{id:28,neo:1},{id:27,neo:1},{id:26,neo:1},{id:25,neo:1},{id:24,neo:1},{id:19,neo:1},{id:18,neo:1},{std:1}];
 var RATE3=.07,RATEPK=.03,RATE2=.20,PITY=150;
 var RC={sel:0};
 function renderRecruit(){
@@ -3013,7 +3026,7 @@ var STAGES=[
  {id:'EV-6',name:'코드네임 HSB',desc:'괴물들을 거느린 의문의 생존자가 광장의 냄비 앞에서 기다립니다. 10초마다 「코드 실행: 정밀 저격」으로 체력 비율이 가장 낮은 학생(도발 중인 학생이 있으면 그 학생)에게 공격력 300% 치명타를 쏩니다. 다른 적이 살아 있으면 받는 피해 -30%. 체력이 절반 아래면 6초마다 저격합니다. (제한 시간 90초)',lv:70,ap:20,gold:45000,exp:800,sexp:640,gems:200,en:['fzchick','fztteok','hsb'],ev:1,sx:28,can:100,bf:3},
 ];
 var ZONES=['제1구역 · 저파르 학원 외곽','제2구역 · 이면 학원 지하','제3구역 · 의무실 연구동','제4구역 · 가루르 학원 축제장','제5구역 · 흐꾸흐꾸 체육관','제6구역 · 시계탑','제7구역 · 되살아난 기계 공장','제8구역 · 종지기의 심장','제9구역 · 학원 서버실'];
-var HFR=[99,100,2,9,6,10,11,12,13,14,15,16,18,19,24,25,26,27,3,5,20,21,22,23];
+var HFR=[99,100,2,9,6,10,11,12,13,14,15,16,18,19,24,25,26,27,28,3,5,20,22,23];
 var MM_HARD=false,H_LIM=3;
 function hFrag(i){return HFR[i%HFR.length];}
 function hTries(i){if(!save.hday||save.hday.d!==today())save.hday={d:today(),n:{}};return H_LIM-(save.hday.n[i]||0);}
@@ -3525,6 +3538,10 @@ function useEx0(k){
     for(var wi=0;wi<3&&fw.length;wi++){(function(t4,n){setTimeout(function(){if(B&&!B.over&&t4.alive){shot(u,t4);fx('ring',t4,'#ffffff');fx('slash',t4,'#ff3b3b');dealDmg(u,t4,Math.round(u.atk*(1+.1*(u.rage||0))*1.9*(bkOf(u.c)>=4?1.2:1)),n===2);if(t4.alive){t4.t=Math.max(t4.t,0)+2000;floatNum(t4,'묶임!','rage');}}},200+n*260);})(fw.splice((wi===0&&B.aimT&&fw[0]===B.aimT)?0:rnd(fw.length),1)[0],wi);}
   }else if(u.c.exType==='websup'){
     ps.forEach(function(a){if(a.alive){a.ab=10000;var hw=Math.round(a.max*.15);a.hp=Math.min(a.max,a.hp+hw);fx('ring',a,'#7fe7ff');fx('plus',a,'#7fe7ff','✚');floatNum(a,'+'+hw,'heal');setTimeout(function(){if(B&&!B.over)floatNum(a,'공격 UP','rage');},140);}});
+  }else if(u.c.exType==='cityhero'){
+    ps.forEach(function(a){a.taunt=0;});u.taunt=8000;u.inv=3000;fxFlash('#ffd34d');fx('aura',u,'#ffd34d');fx('ring',u,'#ffffff');floatNum(u,'유일한 영웅!','rage');
+    foesOf(u).forEach(function(tb,i){setTimeout(function(){if(B&&!B.over&&tb.alive){shot(u,tb);fx('burst',tb,'#ffd34d');fx('ring',tb,'#ffd34d');dealDmg(u,tb,Math.round(u.atk*(1+.1*(u.rage||0))*2.2*(bkOf(u.c)>=4?1.2:1)),i===0);if(tb.alive){tb.t=Math.max(tb.t,0)+1500;floatNum(tb,'기절!','rage');}}},220+i*110);});
+    ps.forEach(function(a){if(a.alive){a.db=10000;fx('plus',a,'#ffd34d','🛡');setTimeout(function(){if(B&&!B.over)floatNum(a,'방어 UP','heal');},120);}});
   }else if(u.c.exType==='guard'){
     ps.forEach(function(a){a.taunt=0;});u.taunt=6000;fx('aura',u,'#ff4f8b');
     if(u.hp<u.max*.5){
@@ -3551,6 +3568,12 @@ function useMs0(k,j){
     fxFlash('#ff3b3b');fx('ring',u,'#ff3b3b');
     var tk=aimOr(u,f.slice().sort(function(a,b){return b.hp-a.hp;})[0]);
     if(tk){shot(u,tk);floatNum(u,'보인다…','rage');setTimeout(function(){if(!B||B.over||!tk.alive)return;fx('ring',tk,'#ff3b3b');fx('slash',tk,'#ffffff');fx('burst',tk,'#ff3b3b');var isB=!!(tk.k&&(tk.k==='boss'||(ETYPE[tk.k]&&ETYPE[tk.k].boss)||BOSS[tk.k]));if(isB){floatNum(tk,'급소 명중!','rage');dealDmg(u,tk,Math.round(tk.max*.12),true);}else{floatNum(tk,'즉사!','rage');dealDmg(null,tk,Math.round(tk.hp*10+999),true);}},260);}
+    btHud();return true;
+  }
+  if(u.c.id===28){
+    var ps28=B.units.filter(function(x){return x.side==='p'&&x.alive;});
+    if(j===0){fxFlash('#ffd34d');ps28.forEach(function(a){a.taunt=0;});u.taunt=5000;u.gd=5000;fx('aura',u,'#ffd34d');fx('ring',u,'#ffd34d');fx('plus',u,'#ffd34d','🛡');floatNum(u,'영웅의 방패!','rage');}
+    else{fxFlash('#7fd6ff');floatNum(u,'도시의 맹세','rage');ps28.forEach(function(a){var h=Math.round(a.max*.15);a.hp=Math.min(a.max,a.hp+h);a.db=Math.max(a.db||0,10000);fx('ring',a,'#7fd6ff');fx('plus',a,'#6dff9a','✚');floatNum(a,'+'+h,'heal');});}
     btHud();return true;
   }
   if(u.c.id===27){
@@ -3755,7 +3778,7 @@ function quitBattle(){
    코드: wj 원준 · sa 서준 · sb 승빈 · hj 흐꾸흐꾸 현준 · su 수현 · hs 현수 · do 승우 · pk 흐꾸파퀴 현준
          dr 의사 원준 · mj 민재 · to 태오 · sw 시우 · ha 하준 · dy 도윤 · jh 지후            */
 var SPKX={hk:[26,'가루르 학원'],jo:[25,'저파르 학원'],gh:[19,'흐꾸흐꾸 학원'],hsb:[27,'소속 불명'],c11:[18,'크레이지 11 편의점'],wj:[99,'학생회'],sa:[1,'학생회장'],sb:[100,'가루르 학원'],hj:[2,'흐꾸흐꾸 학원'],su:[9,'이면 학원',0,'수현'],hs:[9,'이면 학원',1,'현수'],
-  'do':[6,'세이렌 고등학교'],pk:[11,'흐꾸흐꾸 학원'],dr:[12,'저파르 학원 의무실'],mj:[20,'저파르 학원'],to:[21,'흐꾸흐꾸 학원'],sw:[22,'이면 학원'],ha:[23,'가루르 학원 응원단'],dy:[3,'아르카 학원'],jh:[5,'하이브리드 아카데미']};
+  'do':[6,'세이렌 고등학교'],pk:[11,'흐꾸흐꾸 학원'],dr:[12,'저파르 학원 의무실'],mj:[20,'저파르 학원'],to:[28,'도시 수호대'],sw:[22,'이면 학원'],ha:[23,'가루르 학원 응원단'],dy:[3,'아르카 학원'],jh:[5,'하이브리드 아카데미']};
 var RW={n:{gems:80,gold:3000},m:{gems:120,gold:5000,gg:3},f:{gems:250,gold:10000,gg:10,bf:3}};
 var STORY=[
 {t:'1부',n:'저파르 학원의 종소리',ch:[
@@ -4199,7 +4222,7 @@ var WPN={
  11:{n:'정점의 권갑',d:'수없이 단련한 끝에 빛을 얻은 무술가의 건틀릿.',ic:'bell'},
  12:{n:'도발의 청진기',d:'환자의 시선을 한 몸에 모으는 의사의 청진기. 들을수록 마음이 단단해진다.',ic:'head'},
  20:{n:'번개 운동화',d:'누구보다 먼저 현장에 닿게 해 주는 민재의 애장품.',ic:'bell'},
- 21:{n:'거북 등껍질 방패',d:'작아 보여도 무엇이든 막아 내는 단단한 방패.',ic:'shield'},
+ 28:{n:'도시 수호자의 대방패',d:'금 간 자리마다 도시 사람들의 이름이 새겨진 방패. 한 번도 뒤로 물러선 적이 없다.',ic:'shield'},
  22:{n:'하얀 구급 상자',d:'언제나 꽉 채워 두는 시우의 구급 상자.',ic:'head'},
  23:{n:'응원 확성기',d:'하준의 목소리를 학원 끝까지 전해 주는 확성기.',ic:'staff'},
  10:{n:'콤비 쌍열쇠',d:'두 사람이 나눠 가진, 어디든 열리는 한 쌍의 열쇠고리.',ic:'key'}
@@ -4345,7 +4368,7 @@ CST[20]=[
  ['court','N:운동장 트랙 위로 누군가 바람처럼 지나갔다.','C:어, 선생님! 방금 기록 봤어요? 개인 최고 기록이에요!','M:빠르다. 무슨 일로 그렇게 급해?','C:급한 건 없어요. 그냥 달리는 게 좋아요!','M:그럼 다음엔 임무 현장까지 달려 줘.','C:맡겨 주세요! 제일 먼저 도착할게요.'],
  ['room','N:해 질 녘, 민재가 벤치에 앉아 운동화 끈을 묶고 있었다.','C:사실 저, 예전엔 느리다고 놀림받았어요.','M:지금은 아무도 못 따라잡는데?','C:매일 아침 한 바퀴씩 더 뛰었거든요. 그게 쌓였어요.','M:멋지다. 그 한 바퀴가 너를 만들었네.','C:헤헤, 선생님이 알아주니까 오늘은 두 바퀴 더 뛸래요!'],
  ['court','N:민재가 번쩍이는 운동화 한 켤레를 내밀었다.','C:선생님, 이거 제 첫 대회 때 신은 운동화예요.','M:이렇게 소중한 걸?','C:선생님 덕분에 더 멀리 뛰고 싶어졌어요. 그러니까 받아 주세요!','M:고마워. 대신 같이 뛰자.','N:두 사람의 발소리가 노을 진 트랙 위에 나란히 울렸다.']];
-CST[21]=[
+CST[28]=[
  ['court','N:정문 앞, 덩치 큰 학생이 팔짱을 끼고 서 있었다.','C:선생님 오셨어요? 오늘 정문 수비는 제가 맡았어요.','M:혼자서 괜찮아?','C:현준 선배가 그랬어요. 근육은 배신하지 않는다고요.','M:그 말, 학원에서 유행이구나.','C:네! 그래서 저도 매일 한 세트 더 해요.'],
  ['room','N:훈련이 끝난 체육관, 태오가 금 간 방패를 닦고 있었다.','C:방패에 금이 갈 때마다 조금 무서워요. 언젠가 다 못 막을까 봐요.','M:그땐 내가 같이 막을게.','C:선생님이요? 선생님은 근육이…','M:마음의 근육은 자신 있어.','C:푸핫, 그럼 둘이면 무적이겠네요!'],
  ['court','N:태오가 등에 멘 동그란 방패를 내려놓았다.','C:선생님, 이 방패 받아 주세요. 거북이 등껍질처럼 단단해요.','M:너한테 꼭 필요한 거잖아.','C:이제 방패 없이도 버틸 만큼 강해졌어요. 선생님 덕분에요.','M:그럼 소중히 간직할게.','N:방패 위로 석양이 둥글게 비쳤다.']];
@@ -4404,7 +4427,7 @@ var CST45={
  ['court','N:운동장, 민재가 발목에 붕대를 감고 앉아 있었다.','C:…선생님. 저 처음으로 달리기 시합에서 졌어요.','M:괜찮아?','C:발목보다 마음이 더 아파요. 빠른 거 말고는 잘하는 게 없는데.','M:넘어진 친구한테 제일 먼저 달려가는 것도 잘하잖아. 저번에 봤어.','C:…그거, 1등보다 기분 좋았어요.','N:민재의 표정이 바람처럼 금방 밝아졌다.'],
  ['court','N:학원 마라톤 대회 날.','C:선생님, 저 오늘은 1등 말고 다른 목표가 있어요.','M:뭔데?','C:마지막 주자까지 다 같이 결승선 들어오기! 제가 맨 뒤에서 달릴 거예요.','M:민재다운 목표다.','C:번개 운동화도 오늘은 천천히 달려 주겠죠?','N:그날 결승선을 마지막으로 통과한 학생은, 가장 빠른 학생이었다.']
 ],
-21:[
+28:[
  ['gym','N:체육관 구석, 태오가 금 간 방패를 붙이고 있었다.','C:선생님, 이 방패 버려야 할까요? 너무 많이 막아서요.','M:금 간 만큼 많은 걸 지켰다는 거잖아.','C:…현준 선배도 그렇게 말했어요. 근육도 찢어지면서 자란대요.','M:방패도 그런가 보다.','C:그럼 안 버릴래요! 금마다 이름 붙일 거예요. 오늘 지킨 사람 이름으로요.','N:첫 번째 금에, 작은 글씨로 「선생님」이 적혔다.'],
  ['court','N:흐꾸흐꾸 학원 신입생 환영식.','C:선생님, 저 이제 선배예요! 후배가 생겼어요!','M:벌써? 태오 선배라니 어색하다.','C:헤헤, 저도요. 그래서 거북 방패를 후배한테 물려줄까 했는데요…','C:선생님이 갖고 계신 게 좋겠어요. 제가 처음 지킨 사람이니까요.','M:고마워, 태오 선배.','N:거북 등껍질 방패에 새겨진 이름들이 햇살에 빛났다.']
 ],
@@ -4440,7 +4463,7 @@ var MSGB={
 6:['선생님, 체육관으로 와요. 방패 막기 보여 줄게요.','…밤 운동장이에요. 잠깐 와 줄 수 있어요?','선생님! 교실로 와요. 대박인 거 받았어요.','선생님, 저 오늘 뭐 달라진 거 없어요?','시계탑 아래에서 기다릴게요. 할 말 있어요.'],
 10:['현수: 선생님 비켜요!! 아니 와요!! 복도예요!','승빈: 빈 교실에서 둘이 기다릴게요. 둘이.','현수: 노을 운동장! 승빈: 열쇠 들고!','현수: 2인 3각 심판 구해요! 승빈: 뇌물 있음.','승빈: 옥상으로 와요. 현수: 별 보러!'],
 20:['선생님! 초대장 배달 왔어요! 아니, 그냥 보고 싶어서요!','선생님, 벤치에서 신발 끈 묶는 중이에요. 오세요!','운동장으로 와 주세요! 번개 운동화 보여 드릴게요!','…선생님, 운동장이에요. 발목 좀 다쳤어요.','마라톤 대회 응원 와 주세요!!'],
-21:['선생님! 정문 지키는 중이에요! 괜찮으시면 오세요!','체육관이에요. 방패 얘기 좀 들어 주세요.','선생님, 드릴 게 있어요. 정문으로요!','방패에 금이 갔어요… 체육관이에요.','저 선배 됐어요!! 환영식 오세요!'],
+28:['선생님! 정문 지키는 중이에요! 괜찮으시면 오세요!','체육관이에요. 방패 얘기 좀 들어 주세요.','선생님, 드릴 게 있어요. 정문으로요!','방패에 금이 갔어요… 체육관이에요.','저 선배 됐어요!! 환영식 오세요!'],
 22:['…붕대 남는 게 있어요. 필요하시면 의무실로요.','비 오네요. 처마 밑에 있어요.','…의무실로 와 주시겠어요? 드릴 게 있어요.','…감기 걸렸어요. 아, 오시라는 건 아니고요.','동아리 첫 모임이에요. 와 주시면 덜 떨릴 것 같아요.'],
 23:['선생님 파이팅!! 운동장에서 응원 연습 중!!','…목 쉬었어요. 그래도 보고 싶어요.','선생님!! 확성기 생겼어요!! 운동장!!','…응원석에 혼자 있어요.','졸업식 리허설 보러 오세요!! 응원 준비 완료!!']
 };
@@ -4824,7 +4847,7 @@ var MSG={
  10:{o:['현수: 선생님! 승빈이 또 내 등에서 안 내려와요!','승빈: 편해서 그래. 선생님도 한번 업혀 봐요.'],c:[['사이좋게 지내.','현수: 맨날 사이좋거든요! 승빈: 맨날 싸우면서요.'],['오늘도 활기차네.','현수: 에너지 충전 완료! 승빈: 나는 업혀서 충전.']],r:{gems:30}},
  3:{o:['선생님, 출석부 정리가 끝났습니다.','오늘 일정에 여유가 있으니 휴식을 권합니다.'],c:[['고마워, 수고했어.','별말씀을요. 계획대로 진행되어 기쁩니다.'],['같이 차 한 잔 하자.','…좋습니다. 안경만 닦고 가겠습니다.']],r:{gems:30}},
  20:{o:['선생님! 방금 운동장 열 바퀴 돌았어요!','다음 임무 언제예요? 몸이 근질근질해요.'],c:[['쉬엄쉬엄 해.','쉬는 것도 달리면서 할게요!'],['대단한데?','헤헤, 선생님이 봐 주시니까 더 빨라져요!']],r:{gems:20}},
- 21:{o:['선생님, 오늘 정문 이상 없어요.','현준 선배한테 근육 칭찬받았어요!'],c:[['수고했어.','선생님 한마디면 방패가 더 단단해져요.'],['나도 근육 좀 만들까?','언제든 같이 해요! 한 세트부터!']],r:{gems:20}},
+ 28:{o:['선생님, 오늘도 도시 이상 없어요.','현준 선배한테 근육 칭찬받았어요!'],c:[['수고했어.','선생님 한마디면 방패가 더 단단해져요.'],['나도 근육 좀 만들까?','언제든 같이 해요! 한 세트부터!']],r:{gems:20}},
  22:{o:['…선생님, 오늘 컨디션 괜찮으세요?','붕대 새로 들어왔어요. 필요하면 말씀하세요.'],c:[['덕분에 괜찮아.','…다행이에요.'],['시우는 괜찮아?','저요? …물어봐 주셔서 고마워요.']],r:{gems:20}},
  23:{o:['선생님!! 오늘도 파이팅!!','응원 연습하다 목 쉬었어요. 헤헤.'],c:[['목 아끼자.','넵! 대신 마음속으로 크게 응원할게요!'],['나도 파이팅!','와, 선생님 응원 최고예요!']],r:{gems:20}},
  5:{o:['선생님, 체력 하나는 자신 있어요!','무거운 짐 있으면 말씀하세요. 다 옮겨 드릴게요.'],c:[['그럼 부탁 좀 할게.','맡겨 주세요! 한 번에 다 들고 갈게요.'],['무리는 하지 마.','헤헤, 선생님은 걱정도 많으세요.']],r:{gems:30}}
