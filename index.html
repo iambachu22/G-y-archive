@@ -953,6 +953,17 @@ button.tyb,[data-aff].tyb{cursor:pointer;border:0}
 .terms .tm-row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;background:#f2f8ff;margin-bottom:10px;font-size:26px;font-weight:700;color:#14284f}
 .terms .tm-row input{width:34px;height:34px;accent-color:#2a8cff}.terms .tm-row em{font-style:normal;font-size:22px;color:#e0456a;margin-left:auto}.terms .tm-row em.opt{color:#6a7a96}
 .terms .tm-all{background:#dbeeff;border:3px solid #9fd0ff;font-size:28px}
+.live-ban{position:absolute;left:50%;top:118px;transform:translateX(-50%);z-index:850;display:flex;align-items:center;gap:18px;max-width:1500px;padding:14px 30px;border-radius:16px;background:linear-gradient(90deg,#1d5fd8,#3fa2ff);color:#fff;box-shadow:0 10px 30px rgba(10,40,120,.45);border:3px solid #fff;animation:liveIn .5s cubic-bezier(.2,.9,.3,1.2)}
+.live-ban b{font:400 32px var(--f-ui);white-space:nowrap}.live-ban span{font-size:26px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.live-ban em{font-style:normal;background:#ffd34d;color:#5a3a00;border-radius:10px;padding:2px 12px;font-weight:900;font-size:22px}
+.live-ban.out{opacity:0;transform:translate(-50%,-30px);transition:.6s}
+@keyframes liveIn{from{opacity:0;transform:translate(-50%,-40px)}to{opacity:1;transform:translate(-50%,0)}}
+.live-pop p{font-size:28px;line-height:1.6;font-weight:600}.live-gift{color:#c0392b;font-weight:900!important}
+.live-list{background:#eef6ff;border:3px solid #9fd0ff;border-radius:14px;padding:12px 18px;margin-bottom:14px}.live-list h4{margin:0 0 8px;font:400 28px var(--f-ui);color:#1d5fd8}
+.live-it{border-top:2px dashed #cfe3f8;padding:8px 0}.live-it:first-of-type{border-top:0}.live-it b{font-size:24px}.live-it p{margin:4px 0;font-size:22px}.live-it small{color:#6a7a96;font-size:18px}
+.lc label{display:block;font-size:22px;font-weight:800;color:#14284f;margin-bottom:10px}.lc input,.lc textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:10px 14px;font-size:24px;border-radius:10px;border:2px solid #bcd6f0;font-family:inherit}
+.lc-row{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}.lc-row>span{width:150px;font-size:22px;font-weight:800;color:#14284f}.lc-row input{flex:1;margin:0}
+.lc-op{padding:8px 16px;border-radius:10px;border:2px solid #bcd6f0;background:#fff;font-size:20px;font-weight:800;color:#2c4d94}.lc-op.on{background:#2a8cff;color:#fff;border-color:#2a8cff}
+.lc-cur{display:flex;align-items:center;gap:12px;background:#f2f8ff;border-radius:10px;padding:8px 12px;margin-bottom:6px}.lc-cur b{flex:1;font-size:22px}.lc-cur small{font-size:18px;color:#6a7a96}
 .ct-box{margin-top:18px;text-align:left}.ct-box h4{margin:0 0 8px;font:400 34px var(--f-ui);color:#2c4d94}
 .ct-row{display:grid;gap:14px}
 .ct-c{position:relative;background:#fff;border-radius:14px;border:3px solid #cfe0f2;padding:10px 12px;display:grid;grid-template-columns:76px 1fr;column-gap:10px;align-items:center}
@@ -1192,7 +1203,7 @@ button.tyb,[data-aff].tyb{cursor:pointer;border:0}
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.27.0</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.28.0</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -1878,15 +1889,15 @@ setInterval(function(){
 var tt=0;
 function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on');},1800);}
 function openModal(title,html){$('mtitle').textContent=title;$('mbody').innerHTML=html;$('modal').hidden=false;}
-function closeModal(){$('modal').hidden=true;$('mbody').innerHTML='';}
+function closeModal(){$('modal').hidden=true;$('mbody').innerHTML='';if(typeof LIVE!=='undefined')LIVE.busy=false;}
 $('mclose').addEventListener('click',closeModal);
 $('modal').addEventListener('click',function(e){if(e.target===$('modal'))closeModal();});
 
-function noticeModal(){openModal('공지','<p><b>G@Y Archive 프로토타입 빌드 0.3.0</b></p><p>이번 업데이트: <b>편성</b>, <b>메신저</b>, <b>미션</b>, <b>우편함</b>, 학생 <b>돌파</b> 시스템이 추가되었고, 모집 확률이 조정되었습니다.</p><p>새 픽업 <b>가루르 승빈</b>과 후방 지원 <b>흐꾸흐꾸 현준</b>을 만나 보세요. 처음 시작하면 우편함에서 환영 선물을 받을 수 있어요.</p><p>진행 상황은 이 브라우저에 저장됩니다.</p>');}
+function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프로토타입 빌드 0.3.0</b></p><p>이번 업데이트: <b>편성</b>, <b>메신저</b>, <b>미션</b>, <b>우편함</b>, 학생 <b>돌파</b> 시스템이 추가되었고, 모집 확률이 조정되었습니다.</p><p>새 픽업 <b>가루르 승빈</b>과 후방 지원 <b>흐꾸흐꾸 현준</b>을 만나 보세요. 처음 시작하면 우편함에서 환영 선물을 받을 수 있어요.</p><p>진행 상황은 이 브라우저에 저장됩니다.</p>');}
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.27.0',UPD=null;
+var GAME_VER='1.28.0',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -1985,7 +1996,7 @@ function devModal(){
   openModal('개발자 메뉴','<div class="kv"><b>재화 무제한</b><span style="color:'+(on?'#22a35a':'#8a98b0')+';font-weight:900">'+(on?'켜짐 ∞':'꺼짐')+'</span></div>'+
     '<p class="hint" style="margin:10px 0">켜면 젬·크레딧·행동력·게이그마·벨레프가 계속 가득 찬 상태로 유지돼요. 끌 때 켜기 전 재화로 되돌리거나, 지금 재화를 그대로 둘 수 있어요.</p>'+
     '<div class="row">'+(on?'<button class="cta" data-act="devoff">끄기 (켜기 전 재화로 복구)</button><button class="cta ghost" data-act="devkeep">끄기 (지금 재화 유지)</button>':'<button class="cta alt" data-act="devon">재화 무제한 켜기</button>')+'<button class="cta ghost" data-act="closem">닫기</button></div>'+
-    '<div class="row" style="margin-top:12px"><button class="cta alt" data-act="devrb">↺ 재화 되돌리기</button></div>'+
+    '<div class="row" style="margin-top:12px"><button class="cta alt" data-act="devrb">↺ 재화 되돌리기</button><button class="cta" data-act="livecomp">📢 실시간 알림 보내기</button></div>'+
     '<p class="hint" style="margin-top:14px">타이틀 화면의 Ver 글자를 7번 누르면 이 메뉴가 열려요. 한 번 연 뒤에는 MENU에도 버튼이 생겨요.</p>');
 }
 var DEV_N={gems:'젬',gold:'크레딧',ap:'행동력',gg:'게이그마',bf:'벨레프',can:'통조림'};
@@ -5422,7 +5433,7 @@ stage.addEventListener('click',function(e){
   }
   var a=t.closest('[data-act]'),tn=t.closest('[data-toast]'),nv=t.closest('[data-nav]');
   if(a){var ac=a.getAttribute('data-act');
-    if(ac==='prev')cycle(-1);else if(ac==='next')cycle(1);else if(ac==='notice')noticeModal();else if(ac==='menu')menuModal();else if(ac==='save')saveModal();else if(ac==='mysnd')sndModal();else if(ac==='svload')saveLoad();else if(ac==='svcopy'){var ta=$('svc');ta.select();var done=function(){toast('저장 코드를 복사했어요');};if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(done,function(){try{document.execCommand('copy');done();}catch(x){toast('코드를 길게 눌러 직접 복사하세요');}});else{try{document.execCommand('copy');done();}catch(x){}}}else if(/^(acct|net)/.test(ac))netAct(ac);else if(ac==='closem')closeModal();else if(ac==='sfx'){sfxOn=!sfxOn;try{localStorage.setItem('gay-archive-sfx',sfxOn?'on':'off');}catch(x){}a.textContent='효과음 '+(sfxOn?'끄기':'켜기');if(sfxOn)sfx('ok');}else if(ac==='replay'){closeModal();startStory('ep1',false);}else if(ac==='att')attModal();else if(ac==='attgo')attClaim();else if(ac==='updgo'){try{persist();}catch(x){}location.reload();}else if(ac==='dev')devModal();else if(ac==='devon')devSet('on');else if(ac==='devoff')devSet('restore');else if(ac==='devkeep')devSet('keep');else if(ac==='termsok')termsOk();else if(ac==='appexit'){try{window.Capacitor.Plugins.App.exitApp();}catch(e){closeModal();}}else if(ac.indexOf('devrb')===0)devRollback(ac.slice(5));
+    if(ac==='prev')cycle(-1);else if(ac==='next')cycle(1);else if(ac==='notice')noticeModal();else if(ac==='menu')menuModal();else if(ac==='save')saveModal();else if(ac==='mysnd')sndModal();else if(ac==='svload')saveLoad();else if(ac==='svcopy'){var ta=$('svc');ta.select();var done=function(){toast('저장 코드를 복사했어요');};if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(done,function(){try{document.execCommand('copy');done();}catch(x){toast('코드를 길게 눌러 직접 복사하세요');}});else{try{document.execCommand('copy');done();}catch(x){}}}else if(/^(acct|net)/.test(ac))netAct(ac);else if(ac==='closem')closeModal();else if(ac==='sfx'){sfxOn=!sfxOn;try{localStorage.setItem('gay-archive-sfx',sfxOn?'on':'off');}catch(x){}a.textContent='효과음 '+(sfxOn?'끄기':'켜기');if(sfxOn)sfx('ok');}else if(ac==='replay'){closeModal();startStory('ep1',false);}else if(ac==='att')attModal();else if(ac==='attgo')attClaim();else if(ac==='updgo'){try{persist();}catch(x){}location.reload();}else if(ac==='dev')devModal();else if(ac==='devon')devSet('on');else if(ac==='devoff')devSet('restore');else if(ac==='devkeep')devSet('keep');else if(ac==='termsok')termsOk();else if(ac==='liveok'){closeModal();LIVE.busy=false;}else if(ac==='livemail'){closeModal();LIVE.busy=false;go('mail');}else if(ac==='livecomp')liveComposer();else if(ac.indexOf('lc')===0)liveAct(ac);else if(ac==='appexit'){try{window.Capacitor.Plugins.App.exitApp();}catch(e){closeModal();}}else if(ac.indexOf('devrb')===0)devRollback(ac.slice(5));
     return;}
   if(nv){
     var n=nv.getAttribute('data-nav');
@@ -5485,7 +5496,9 @@ function termsModal(){
 function termsOk(){
   var bad=[].some.call(document.querySelectorAll('.tmc[data-req]'),function(c){return !c.checked;});
   if(bad){toast('필수 항목에 동의해 주세요');return;}
+  var pushOk=[].some.call(document.querySelectorAll('.tmc:not([data-req])'),function(c){return c.checked;});
   try{localStorage.setItem('ga-terms','1');}catch(e){}closeModal();sfx('ok');toast('환영합니다, 선생님!');
+  try{if(pushOk&&('Notification' in window)&&Notification.permission==='default')Notification.requestPermission();}catch(e){}
 }
 function appMode(){
   try{
@@ -5497,6 +5510,110 @@ function appMode(){
 try{document.body.appendChild($('rotateTip'));}catch(e){}
 $('boot').addEventListener('click',function(e){e.stopPropagation();if(BOOT.step<3)bootStep();});
 (function(){var sk=false;try{sk=localStorage.getItem('ga-skipboot')==='1';}catch(e){}if(sk){BOOT.step=3;bootEnd();}else setTimeout(bootStep,60);})();
+
+
+/* ================= 실시간 알림 (notice.json 폴링) ================= */
+var LIVE_REPO='iambachu22/G-y-archive',LIVE_URL='https://iambachu22.github.io/G-y-archive/notice.json';
+var LIVE={data:null,q:[],busy:false,last:0};
+function liveSeen(){if(!save.liveSeen)save.liveSeen={};return save.liveSeen;}
+function liveActive(d){var now=Date.now();return ((d&&d.alerts)||[]).filter(function(a){return a&&a.id&&(!a.until||Date.parse(a.until)>now)&&(!a.from||Date.parse(a.from)<=now);});}
+function liveFetch(){
+  if(!window.fetch)return;
+  var u=(location.hostname==='iambachu22.github.io')?'notice.json':LIVE_URL;
+  LIVE.last=Date.now();
+  fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(liveApply).catch(function(){});
+}
+function liveApply(d){
+  if(!d||!d.alerts)return;LIVE.data=d;
+  var seen=liveSeen(),fresh=liveActive(d).filter(function(a){return !seen[a.id];});
+  if(!fresh.length)return;
+  fresh.forEach(function(a){
+    seen[a.id]=1;
+    if(a.gift&&typeof a.gift==='object'){var m={id:'live_'+a.id,title:'🎁 '+(a.title||'선물'),body:a.body||'',t:Date.now(),got:0};['gems','gold','ap','gg','bf'].forEach(function(k){if(+a.gift[k]>0)m[k]=Math.min(+a.gift[k],k==='gold'?10000000:100000);});if(!save.mail.some(function(x){return x.id===m.id;}))save.mail.push(m);}
+    LIVE.q.push(a);liveSys(a);
+  });
+  persist();renderHud();livePump();
+}
+function liveSys(a){
+  try{
+    if(!document.hidden||!('Notification' in window)||Notification.permission!=='granted')return;
+    var o={body:String(a.body||'').slice(0,120),icon:'icon-192.png',tag:'live-'+a.id};
+    if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification('G@Y Archive · '+(a.title||'알림'),o);}).catch(function(){new Notification('G@Y Archive · '+(a.title||'알림'),o);});
+    else new Notification('G@Y Archive · '+(a.title||'알림'),o);
+  }catch(e){}
+}
+function livePump(){
+  if(!LIVE.q.length||LIVE.busy)return;
+  if(!BOOT.done||!$('modal').hidden||!$('result').hidden)return;
+  var a=LIVE.q[0];
+  if(a.type==='banner'||a.type==='toast'||screen==='battle'||screen==='prologue'){LIVE.q.shift();liveBanner(a);return;}
+  LIVE.q.shift();LIVE.busy=true;sfx('claim');
+  openModal('📢 '+(a.title||'알림'),'<div class="live-pop"><p>'+esc(a.body||'').replace(/\n/g,'<br>')+'</p>'+(a.gift?'<p class="live-gift">🎁 선물이 우편함에 도착했어요!</p>':'')+'<div class="row">'+(a.gift?'<button class="cta" data-act="livemail">우편함 열기</button>':'')+'<button class="cta '+(a.gift?'ghost':'')+'" data-act="liveok">확인</button></div></div>');
+}
+function liveBanner(a){
+  var b=document.createElement('div');b.className='live-ban';
+  b.innerHTML='<b>📢 '+esc(a.title||'알림')+'</b><span>'+esc(String(a.body||'').split('\n')[0]).slice(0,80)+'</span>'+(a.gift?'<em>🎁 우편함</em>':'');
+  $('stage').appendChild(b);sfx('claim');setTimeout(function(){b.classList.add('out');},6500);setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b);},7200);
+}
+function liveListHTML(){
+  var L=liveActive(LIVE.data);
+  if(!L.length)return '';
+  return '<div class="live-list"><h4>📢 실시간 공지</h4>'+L.slice().reverse().map(function(a){return '<div class="live-it"><b>'+esc(a.title||'알림')+'</b><p>'+esc(a.body||'').replace(/\n/g,'<br>')+'</p>'+(a.until?'<small>~ '+esc(String(a.until).replace('T',' ').slice(0,16))+'</small>':'')+'</div>';}).join('')+'</div>';
+}
+setInterval(function(){if(!document.hidden||Date.now()-LIVE.last>180000)liveFetch();livePump();},60000);
+setInterval(livePump,1500);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-LIVE.last>15000)liveFetch();});
+setTimeout(liveFetch,2500);
+
+/* ---- 개발자 전용: 실시간 알림 보내기 ---- */
+var LC={type:'popup',days:1,gift:''};
+function liveTok(){try{return localStorage.getItem('ga-gh-token')||'';}catch(e){return '';}}
+function liveComposer(){
+  if(!save.devOn){toast('개발자 모드에서만 쓸 수 있어요');return;}
+  var L=liveActive(LIVE.data),tok=liveTok();
+  var opt=function(k,v,l){return '<button class="lc-op'+(LC[k]===v?' on':'')+'" data-act="lcset:'+k+':'+v+'">'+l+'</button>';};
+  openModal('📢 실시간 알림 보내기 (개발자)',
+   '<div class="lc"><label>제목<input id="lcT" maxlength="40" placeholder="예) 오늘 밤 9시 점검 안내" value="'+esc(LC.t||'')+'"></label>'+
+   '<label>내용<textarea id="lcB" maxlength="400" rows="3" placeholder="모든 유저에게 보낼 내용">'+esc(LC.b||'')+'</textarea></label>'+
+   '<div class="lc-row"><span>방식</span>'+opt('type','popup','팝업 창')+opt('type','banner','위쪽 배너')+'</div>'+
+   '<div class="lc-row"><span>기간</span>'+opt('days',1,'1일')+opt('days',3,'3일')+opt('days',7,'7일')+opt('days',30,'30일')+'</div>'+
+   '<div class="lc-row"><span>선물</span>'+opt('gift','','없음')+opt('gift','gems:100','젬 100')+opt('gift','gems:300','젬 300')+opt('gift','gems:1000','젬 1000')+opt('gift','ap:100','행동력 100')+'</div>'+
+   '<div class="lc-row"><span>GitHub 토큰</span><input id="lcK" type="password" placeholder="'+(tok?'저장됨 (바꾸려면 새로 입력)':'github_pat_… (한 번만 입력)')+'" autocomplete="off"></div>'+
+   '<p class="hint">보내면 '+LIVE_REPO+' 저장소의 notice.json이 바뀌고, 1~2분 안에 앱을 켜 둔 모든 유저에게 떠요. 토큰은 이 기기에만 저장돼요.</p>'+
+   '<div class="row"><button class="cta" data-act="lcsend">📢 보내기</button><button class="cta ghost" data-act="lccopy">JSON 복사</button></div>'+
+   (L.length?'<h4 style="margin:14px 0 6px">지금 떠 있는 알림</h4>'+L.map(function(a){return '<div class="lc-cur"><b>'+esc(a.title||'')+'</b><small>'+esc(String(a.until||'계속').replace('T',' ').slice(0,16))+'</small><button class="cta ghost sm" data-act="lcdel:'+esc(a.id)+'">내리기</button></div>';}).join(''):'')+
+   '<div class="row" style="margin-top:10px"><button class="cta ghost" data-act="dev">뒤로</button></div></div>');
+}
+function lcRead(){var t=$('lcT'),b=$('lcB'),k=$('lcK');if(t)LC.t=t.value.trim();if(b)LC.b=b.value.trim();if(k&&k.value.trim()){try{localStorage.setItem('ga-gh-token',k.value.trim());}catch(e){}}}
+function lcMake(){
+  var now=new Date(),id='n'+now.getTime().toString(36),a={id:id,title:LC.t,body:LC.b,type:LC.type,from:now.toISOString(),until:new Date(now.getTime()+LC.days*864e5).toISOString()};
+  if(LC.gift){var g=LC.gift.split(':');a.gift={};a.gift[g[0]]=+g[1];}
+  return a;
+}
+function b64e(str){return btoa(unescape(encodeURIComponent(str)));}
+function b64d(str){return decodeURIComponent(escape(atob(String(str).replace(/\s/g,''))));}
+function liveGH(mutate,done){
+  var tok=liveTok();if(!tok){toast('GitHub 토큰을 먼저 입력해 주세요');return;}
+  var api='https://api.github.com/repos/'+LIVE_REPO+'/contents/notice.json',H={'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json'};
+  toast('GitHub에 보내는 중…');
+  fetch(api+'?t='+Date.now(),{headers:H,cache:'no-store'}).then(function(r){
+    if(r.status===404)return {sha:null,data:{alerts:[]}};
+    if(!r.ok)throw new Error('읽기 실패 '+r.status);
+    return r.json().then(function(j){var d={alerts:[]};try{d=JSON.parse(b64d(j.content));}catch(e){}return {sha:j.sha,data:d};});
+  }).then(function(cur){
+    var d=cur.data;if(!d.alerts)d.alerts=[];
+    var nowt=Date.now();d.alerts=d.alerts.filter(function(a){return !a.until||Date.parse(a.until)>nowt;});
+    mutate(d);d.updated=new Date().toISOString();
+    var body={message:'실시간 알림 업데이트',content:b64e(JSON.stringify(d,null,1))};if(cur.sha)body.sha=cur.sha;
+    return fetch(api,{method:'PUT',headers:H,body:JSON.stringify(body)}).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error('저장 실패 '+r.status+(r.status===401?' (토큰 확인)':r.status===403||r.status===404?' (토큰 권한: Contents 읽기·쓰기 필요)':''));});LIVE.data=d;done&&done(d);});
+  }).catch(function(e){toast(String(e.message||e));});
+}
+function liveAct(ac){
+  if(ac.indexOf('lcset:')===0){lcRead();var p=ac.split(':');var v=p.slice(2).join(':');LC[p[1]]=(p[1]==='days')?+v:v;liveComposer();return;}
+  if(ac==='lcsend'){lcRead();if(!LC.t||!LC.b){toast('제목과 내용을 써 주세요');return;}var a=lcMake();liveGH(function(d){d.alerts.push(a);},function(){toast('📢 보냈어요! 1~2분 안에 모두에게 떠요');LC.t='';LC.b='';liveComposer();});return;}
+  if(ac==='lccopy'){lcRead();var d={alerts:liveActive(LIVE.data).concat(LC.t&&LC.b?[lcMake()]:[])};var txt=JSON.stringify(d,null,1);try{navigator.clipboard.writeText(txt).then(function(){toast('notice.json 내용을 복사했어요');},function(){prompt('복사해서 notice.json에 붙여 넣으세요',txt);});}catch(e){prompt('복사해서 notice.json에 붙여 넣으세요',txt);}return;}
+  if(ac.indexOf('lcdel:')===0){var id=ac.slice(6);liveGH(function(d){d.alerts=d.alerts.filter(function(a){return a.id!==id;});},function(){toast('알림을 내렸어요');liveComposer();});return;}
+}
 
 /* 안드로이드 앱(뒤로 가기 버튼) */
 function appBack(){
