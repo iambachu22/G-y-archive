@@ -1203,7 +1203,7 @@ button.tyb,[data-aff].tyb{cursor:pointer;border:0}
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.29.1</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.29.2</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -1897,7 +1897,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.29.1',UPD=null;
+var GAME_VER='1.29.2',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -5663,6 +5663,9 @@ function ptSnap(){
   Object.keys(ETYPE).forEach(function(k){ORIG.en[k]=ptCopy(ETYPE[k],PT_EN);});
   STAGES.forEach(function(S,i){ORIG.stage[i]=ptCopy(S,PT_SG);});
   EPS.forEach(function(E){if(E.L)ORIG.epL[E.k]=E.L.slice();});
+  EVSTORY.forEach(function(E){if(E.L)ORIG.epL[E.k]=E.L.slice();});
+  ORIG.cst=JSON.parse(JSON.stringify(CST));ORIG.msgb=JSON.parse(JSON.stringify(MSGB));
+  ORIG.msg={};Object.keys(MSG).forEach(function(id){ORIG.msg[id]={o:MSG[id].o.slice(),c:JSON.parse(JSON.stringify(MSG[id].c))};});
 }
 function ptRebuildEPS(){
   EPS.length=0;
@@ -5677,6 +5680,10 @@ function patchApply(p){
   for(var i=STORY.length-1;i>=0;i--)if(STORY[i]._patch)STORY.splice(i,1);
   ptRebuildEPS();
   EPS.forEach(function(E){if(ORIG.epL[E.k])E.L=ORIG.epL[E.k].slice();});
+  EVSTORY.forEach(function(E){if(ORIG.epL[E.k])E.L=ORIG.epL[E.k].slice();});
+  Object.keys(ORIG.cst).forEach(function(id){CST[id]=JSON.parse(JSON.stringify(ORIG.cst[id]));});
+  Object.keys(ORIG.msgb).forEach(function(id){MSGB[id]=ORIG.msgb[id].slice();});
+  Object.keys(ORIG.msg).forEach(function(id){MSG[id].o=ORIG.msg[id].o.slice();MSG[id].c=JSON.parse(JSON.stringify(ORIG.msg[id].c));});
   PATCH.cur=null;
   if(!p||typeof p!=='object')return;
   // 2) 패치 적용
@@ -5689,7 +5696,10 @@ function patchApply(p){
       V.ch=V.ch.filter(function(C){return C.ep&&C.ep.length;});V.ch.forEach(function(C,ci){C.t=C.t||((ci+1)+'장');C.c=C.c||['#8a7ff0','#e6e1ff'];C.ep.forEach(function(E){if(!E.L)E.L=['N:(아직 내용이 없어요)'];if(E.rew===undefined)E.rew=null;});});
       STORY.push(V);ptRebuildEPS();
     }
-    Object.keys(p.epL||{}).forEach(function(k){var E=epByKey(k);if(E&&Array.isArray(p.epL[k])&&p.epL[k].length)E.L=p.epL[k].slice();});
+    Object.keys(p.epL||{}).forEach(function(k){var E=k.indexOf('ev:')===0?evEp(k):epByKey(k);if(E&&E.L&&Array.isArray(p.epL[k])&&p.epL[k].length)E.L=p.epL[k].slice();});
+    Object.keys(p.cst||{}).forEach(function(id){var A=CST[id],v=p.cst[id];if(!A||!v)return;Object.keys(v).forEach(function(i){var L=v[i];if(A[+i]&&Array.isArray(L)&&L.length>=2&&typeof L[0]==='string'&&/^N:/.test(L[1]))A[+i]=L.slice();});});
+    Object.keys(p.msgb||{}).forEach(function(id){var v=p.msgb[id];if(MSGB[id]&&Array.isArray(v))v.forEach(function(t,i){if(typeof t==='string'&&t&&i<MSGB[id].length)MSGB[id][i]=t;});});
+    Object.keys(p.msg||{}).forEach(function(id){var m=MSG[id],v=p.msg[id];if(!m||!v)return;if(Array.isArray(v.o)&&v.o.length&&v.o.every(function(t){return typeof t==='string'&&t;}))m.o=v.o.slice(0,4);if(Array.isArray(v.c))v.c.forEach(function(qa,i){if(m.c[i]&&Array.isArray(qa)&&qa[0]&&qa[1])m.c[i]=[String(qa[0]),String(qa[1])];});});
     PATCH.cur=p;
   }catch(e){try{console.warn('patch',e);}catch(_){}}
 }
@@ -5715,7 +5725,7 @@ function patchLive(){
   if(DEVP){p=DEVP.nopatch?null:(DEVP.patch||null);}
   else{try{p=JSON.parse(localStorage.getItem('ga-patch')||'null');}catch(e){}}
   patchApply(p);
-  window.GAY_DATA={ST:ST,ETYPE:ETYPE,STAGES:STAGES,STORY:STORY,EPS:EPS,SPKX:SPKX,ZONES:ZONES,ORIG:ORIG,RW:RW,ATK_K:ATK_K,DEF_K:DEF_K,ver:GAME_VER};
+  window.GAY_DATA={ST:ST,ETYPE:ETYPE,STAGES:STAGES,STORY:STORY,EPS:EPS,SPKX:SPKX,ZONES:ZONES,ORIG:ORIG,RW:RW,ATK_K:ATK_K,DEF_K:DEF_K,CST:CST,CSTT:CSTT,MSG:MSG,MSGB:MSGB,EVSTORY:EVSTORY,ver:GAME_VER};
   if(!DEVP){setTimeout(patchFetch,3000);setInterval(function(){if(!document.hidden)patchFetch();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)patchFetch();});}
 })();
 function devRun(){
