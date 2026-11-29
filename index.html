@@ -1053,6 +1053,25 @@ body.noMemoAnim .mm-bg,body.noMemoAnim .mm-char,body.noMemoAnim .mm-rays,body.no
 .fr-it .sp{flex:1}
 .fr-add{display:flex;gap:10px;align-items:center}
 .fr-add input{flex:1;font:400 38px var(--f-ui);letter-spacing:6px;text-transform:uppercase;padding:10px 16px;border-radius:12px;border:3px solid #bcd6f0}
+
+.soc-top{display:flex;gap:0;margin:-6px 0 14px;background:#e4edf9;border-radius:16px;padding:5px}
+.soc-top button{flex:1;padding:12px;border:0;border-radius:12px;background:transparent;font:400 28px var(--f-ui);color:#4a6290}
+.soc-top button.on{background:#fff;color:#14284f;box-shadow:0 3px 10px rgba(20,40,80,.15)}
+.cl-head{display:flex;align-items:center;gap:20px;background:linear-gradient(100deg,#1d3b78,#2a8cff);color:#fff;border-radius:18px;padding:16px 22px;margin-bottom:12px}
+.cl-emb{width:96px;height:96px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:58px;flex:none;border:3px solid rgba(255,255,255,.5)}
+.cl-head b{font:400 40px var(--f-ui);display:block}.cl-head small{font-size:20px;opacity:.9}
+.cl-head .lv{margin-left:auto;text-align:right}.cl-head .lv b{font-size:34px}
+.cl-bar{height:10px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;margin-top:6px;width:200px}.cl-bar i{display:block;height:100%;background:#ffd34d}
+.cl-note{background:#fff8dc;border:2px dashed #f1d58a;border-radius:12px;padding:10px 16px;font-size:22px;color:#6b4a00;margin-bottom:12px;white-space:pre-wrap}
+.cl-chat{height:330px;overflow:auto;background:#f2f8ff;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.cl-msg{max-width:78%;background:#fff;border-radius:14px;padding:8px 14px;font-size:22px;box-shadow:0 2px 6px rgba(20,40,80,.08)}
+.cl-msg.me{align-self:flex-end;background:#2a8cff;color:#fff}
+.cl-msg small{display:block;font-size:16px;opacity:.75;font-weight:800}
+.cl-send{display:flex;gap:10px;margin-top:10px}.cl-send input{flex:1;font-size:24px;padding:10px 14px;border-radius:12px;border:2px solid #bcd6f0}
+.cl-form label{display:block;font-size:22px;font-weight:800;color:#14284f;margin-bottom:10px}
+.cl-form input,.cl-form textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:10px 14px;font-size:24px;border-radius:10px;border:2px solid #bcd6f0;font-family:inherit}
+.cl-embs{display:flex;gap:8px;flex-wrap:wrap}.cl-embs button{width:70px;height:70px;font-size:40px;border-radius:14px;border:3px solid #d6e4f5;background:#fff}.cl-embs button.on{border-color:#2a8cff;background:#eaf3ff}
+.cl-role{display:inline-block;font-size:16px;font-weight:900;border-radius:8px;padding:1px 8px;margin-left:6px;background:#ffd34d;color:#5a3a00;vertical-align:middle}
 .live-ban{position:absolute;left:50%;top:118px;transform:translateX(-50%);z-index:850;display:flex;align-items:center;gap:18px;max-width:1500px;padding:14px 30px;border-radius:16px;background:linear-gradient(90deg,#1d5fd8,#3fa2ff);color:#fff;box-shadow:0 10px 30px rgba(10,40,120,.45);border:3px solid #fff;animation:liveIn .5s cubic-bezier(.2,.9,.3,1.2)}
 .live-ban b{font:400 32px var(--f-ui);white-space:nowrap}.live-ban span{font-size:26px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.live-ban em{font-style:normal;background:#ffd34d;color:#5a3a00;border-radius:10px;padding:2px 12px;font-weight:900;font-size:22px}
 .live-ban.out{opacity:0;transform:translate(-50%,-30px);transition:.6s}
@@ -1303,7 +1322,7 @@ body.noMemoAnim .mm-bg,body.noMemoAnim .mm-char,body.noMemoAnim .mm-rays,body.no
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.32.0</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.33.0</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -1326,7 +1345,6 @@ body.noMemoAnim .mm-bg,body.noMemoAnim .mm-char,body.noMemoAnim .mm-rays,body.no
     <div class="ui res panel slant" style="left:1360px;width:220px"><svg viewBox="0 0 24 24" fill="#6fd8ff" stroke="#1b78b8" stroke-width="1.4" stroke-linejoin="round"><path d="M12 2l8 7-8 13L4 9z"/><path d="M4 9h16" fill="none"/></svg><span data-r="gems"></span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
     <div id="topicons" class="ui panel slant"><button data-act="settings" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button><button data-go="mail" aria-label="우편함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><i class="dot mini" id="dotMail" hidden></i></button><button data-act="menu" aria-label="메뉴"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="4" height="4"/><rect x="10" y="4" width="4" height="4"/><rect x="16" y="4" width="4" height="4"/><rect x="4" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/><rect x="16" y="10" width="4" height="4"/><rect x="4" y="16" width="4" height="4"/><rect x="10" y="16" width="4" height="4"/><rect x="16" y="16" width="4" height="4"/></svg></button></div>
 
-    <button class="lbtn ui" id="frBtn" style="left:150px;top:484px" data-act="friend"><svg viewBox="0 0 24 24" fill="#9fe0b5" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3.3-6 6.5-6s6 2 6.5 6z"/><circle cx="17" cy="9" r="2.8" fill="#7fd0a0"/><path d="M15.5 14.2c3-.4 5.6 1.4 6 5.8h-4"/></svg>친구<i class="dot" id="dotFr" hidden></i></button>
     <button class="lbtn ui" id="memoBtn" style="left:36px;top:484px" data-act="memo" hidden><svg viewBox="0 0 24 24" fill="#ffd6f0" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z" fill="#ff5fa8" stroke="none"/></svg>메모리얼</button>
     <button class="lbtn ui" style="left:36px;top:168px" data-act="notice"><svg viewBox="0 0 24 24" fill="#ffd166" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M3 10v4h4l7 4V6L7 10z"/><path d="M17 9a4 4 0 010 6" fill="none" stroke-linecap="round"/></svg>공지</button>
     <button class="lbtn ui" style="left:150px;top:168px" data-go="msg"><svg viewBox="0 0 24 24" fill="#ff8fb0" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><circle cx="12" cy="11" r="3.5" fill="#fff" stroke="none"/></svg>메신저<i class="dot" id="dotMsg" hidden></i></button>
@@ -1824,7 +1842,7 @@ var ICONS={
 var NAV=[['cafe','카페','#ffd9a8',0],['sched','스케줄','#bfe0ff',0],['stu','학생','#cfe3ff',0],['form','편성','#d7ecff',0],['soc','소셜','#d8d0ff',0],['craft','제조','#bff0e0',0],['shop','상점','#ffe0b8',0],['rec','모집','#ffc9dc',0]];
 function buildNav(){
   $('nav').innerHTML='';
-  $('navitems').innerHTML=NAV.map(function(n){return '<button class="nv" id="nav-'+n[0]+'" data-nav="'+n[0]+'" data-label="'+n[1]+'"><div class="ic" style="background:linear-gradient(160deg,#fff,'+n[2]+');box-shadow:0 6px 14px rgba(10,40,100,.35)"><svg viewBox="0 0 24 24" fill="rgba(255,255,255,.6)" stroke="#2a6fd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ICONS[n[0]]+'</svg></div>'+n[1]+(n[3]?'<i class="dot"></i>':'')+'</button>';}).join('');
+  $('navitems').innerHTML=NAV.map(function(n){return '<button class="nv" id="nav-'+n[0]+'" data-nav="'+n[0]+'" data-label="'+n[1]+'"><div class="ic" style="background:linear-gradient(160deg,#fff,'+n[2]+');box-shadow:0 6px 14px rgba(10,40,100,.35)"><svg viewBox="0 0 24 24" fill="rgba(255,255,255,.6)" stroke="#2a6fd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ICONS[n[0]]+'</svg></div>'+n[1]+(n[3]?'<i class="dot"></i>':'')+(n[0]==='soc'?'<i class="dot" id="dotFr" hidden></i>':'')+'</button>';}).join('');
 }
 buildNav();
 
@@ -2000,7 +2018,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.32.0',UPD=null;
+var GAME_VER='1.33.0',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -5545,11 +5563,11 @@ stage.addEventListener('click',function(e){
   }
   var a=t.closest('[data-act]'),tn=t.closest('[data-toast]'),nv=t.closest('[data-nav]');
   if(a){var ac=a.getAttribute('data-act');
-    if(ac==='prev')cycle(-1);else if(ac==='next')cycle(1);else if(ac==='notice')noticeModal();else if(ac==='menu')menuModal();else if(ac==='save')saveModal();else if(ac==='mysnd')sndModal();else if(ac==='svload')saveLoad();else if(ac==='svcopy'){var ta=$('svc');ta.select();var done=function(){toast('저장 코드를 복사했어요');};if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(done,function(){try{document.execCommand('copy');done();}catch(x){toast('코드를 길게 눌러 직접 복사하세요');}});else{try{document.execCommand('copy');done();}catch(x){}}}else if(/^(acct|net)/.test(ac))netAct(ac);else if(ac==='closem')closeModal();else if(ac==='sfx'){sfxOn=!sfxOn;try{localStorage.setItem('gay-archive-sfx',sfxOn?'on':'off');}catch(x){}a.textContent='효과음 '+(sfxOn?'끄기':'켜기');if(sfxOn)sfx('ok');}else if(ac==='replay'){closeModal();startStory('ep1',false);}else if(ac==='att')attModal();else if(ac==='attgo')attClaim();else if(ac==='updgo'){try{persist();}catch(x){}location.reload();}else if(ac==='dev')devModal();else if(ac==='devon')devSet('on');else if(ac==='devoff')devSet('restore');else if(ac==='devkeep')devSet('keep');else if(ac==='termsok')termsOk();else if(ac==='liveok'){closeModal();LIVE.busy=false;}else if(ac==='livemail'){closeModal();LIVE.busy=false;go('mail');}else if(ac==='livecomp')liveComposer();else if(ac==='friend'||/^fr(tab|re|copy|find|req|ok|no|del|gift)(:|$)/.test(ac))frAct(ac);else if(ac==='settings'||ac.indexOf('settab:')===0||ac.indexOf('setv:')===0||ac.indexOf('setspd:')===0||ac.indexOf('settog:')===0||ac==='settest'||ac==='setnotif'||ac==='setterms'||ac==='setname'){if(ac==='settings')settingsModal();else setAct(ac);}else if(ac==='memo'||ac==='memobgm'||ac.indexOf('memoplay:')===0||ac.indexOf('memoset:')===0)memoAct(ac);else if(ac==='opendev'){try{window.open('https://iambachu22.github.io/G-y-archive/dev/','_blank')||(location.href='https://iambachu22.github.io/G-y-archive/dev/');}catch(e){location.href='https://iambachu22.github.io/G-y-archive/dev/';}}else if(ac==='getapp'){LIVE.busy=false;getApp();}else if(ac.indexOf('lc')===0)liveAct(ac);else if(ac==='appexit'){try{window.Capacitor.Plugins.App.exitApp();}catch(e){closeModal();}}else if(ac.indexOf('devrb')===0)devRollback(ac.slice(5));
+    if(ac==='prev')cycle(-1);else if(ac==='next')cycle(1);else if(ac==='notice')noticeModal();else if(ac==='menu')menuModal();else if(ac==='save')saveModal();else if(ac==='mysnd')sndModal();else if(ac==='svload')saveLoad();else if(ac==='svcopy'){var ta=$('svc');ta.select();var done=function(){toast('저장 코드를 복사했어요');};if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(done,function(){try{document.execCommand('copy');done();}catch(x){toast('코드를 길게 눌러 직접 복사하세요');}});else{try{document.execCommand('copy');done();}catch(x){}}}else if(/^(acct|net)/.test(ac))netAct(ac);else if(ac==='closem')closeModal();else if(ac==='sfx'){sfxOn=!sfxOn;try{localStorage.setItem('gay-archive-sfx',sfxOn?'on':'off');}catch(x){}a.textContent='효과음 '+(sfxOn?'끄기':'켜기');if(sfxOn)sfx('ok');}else if(ac==='replay'){closeModal();startStory('ep1',false);}else if(ac==='att')attModal();else if(ac==='attgo')attClaim();else if(ac==='updgo'){try{persist();}catch(x){}location.reload();}else if(ac==='dev')devModal();else if(ac==='devon')devSet('on');else if(ac==='devoff')devSet('restore');else if(ac==='devkeep')devSet('keep');else if(ac==='termsok')termsOk();else if(ac==='liveok'){closeModal();LIVE.busy=false;}else if(ac==='livemail'){closeModal();LIVE.busy=false;go('mail');}else if(ac==='livecomp')liveComposer();else if(ac==='friend'||/^fr(tab|re|copy|find|req|ok|no|del|gift)(:|$)/.test(ac)){SOC='fr';frAct(ac);}else if(/^(soc|cl[a-z]+)(:|$)/.test(ac))clAct(ac);else if(ac==='settings'||ac.indexOf('settab:')===0||ac.indexOf('setv:')===0||ac.indexOf('setspd:')===0||ac.indexOf('settog:')===0||ac==='settest'||ac==='setnotif'||ac==='setterms'||ac==='setname'){if(ac==='settings')settingsModal();else setAct(ac);}else if(ac==='memo'||ac==='memobgm'||ac.indexOf('memoplay:')===0||ac.indexOf('memoset:')===0)memoAct(ac);else if(ac==='opendev'){try{window.open('https://iambachu22.github.io/G-y-archive/dev/','_blank')||(location.href='https://iambachu22.github.io/G-y-archive/dev/');}catch(e){location.href='https://iambachu22.github.io/G-y-archive/dev/';}}else if(ac==='getapp'){LIVE.busy=false;getApp();}else if(ac.indexOf('lc')===0)liveAct(ac);else if(ac==='appexit'){try{window.Capacitor.Plugins.App.exitApp();}catch(e){closeModal();}}else if(ac.indexOf('devrb')===0)devRollback(ac.slice(5));
     return;}
   if(nv){
     var n=nv.getAttribute('data-nav');
-    if(n==='stu')go('roster');else if(n==='cafe')go('cafe');else if(n==='shop')go('shop');else if(n==='rec')go('recruit');else if(n==='form')go('team');else if(n==='craft')go('craft');else toast(nv.getAttribute('data-label')+' 기능은 준비 중입니다');
+    if(n==='stu')go('roster');else if(n==='cafe')go('cafe');else if(n==='shop')go('shop');else if(n==='rec')go('recruit');else if(n==='form')go('team');else if(n==='craft')go('craft');else if(n==='soc')socialOpen();else toast(nv.getAttribute('data-label')+' 기능은 준비 중입니다');
     return;
   }
   if(tn){toast(tn.getAttribute('data-toast')+' 기능은 준비 중입니다');return;}
@@ -5821,7 +5839,8 @@ function friendModal(tab){
   if(tab)FR.tab=tab;
   if(DEVP){toast('미리보기에서는 친구 기능을 쓸 수 없어요');return;}
   var code=(save.fb&&save.fb.code)||'',h='';
-  if(FR.err==='nocfg'){openModal('👥 친구','<p style="font-size:28px">친구 기능은 아직 준비 중이에요.</p><p class="hint" style="font-size:22px">운영자가 친구 서버를 켜면 바로 쓸 수 있어요.</p><div class="row"><button class="cta" data-act="closem">닫기</button></div>');return;}
+  if(FR.err==='nocfg'){openModal('소셜',socTop(SOC)+'<p style="font-size:28px">소셜 기능(친구·클랜)은 아직 준비 중이에요.</p><p class="hint" style="font-size:22px">운영자가 친구 서버를 켜면 바로 쓸 수 있어요.</p><div class="row"><button class="cta" data-act="closem">닫기</button></div>');return;}
+  h+=socTop('fr');
   h+='<div class="fr-me"><div><b style="font-size:24px;color:#14284f">내 친구 코드</b><div class="hint" style="font-size:19px">친구에게 알려 주면 나를 추가할 수 있어요</div></div><span class="code">'+(code||'…')+'</span><button class="cta sm" data-act="frcopy">복사</button></div>';
   var T=[['list','친구 '+FR.list.length+'/30',0],['in','받은 요청',FR.inq.length],['add','친구 추가',0]];
   h+='<div class="fr-tabs">'+T.map(function(t){return '<button class="'+(FR.tab===t[0]?'on':'')+'" data-act="frtab:'+t[0]+'">'+t[1]+(t[2]?'<i>'+t[2]+'</i>':'')+'</button>';}).join('')+'</div>';
@@ -5836,11 +5855,11 @@ function friendModal(tab){
     h+='<div class="fr-add"><input id="frCode" maxlength="8" placeholder="친구 코드 8자리" autocomplete="off"><button class="cta" data-act="frfind">찾기</button></div><div id="frFound" style="margin-top:14px"></div>';
   }
   h+='<div class="row" style="margin-top:14px"><button class="cta ghost" data-act="frre">↻ 새로고침</button><button class="cta" data-act="closem">닫기</button></div>';
-  openModal('👥 친구',h);
+  openModal('소셜',h);
 }
 function frOpen(){
-  FR.busy=1;FR.err='';friendModal();
-  frRefresh().catch(function(){}).then(function(){FR.busy=0;if(!$('modal').hidden&&$('mtitle').textContent==='👥 친구')friendModal();});
+  SOC='fr';FR.busy=1;FR.err='';friendModal();
+  frRefresh().catch(function(){}).then(function(){FR.busy=0;if(!$('modal').hidden&&$('mtitle').textContent==='소셜'&&SOC==='fr')friendModal();});
 }
 function frAct(ac){
   var p=ac.split(':'),k=p[0],id=p.slice(1).join(':');
@@ -5881,6 +5900,154 @@ function frAct(ac){
 }
 function frBg(){if(DEVP||save.tut<TUT.length)return;frRefresh().catch(function(){});}
 setTimeout(frBg,6000);setInterval(function(){if(!document.hidden&&screen==='lobby')frBg();},300000);
+
+
+/* ================= 소셜 (친구 · 클랜) ================= */
+var SOC='fr';
+function socTop(on){return '<div class="soc-top"><button class="'+(on==='fr'?'on':'')+'" data-act="soc:fr">👥 친구</button><button class="'+(on==='cl'?'on':'')+'" data-act="soc:cl">🏰 클랜</button></div>';}
+function socialOpen(t){if(t)SOC=t;if(SOC==='cl')clOpen();else frOpen();}
+var CL_EMB=['🏰','⚔️','🛡️','🔥','🌙','⭐','🍀','🐉','🎮','🍔','👑','💎'],CL_MAX=20;
+var CL={tab:'home',c:null,mem:[],chat:[],app:[],list:[],busy:0,ct:0,form:{emb:'🏰',join:'open'}};
+function clLv(x){return Math.min(10,1+Math.floor((x||0)/30));}
+function clMine(){return save.clan&&CL.c&&CL.c._id===save.clan;}
+function clLeader(){return clMine()&&CL.c.leader===FR.uid;}
+function clLoad(){
+  return frEnsure().then(function(){
+    if(!save.clan){CL.c=null;CL.mem=[];return fs('GET','clans',null,'pageSize=30&orderBy=exp%20desc').then(function(d){CL.list=((d&&d.documents)||[]).map(fsDec);});}
+    var id=save.clan;
+    return fsGet('clans/'+id).then(function(c){
+      if(!c){save.clan='';persist();CL.c=null;return clLoad();}
+      CL.c=c;
+      return fsList('clans/'+id+'/members').then(function(m){
+        if(!m.some(function(x){return x._id===FR.uid;})){save.clan='';persist();CL.c=null;toast('클랜에서 나와졌어요');return clLoad();}
+        CL.mem=m.sort(function(a,b){return (a.role==='leader'?-1:0)-(b.role==='leader'?-1:0)||(b.pts||0)-(a.pts||0);});
+        var me=frMyProfile();var mine=m.filter(function(x){return x._id===FR.uid;})[0];
+        var upd=(mine.name!==me.name||mine.lv!==me.lv||mine.rep!==me.rep)?fsSet('clans/'+id+'/members/'+FR.uid,Object.assign({},mine,{name:me.name,lv:me.lv,rep:me.rep,ts:Date.now(),_id:undefined})).catch(function(){}):null;
+        return Promise.all([clChat(),c.leader===FR.uid?fsList('clans/'+id+'/apply').then(function(a){CL.app=a;}).catch(function(){CL.app=[];}):Promise.resolve(CL.app=[]),upd]);
+      });
+    });
+  });
+}
+function clChat(){if(!save.clan)return Promise.resolve();return fs('GET','clans/'+save.clan+'/chat',null,'pageSize=40&orderBy=ts%20desc').then(function(d){CL.chat=((d&&d.documents)||[]).map(fsDec).reverse();}).catch(function(){});}
+function clClean(o){var r={};Object.keys(o).forEach(function(k){if(k!=='_id'&&o[k]!==undefined)r[k]=o[k];});return r;}
+function clOpen(){
+  SOC='cl';CL.busy=1;clModal();
+  clLoad().catch(function(e){FR.err=e.message==='nocfg'?'nocfg':(e.message||'error');}).then(function(){CL.busy=0;if(!$('modal').hidden&&$('mtitle').textContent==='소셜'&&SOC==='cl')clModal();});
+}
+function clModal(){
+  if(DEVP){toast('미리보기에서는 소셜 기능을 쓸 수 없어요');return;}
+  if(FR.err==='nocfg'){openModal('소셜',socTop('cl')+'<p style="font-size:28px">소셜 기능(친구·클랜)은 아직 준비 중이에요.</p><p class="hint" style="font-size:22px">운영자가 서버를 켜면 바로 쓸 수 있어요.</p><div class="row"><button class="cta" data-act="closem">닫기</button></div>');return;}
+  var h=socTop('cl');
+  if(CL.busy&&!CL.c&&!CL.list.length){h+='<p class="hint" style="font-size:24px">서버에 연결하는 중…</p>';}
+  else if(!save.clan||!CL.c){
+    if(CL.tab==='make'){
+      var F=CL.form;
+      h+='<div class="cl-form"><label>클랜 이름 (2~12자)<input id="clName" maxlength="12" value="'+esc(F.name||'')+'" placeholder="예) 저파르 수사대"></label><label>소개<textarea id="clDesc" maxlength="60" rows="2" placeholder="어떤 클랜인지 한 줄로">'+esc(F.desc||'')+'</textarea></label>'+
+        '<label>문장(엠블럼)</label><div class="cl-embs">'+CL_EMB.map(function(e){return '<button class="'+(F.emb===e?'on':'')+'" data-act="clemb:'+e+'">'+e+'</button>';}).join('')+'</div>'+
+        '<label style="margin-top:12px">가입 방식</label><div class="set-opt"><button class="'+(F.join==='open'?'on':'')+'" data-act="cljoint:open">누구나 바로 가입</button><button class="'+(F.join==='approve'?'on':'')+'" data-act="cljoint:approve">클랜장 승인 후 가입</button></div>'+
+        '<div class="row" style="margin-top:14px"><button class="cta" data-act="clmake">🏰 클랜 만들기</button><button class="cta ghost" data-act="cltab:find">뒤로</button></div><p class="hint" style="font-size:19px">선생님 레벨 10부터 만들 수 있어요. 최대 '+CL_MAX+'명.</p></div>';
+    }else{
+      h+='<div class="row" style="margin:0 0 12px"><input id="clQ" placeholder="클랜 이름으로 찾기" style="flex:1;font-size:24px;padding:10px 14px;border-radius:12px;border:2px solid #bcd6f0" value="'+esc(CL.q||'')+'"><button class="cta" data-act="clsearch">찾기</button><button class="cta alt" data-act="cltab:make">＋ 만들기</button></div>';
+      var L=CL.list.filter(function(c){return !CL.q||String(c.name).indexOf(CL.q)>-1;});
+      var ap=save.clanApply||{};
+      h+='<div class="fr-list">'+(L.length?L.map(function(c){return '<div class="fr-it"><div class="cl-emb" style="width:84px;height:84px;font-size:46px;background:#e4edf9;border-color:#cfe0f5">'+esc(c.emb||'🏰')+'</div><div><b>'+esc(c.name)+' <span style="font-size:20px;color:#2a8cff">Lv.'+clLv(c.exp)+'</span></b><small>'+esc(c.desc||'')+' · 멤버 '+(c.n||1)+'/'+CL_MAX+' · '+(c.join==='open'?'바로 가입':'승인 필요')+'</small></div><span class="sp"></span>'+((c.n||1)>=CL_MAX?'<span class="hint">가득 참</span>':ap[c._id]?'<span class="hint" style="font-size:20px">신청함</span>':'<button class="cta sm" data-act="cljoin:'+c._id+'">'+(c.join==='open'?'가입':'가입 신청')+'</button>')+'</div>';}).join(''):'<p class="hint" style="font-size:24px">아직 클랜이 없어요. 첫 클랜을 만들어 보세요!</p>')+'</div>';
+    }
+  }else{
+    var c=CL.c,lv=clLv(c.exp),me=CL.mem.filter(function(m){return m._id===FR.uid;})[0]||{},attd=me.att===today();
+    h+='<div class="cl-head"><div class="cl-emb">'+esc(c.emb||'🏰')+'</div><div><b>'+esc(c.name)+'</b><small>'+esc(c.desc||'')+'</small></div><div class="lv"><b>Lv.'+lv+'</b><small>멤버 '+CL.mem.length+'/'+CL_MAX+'</small><div class="cl-bar"><i style="width:'+(lv>=10?100:Math.round(((c.exp||0)%30)/30*100))+'%"></i></div></div></div>';
+    var T=[['home','🏠 홈'],['mem','👥 멤버'],['chat','💬 채팅']].concat(clLeader()?[['admin','⚙ 관리'+(CL.app.length?' ('+CL.app.length+')':'')]]:[]);
+    h+='<div class="fr-tabs">'+T.map(function(t){return '<button class="'+(CL.tab===t[0]?'on':'')+'" data-act="cltab:'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div>';
+    if(CL.tab==='mem'){
+      h+='<div class="fr-list">'+CL.mem.map(function(m){var b='';if(clLeader()&&m._id!==FR.uid)b='<button class="cta ghost sm" data-act="clkick:'+m._id+'">내보내기</button>';
+        return frCard({name:m.name,lv:m.lv,rep:m.rep,ts:m.ts},'<small style="font-size:20px;color:#5d6f92;margin-right:10px">기여 '+(m.pts||0)+'</small>'+b).replace('</b>',(m.role==='leader'?'<span class="cl-role">클랜장</span>':'')+'</b>');}).join('')+'</div>';
+    }else if(CL.tab==='chat'){
+      h+='<div class="cl-chat" id="clChat">'+(CL.chat.length?CL.chat.map(function(m){return '<div class="cl-msg'+(m.uid===FR.uid?' me':'')+'"><small>'+esc(m.name||'')+'</small>'+esc(m.text||'')+'</div>';}).join(''):'<p class="hint" style="font-size:22px">첫 인사를 남겨 보세요!</p>')+'</div><div class="cl-send"><input id="clMsg" maxlength="100" placeholder="메시지 (100자)"><button class="cta" data-act="clsend">보내기</button></div>';
+    }else if(CL.tab==='admin'){
+      h+='<div class="cl-form"><label>클랜 공지<textarea id="clNote" maxlength="120" rows="2">'+esc(c.notice||'')+'</textarea></label><label>소개<input id="clDesc2" maxlength="60" value="'+esc(c.desc||'')+'"></label>'+
+        '<div class="set-opt" style="margin-bottom:10px"><button class="'+(c.join==='open'?'on':'')+'" data-act="cljoinset:open">누구나 바로 가입</button><button class="'+(c.join==='approve'?'on':'')+'" data-act="cljoinset:approve">승인 후 가입</button></div><button class="cta sm" data-act="clsaveinfo">저장</button></div>';
+      h+='<h4 style="margin:16px 0 8px;font-size:24px">가입 신청 '+CL.app.length+'</h4><div class="fr-list" style="max-height:260px">'+(CL.app.length?CL.app.map(function(a){return frCard(a,'<button class="cta sm" data-act="clacc:'+a._id+'">수락</button><button class="cta ghost sm" data-act="clrej:'+a._id+'">거절</button>');}).join(''):'<p class="hint" style="font-size:22px">신청이 없어요.</p>')+'</div>';
+    }else{
+      if(c.notice)h+='<div class="cl-note">📌 '+esc(c.notice)+'</div>';
+      h+='<div class="set-row"><b>클랜 출석<small>하루 한 번 · 클랜 경험치 +1 · 젬 '+(20+lv*5)+'</small></b><span class="sp"></span><button class="cta'+(attd?' ghost':'')+'" data-act="clatt"'+(attd?' disabled':'')+'>'+(attd?'✔ 출석 완료':'출석하기')+'</button></div>';
+      h+='<div class="set-row" style="margin-top:10px"><b>클랜 레벨 '+lv+'<small>'+(lv>=10?'최고 레벨!':'다음 레벨까지 '+(30-(c.exp||0)%30)+' 출석')+' · 레벨이 오를수록 출석 보상 증가</small></b></div>';
+      h+='<div class="row" style="margin-top:14px"><button class="cta ghost" data-act="clleave">클랜 나가기</button></div>';
+    }
+  }
+  h+='<div class="row" style="margin-top:14px"><button class="cta ghost" data-act="clre">↻ 새로고침</button><button class="cta" data-act="closem">닫기</button></div>';
+  openModal('소셜',h);
+  var ch=$('clChat');if(ch)ch.scrollTop=1e9;
+}
+function clCount(id){return fsList('clans/'+id+'/members').then(function(m){return fs('PATCH','clans/'+id,fsEnc({n:m.length}),'updateMask.fieldPaths=n').catch(function(){}).then(function(){return m.length;});});}
+function clAct(ac){
+  var p=ac.split(':'),k=p[0],v=p.slice(1).join(':');
+  if(k==='soc'){socialOpen(v);return;}
+  if(ac==='clre'){clOpen();return;}
+  if(k==='cltab'){CL.tab=v;if(v==='chat')clChat().then(clModal);clModal();return;}
+  if(k==='clemb'){clFormRead();CL.form.emb=v;clModal();return;}
+  if(k==='cljoint'){clFormRead();CL.form.join=v;clModal();return;}
+  if(ac==='clsearch'){CL.q=($('clQ').value||'').trim();clModal();return;}
+  if(ac==='clmake'){
+    clFormRead();var F=CL.form,nm=(F.name||'').trim();
+    if((save.lv||1)<10){toast('선생님 레벨 10부터 만들 수 있어요');return;}
+    if(nm.length<2){toast('클랜 이름을 2자 이상 써 주세요');return;}
+    if(CL.list.some(function(c){return c.name===nm;})){toast('같은 이름의 클랜이 있어요');return;}
+    var id='c'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36),me=frMyProfile();
+    fsCreate('clans/'+id,{name:nm,desc:(F.desc||'').trim(),emb:F.emb,join:F.join,leader:FR.uid,exp:0,n:1,notice:'',ts:Date.now()})
+    .then(function(){return fsSet('clans/'+id+'/members/'+FR.uid,{name:me.name,lv:me.lv,rep:me.rep,role:'leader',pts:0,att:'',ts:Date.now()});})
+    .then(function(){save.clan=id;persist();fsSet('profiles/'+FR.uid,Object.assign(frMyProfile(),{clan:id})).catch(function(){});CL.tab='home';CL.form={emb:'🏰',join:'open'};sfx('claim');toast('🏰 클랜 「'+nm+'」을 만들었어요!');clOpen();})
+    .catch(function(e){toast('만들지 못했어요 ('+e.message+')');});
+    return;
+  }
+  if(k==='cljoin'){
+    var c=CL.list.filter(function(x){return x._id===v;})[0];if(!c)return;var me2=frMyProfile();
+    if(c.join==='open'){
+      fsSet('clans/'+v+'/members/'+FR.uid,{name:me2.name,lv:me2.lv,rep:me2.rep,role:'member',pts:0,att:'',ts:Date.now()}).then(function(){return clCount(v);}).then(function(n){
+        if(n>CL_MAX){fsDel('clans/'+v+'/members/'+FR.uid);clCount(v);throw new Error('가득 찼어요');}
+        save.clan=v;persist();fsSet('profiles/'+FR.uid,Object.assign(frMyProfile(),{clan:v})).catch(function(){});
+        fs('POST','clans/'+v+'/chat',fsEnc({uid:FR.uid,name:me2.name,text:'👋 '+me2.name+' 선생님이 가입했어요!',ts:Date.now()})).catch(function(){});
+        CL.tab='home';sfx('claim');toast('🏰 「'+c.name+'」에 가입했어요!');clOpen();
+      }).catch(function(e){toast('가입하지 못했어요 ('+e.message+')');});
+    }else{
+      fsSet('clans/'+v+'/apply/'+FR.uid,{name:me2.name,lv:me2.lv,rep:me2.rep,ts:Date.now()}).then(function(){if(!save.clanApply)save.clanApply={};save.clanApply[v]=1;persist();toast('가입 신청을 보냈어요. 클랜장이 수락하면 들어가져요');clModal();}).catch(function(e){toast('신청하지 못했어요 ('+e.message+')');});
+    }
+    return;
+  }
+  var id=save.clan;if(!id||!CL.c)return;
+  if(ac==='clatt'){
+    var me3=CL.mem.filter(function(m){return m._id===FR.uid;})[0]||{};if(me3.att===today())return;
+    var lv=clLv(CL.c.exp),g=20+lv*5;
+    fsSet('clans/'+id+'/members/'+FR.uid,clClean(Object.assign({},me3,{att:today(),pts:(me3.pts||0)+1,ts:Date.now()}))).then(function(){return fsGet('clans/'+id);}).then(function(c){return fs('PATCH','clans/'+id,fsEnc({exp:(c.exp||0)+1}),'updateMask.fieldPaths=exp');})
+    .then(function(){save.gems+=g;persist();renderHud();sfx('claim');toast('🏰 클랜 출석! 젬 +'+g);clOpen();}).catch(function(e){toast('출석하지 못했어요 ('+e.message+')');});
+    return;
+  }
+  if(ac==='clsend'){
+    var t=($('clMsg').value||'').trim().slice(0,100);if(!t)return;$('clMsg').value='';
+    fs('POST','clans/'+id+'/chat',fsEnc({uid:FR.uid,name:frMyProfile().name,text:t,ts:Date.now()})).then(clChat).then(function(){if(CL.tab==='chat')clModal();}).catch(function(e){toast('보내지 못했어요 ('+e.message+')');});
+    return;
+  }
+  if(ac==='clleave'){
+    var lead=clLeader(),others=CL.mem.filter(function(m){return m._id!==FR.uid;});
+    if(!confirm(lead?(others.length?'클랜장을 '+others[0].name+' 선생님께 넘기고 나갈까요?':'혼자 남은 클랜이라 나가면 클랜이 사라져요. 나갈까요?'):'클랜에서 나갈까요?'))return;
+    var job=lead&&others.length?fs('PATCH','clans/'+id,fsEnc({leader:others[0]._id}),'updateMask.fieldPaths=leader').then(function(){return fsSet('clans/'+id+'/members/'+others[0]._id,clClean(Object.assign({},others[0],{role:'leader'})));}).then(function(){return fsDel('clans/'+id+'/members/'+FR.uid);}).then(function(){return clCount(id);})
+      :lead?fsDel('clans/'+id+'/members/'+FR.uid).then(function(){return fsDel('clans/'+id);})
+      :fs('PATCH','clans/'+id,fsEnc({n:Math.max(0,CL.mem.length-1)}),'updateMask.fieldPaths=n').catch(function(){}).then(function(){return fsDel('clans/'+id+'/members/'+FR.uid);});
+    job.then(function(){save.clan='';persist();fsSet('profiles/'+FR.uid,Object.assign(frMyProfile(),{clan:''})).catch(function(){});CL.c=null;CL.tab='find';toast('클랜에서 나왔어요');clOpen();}).catch(function(e){toast('나가지 못했어요 ('+e.message+')');});
+    return;
+  }
+  if(!clLeader())return;
+  if(k==='clkick'){var m=CL.mem.filter(function(x){return x._id===v;})[0];if(!m||!confirm(m.name+' 선생님을 클랜에서 내보낼까요?'))return;fsDel('clans/'+id+'/members/'+v).then(function(){return clCount(id);}).then(function(){toast('내보냈어요');clOpen();});return;}
+  if(k==='clacc'){
+    if(CL.mem.length>=CL_MAX){toast('클랜이 가득 찼어요');return;}
+    var a=CL.app.filter(function(x){return x._id===v;})[0];if(!a)return;
+    fsSet('clans/'+id+'/members/'+v,{name:a.name,lv:a.lv,rep:a.rep,role:'member',pts:0,att:'',ts:Date.now()}).then(function(){return fsDel('clans/'+id+'/apply/'+v);}).then(function(){return clCount(id);}).then(function(){toast('가입을 수락했어요');clOpen();}).catch(function(e){toast('수락하지 못했어요 ('+e.message+')');});
+    return;
+  }
+  if(k==='clrej'){fsDel('clans/'+id+'/apply/'+v).then(function(){clOpen();});return;}
+  if(k==='cljoinset'){fs('PATCH','clans/'+id,fsEnc({join:v}),'updateMask.fieldPaths=join').then(function(){CL.c.join=v;clModal();});return;}
+  if(ac==='clsaveinfo'){var nt=($('clNote').value||'').trim().slice(0,120),ds=($('clDesc2').value||'').trim().slice(0,60);fs('PATCH','clans/'+id,fsEnc({notice:nt,desc:ds}),'updateMask.fieldPaths=notice&updateMask.fieldPaths=desc').then(function(){CL.c.notice=nt;CL.c.desc=ds;toast('저장했어요');clModal();}).catch(function(e){toast('저장하지 못했어요 ('+e.message+')');});return;}
+}
+function clFormRead(){var n=$('clName'),d=$('clDesc');if(n)CL.form.name=n.value;if(d)CL.form.desc=d.value;}
+setInterval(function(){if(SOC==='cl'&&CL.tab==='chat'&&save.clan&&!$('modal').hidden&&$('mtitle').textContent==='소셜'&&!document.hidden){var inp=$('clMsg'),keep=inp?inp.value:'',foc=inp&&document.activeElement===inp;clChat().then(function(){if(CL.tab==='chat'&&$('mtitle').textContent==='소셜'&&SOC==='cl'){clModal();var i2=$('clMsg');if(i2){i2.value=keep;if(foc)i2.focus();}}});}},15000);
 
 /* ================= 게임 설정 화면 ================= */
 var SETTAB='snd';
