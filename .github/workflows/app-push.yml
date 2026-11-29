@@ -1,0 +1,142 @@
+name: G@Y 앱 · 휴대폰 알림
+# ① notice.json이 바뀌면 → 새 알림을 모든 휴대폰 알림창으로 보냄 (앱이 꺼져 있어도)
+# ② Actions → 「G@Y 앱 · 휴대폰 알림」 → Run workflow → 알림 받는 새 APK를 만들어 Releases에 올림
+on:
+  push:
+    paths: [notice.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  push:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: 휴대폰 알림 보내기
+        env:
+          FCM_SERVICE_ACCOUNT: ${{ secrets.FCM_SERVICE_ACCOUNT }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git cat-file -e "$BEFORE" 2>/dev/null || BEFORE=HEAD~1
+          BEFORE=$BEFORE node send-push.js
+
+  apk:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: 비밀값 확인
+        env:
+          GS: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          KS: ${{ secrets.APP_KEYSTORE }}
+        run: |
+          [ -n "$GS" ] || { echo "::error::GOOGLE_SERVICES_JSON 비밀값이 없어요"; exit 1; }
+          [ -n "$KS" ] || { echo "::error::APP_KEYSTORE 비밀값이 없어요"; exit 1; }
+      - name: 앱 프로젝트 만들기
+        run: |
+          mkdir -p ../app/www && cd ../app
+          cat > package.json <<'J'
+          {"name":"gay-archive","version":"3.0.0","private":true,
+           "dependencies":{"@capacitor/android":"^6.1.2","@capacitor/app":"^6.0.1","@capacitor/cli":"^6.1.2","@capacitor/core":"^6.1.2"}}
+          J
+          cat > capacitor.config.json <<J
+          {"appId":"com.gayarchive.app","appName":"G@Y Archive","webDir":"www",
+           "server":{"url":"$URL","androidScheme":"https","errorPath":"offline.html"},
+           "android":{"backgroundColor":"#0a1530"}}
+          J
+          echo '<!doctype html><meta charset=utf-8><body style="background:#0a1530">' > www/index.html
+          echo '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><body style="margin:0;height:100vh;display:grid;place-items:center;background:#0a1530;color:#fff;font:600 20px sans-serif;text-align:center">인터넷 연결을 확인해 주세요<br><br><button onclick="location.href=&quot;'"$URL"'&quot;" style="font:inherit;padding:12px 28px;border-radius:12px;border:0;background:#2a8cff;color:#fff">다시 시도</button></body>' > www/offline.html
+          npm install --no-audit --no-fund
+          npx cap add android
+      - name: Firebase · 알림 · 아이콘 · 가로 화면
+        env:
+          GS: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          cd ../app/android
+          printf '%s' "$GS" > app/google-services.json
+          grep -q "google-services" build.gradle || sed -i "s#dependencies {#dependencies {\n        classpath 'com.google.gms:google-services:4.4.2'#" build.gradle
+          grep -q "com.google.gms.google-services" app/build.gradle || echo "apply plugin: 'com.google.gms.google-services'" >> app/build.gradle
+          printf '\ndependencies { implementation "com.google.firebase:firebase-messaging:23.4.1" }\n' >> app/build.gradle
+          sed -i "s/versionCode [0-9]*/versionCode $((3000 + ${{ github.run_number }}))/" app/build.gradle
+          sed -i "s/versionName \"[^\"]*\"/versionName \"3.${{ github.run_number }}-push\"/" app/build.gradle
+          M=app/src/main/AndroidManifest.xml
+          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' $M
+          sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application#' $M
+          sed -i 's#</application>#    <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_gay" />\n        <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/gay_blue" />\n        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="gay_notice" />\n    </application>#' $M
+          R=app/src/main/res
+          mkdir -p $R/drawable $R/values
+          cat > $R/drawable/ic_stat_gay.xml <<'X'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+            <path android:fillColor="#FFFFFFFF" android:pathData="M12,22c1.1,0 2,-0.9 2,-2h-4c0,1.1 0.9,2 2,2zM18,16v-5c0,-3.07 -1.64,-5.64 -4.5,-6.32V4c0,-0.83 -0.67,-1.5 -1.5,-1.5s-1.5,0.67 -1.5,1.5v0.68C7.63,5.36 6,7.92 6,11v5l-2,2v1h16v-1l-2,-2z"/>
+          </vector>
+          X
+          echo '<resources><color name="gay_blue">#2a8cff</color></resources>' > $R/values/gay_colors.xml
+          sed -i 's#@drawable/splash#@color/gay_bg#g' $R/values/styles.xml || true
+          echo '<resources><color name="gay_bg">#0a1530</color></resources>' > $R/values/gay_bg.xml
+          rm -f $R/mipmap-anydpi-v26/ic_launcher.xml $R/mipmap-anydpi-v26/ic_launcher_round.xml
+          for d in $R/mipmap-*dpi; do cp "$GITHUB_WORKSPACE/icon-192.png" $d/ic_launcher.png; cp "$GITHUB_WORKSPACE/icon-192.png" $d/ic_launcher_round.png; done
+          cat > app/src/main/java/com/gayarchive/app/MainActivity.java <<'JAVA'
+          package com.gayarchive.app;
+
+          import android.app.NotificationChannel;
+          import android.app.NotificationManager;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.view.View;
+          import android.view.WindowManager;
+          import com.getcapacitor.BridgeActivity;
+          import com.google.firebase.messaging.FirebaseMessaging;
+
+          public class MainActivity extends BridgeActivity {
+            @Override
+            public void onCreate(Bundle savedInstanceState) {
+              super.onCreate(savedInstanceState);
+              getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+              hideBars();
+              if (Build.VERSION.SDK_INT >= 26) {
+                NotificationChannel ch = new NotificationChannel("gay_notice", "공지 · 이벤트 알림", NotificationManager.IMPORTANCE_HIGH);
+                ch.setDescription("운영자가 보내는 공지와 선물 알림");
+                getSystemService(NotificationManager.class).createNotificationChannel(ch);
+              }
+              if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 77);
+              try { FirebaseMessaging.getInstance().subscribeToTopic("all"); } catch (Exception e) {}
+            }
+            @Override
+            public void onWindowFocusChanged(boolean hasFocus) {
+              super.onWindowFocusChanged(hasFocus);
+              if (hasFocus) hideBars();
+            }
+            private void hideBars() {
+              getWindow().getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN);
+            }
+          }
+          JAVA
+      - name: APK 빌드 · 서명
+        env:
+          KS: ${{ secrets.APP_KEYSTORE }}
+        run: |
+          cd ../app && npx cap sync android && cd android
+          ./gradlew assembleRelease --no-daemon
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          printf '%s' "$KS" | base64 -d > gay.jks
+          $BT/zipalign -f 4 app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          $BT/apksigner sign --ks gay.jks --ks-pass pass:gayarchive --key-pass pass:gayarchive --ks-key-alias gayarchive --out "$GITHUB_WORKSPACE/GayArchive.apk" aligned.apk
+          $BT/apksigner verify "$GITHUB_WORKSPACE/GayArchive.apk" && rm gay.jks
+      - name: Releases에 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "app-${{ github.run_number }}" GayArchive.apk --title "G@Y Archive 앱 (알림 지원) #${{ github.run_number }}" --notes "휴대폰 알림을 받는 앱이에요. 기존 앱 위에 그대로 설치하면 돼요." --latest
