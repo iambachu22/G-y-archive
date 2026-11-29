@@ -1203,7 +1203,7 @@ button.tyb,[data-aff].tyb{cursor:pointer;border:0}
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.28.0</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.28.1</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -1897,7 +1897,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.28.0',UPD=null;
+var GAME_VER='1.28.1',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -5566,7 +5566,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&Dat
 setTimeout(liveFetch,2500);
 
 /* ---- 개발자 전용: 실시간 알림 보내기 ---- */
-var LC={type:'popup',days:1,gift:''};
+var LC={type:'popup',days:1,gift:'',push:'on'};
 function liveTok(){try{return localStorage.getItem('ga-gh-token')||'';}catch(e){return '';}}
 function liveComposer(){
   if(!save.devOn){toast('개발자 모드에서만 쓸 수 있어요');return;}
@@ -5578,8 +5578,9 @@ function liveComposer(){
    '<div class="lc-row"><span>방식</span>'+opt('type','popup','팝업 창')+opt('type','banner','위쪽 배너')+'</div>'+
    '<div class="lc-row"><span>기간</span>'+opt('days',1,'1일')+opt('days',3,'3일')+opt('days',7,'7일')+opt('days',30,'30일')+'</div>'+
    '<div class="lc-row"><span>선물</span>'+opt('gift','','없음')+opt('gift','gems:100','젬 100')+opt('gift','gems:300','젬 300')+opt('gift','gems:1000','젬 1000')+opt('gift','ap:100','행동력 100')+'</div>'+
+   '<div class="lc-row"><span>휴대폰 알림창</span>'+opt('push','on','📱 같이 보내기')+opt('push','off','게임 안에서만')+'</div>'+
    '<div class="lc-row"><span>GitHub 토큰</span><input id="lcK" type="password" placeholder="'+(tok?'저장됨 (바꾸려면 새로 입력)':'github_pat_… (한 번만 입력)')+'" autocomplete="off"></div>'+
-   '<p class="hint">보내면 '+LIVE_REPO+' 저장소의 notice.json이 바뀌고, 1~2분 안에 앱을 켜 둔 모든 유저에게 떠요. 토큰은 이 기기에만 저장돼요.</p>'+
+   '<p class="hint">보내면 '+LIVE_REPO+' 저장소의 notice.json이 바뀌고, 1~2분 안에 모든 유저에게 떠요. 「같이 보내기」를 고르면 앱이 꺼져 있어도 휴대폰 알림창에 와요(알림 지원 앱 설치 필요). 토큰은 이 기기에만 저장돼요.</p>'+
    '<div class="row"><button class="cta" data-act="lcsend">📢 보내기</button><button class="cta ghost" data-act="lccopy">JSON 복사</button></div>'+
    (L.length?'<h4 style="margin:14px 0 6px">지금 떠 있는 알림</h4>'+L.map(function(a){return '<div class="lc-cur"><b>'+esc(a.title||'')+'</b><small>'+esc(String(a.until||'계속').replace('T',' ').slice(0,16))+'</small><button class="cta ghost sm" data-act="lcdel:'+esc(a.id)+'">내리기</button></div>';}).join(''):'')+
    '<div class="row" style="margin-top:10px"><button class="cta ghost" data-act="dev">뒤로</button></div></div>');
@@ -5587,6 +5588,7 @@ function liveComposer(){
 function lcRead(){var t=$('lcT'),b=$('lcB'),k=$('lcK');if(t)LC.t=t.value.trim();if(b)LC.b=b.value.trim();if(k&&k.value.trim()){try{localStorage.setItem('ga-gh-token',k.value.trim());}catch(e){}}}
 function lcMake(){
   var now=new Date(),id='n'+now.getTime().toString(36),a={id:id,title:LC.t,body:LC.b,type:LC.type,from:now.toISOString(),until:new Date(now.getTime()+LC.days*864e5).toISOString()};
+  if(LC.push==='off')a.push=false;
   if(LC.gift){var g=LC.gift.split(':');a.gift={};a.gift[g[0]]=+g[1];}
   return a;
 }
