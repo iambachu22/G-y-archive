@@ -1,15 +1,36 @@
 name: G@Y 앱 · 휴대폰 알림
 # ① notice.json이 바뀌면 → 새 알림을 모든 휴대폰 알림창으로 보냄 (앱이 꺼져 있어도)
-# ② Actions → 「G@Y 앱 · 휴대폰 알림」 → Run workflow → 알림 받는 새 APK를 만들어 Releases에 올림
+# ② 이 파일을 올리거나 고치면 → 알림 받는 새 APK를 자동으로 만들어 Releases에 올림
+#    (다시 만들고 싶을 때: Actions → 「G@Y 앱 · 휴대폰 알림」 → Run workflow)
 on:
   push:
-    paths: [notice.json]
+    paths: [notice.json, .github/workflows/app-push.yml]
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
+  what:
+    runs-on: ubuntu-latest
+    outputs:
+      notice: ${{ steps.d.outputs.notice }}
+      app: ${{ steps.d.outputs.app }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: d
+        env:
+          BEFORE: ${{ github.event.before }}
+          EV: ${{ github.event_name }}
+        run: |
+          if [ "$EV" = workflow_dispatch ]; then echo "app=true" >> $GITHUB_OUTPUT; echo "notice=false" >> $GITHUB_OUTPUT; exit 0; fi
+          git cat-file -e "$BEFORE^{commit}" 2>/dev/null && CH=$(git diff --name-only "$BEFORE" HEAD) || CH=$(git show --name-only --format= HEAD)
+          echo "$CH"
+          echo "$CH" | grep -qx 'notice.json' && echo "notice=true" >> $GITHUB_OUTPUT || echo "notice=false" >> $GITHUB_OUTPUT
+          echo "$CH" | grep -q 'app-push.yml' && echo "app=true" >> $GITHUB_OUTPUT || echo "app=false" >> $GITHUB_OUTPUT
+
   push:
-    if: github.event_name == 'push'
+    needs: what
+    if: needs.what.outputs.notice == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,11 +42,12 @@ jobs:
           FCM_SERVICE_ACCOUNT: ${{ secrets.FCM_SERVICE_ACCOUNT }}
           BEFORE: ${{ github.event.before }}
         run: |
-          git cat-file -e "$BEFORE" 2>/dev/null || BEFORE=HEAD~1
+          git cat-file -e "$BEFORE^{commit}" 2>/dev/null || BEFORE=HEAD~1
           BEFORE=$BEFORE node send-push.js
 
   apk:
-    if: github.event_name == 'workflow_dispatch'
+    needs: what
+    if: needs.what.outputs.app == 'true'
     runs-on: ubuntu-latest
     env:
       URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
