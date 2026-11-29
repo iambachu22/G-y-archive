@@ -1038,6 +1038,21 @@ body.noMemoAnim .mm-bg,body.noMemoAnim .mm-char,body.noMemoAnim .mm-rays,body.no
 .set-sw:after{content:"";position:absolute;left:5px;top:5px;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:.2s}
 .set-sw.on{background:#2a8cff}.set-sw.on:after{left:45px}
 .set-row input[type=text]{flex:1;font-size:24px;padding:10px 14px;border-radius:10px;border:2px solid #bcd6f0}
+
+.fr-me{display:flex;align-items:center;gap:20px;background:linear-gradient(90deg,#eaf4ff,#f6fbff);border-radius:16px;padding:16px 22px;margin-bottom:14px}
+.fr-me .code{font:400 46px var(--f-ui);letter-spacing:6px;color:#1d5fd8;background:#fff;border-radius:12px;padding:6px 18px;border:3px dashed #9fd0ff}
+.fr-tabs{display:flex;gap:8px;margin-bottom:12px}
+.fr-tabs button{padding:10px 22px;border-radius:24px;border:2px solid #bcd6f0;background:#fff;font-size:22px;font-weight:800;color:#2c4d94;position:relative}
+.fr-tabs button.on{background:#14284f;color:#fff;border-color:#14284f}
+.fr-tabs button i{position:absolute;right:-4px;top:-6px;background:#ff4d6d;color:#fff;border-radius:12px;font-size:16px;font-style:normal;padding:0 8px}
+.fr-list{display:flex;flex-direction:column;gap:10px;max-height:520px;overflow:auto}
+.fr-it{display:flex;align-items:center;gap:16px;background:#f2f8ff;border-radius:14px;padding:10px 16px}
+.fr-it .ph{width:84px;height:84px;border-radius:12px;overflow:hidden;background:#dfe9f8;flex:none}
+.fr-it .ph svg{width:100%;height:100%}
+.fr-it b{font-size:26px;display:block}.fr-it small{font-size:19px;color:#5d6f92}
+.fr-it .sp{flex:1}
+.fr-add{display:flex;gap:10px;align-items:center}
+.fr-add input{flex:1;font:400 38px var(--f-ui);letter-spacing:6px;text-transform:uppercase;padding:10px 16px;border-radius:12px;border:3px solid #bcd6f0}
 .live-ban{position:absolute;left:50%;top:118px;transform:translateX(-50%);z-index:850;display:flex;align-items:center;gap:18px;max-width:1500px;padding:14px 30px;border-radius:16px;background:linear-gradient(90deg,#1d5fd8,#3fa2ff);color:#fff;box-shadow:0 10px 30px rgba(10,40,120,.45);border:3px solid #fff;animation:liveIn .5s cubic-bezier(.2,.9,.3,1.2)}
 .live-ban b{font:400 32px var(--f-ui);white-space:nowrap}.live-ban span{font-size:26px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.live-ban em{font-style:normal;background:#ffd34d;color:#5a3a00;border-radius:10px;padding:2px 12px;font-weight:900;font-size:22px}
 .live-ban.out{opacity:0;transform:translate(-50%,-30px);transition:.6s}
@@ -1288,7 +1303,7 @@ body.noMemoAnim .mm-bg,body.noMemoAnim .mm-char,body.noMemoAnim .mm-rays,body.no
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.31.1</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.32.0</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -1311,6 +1326,7 @@ body.noMemoAnim .mm-bg,body.noMemoAnim .mm-char,body.noMemoAnim .mm-rays,body.no
     <div class="ui res panel slant" style="left:1360px;width:220px"><svg viewBox="0 0 24 24" fill="#6fd8ff" stroke="#1b78b8" stroke-width="1.4" stroke-linejoin="round"><path d="M12 2l8 7-8 13L4 9z"/><path d="M4 9h16" fill="none"/></svg><span data-r="gems"></span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
     <div id="topicons" class="ui panel slant"><button data-act="settings" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button><button data-go="mail" aria-label="우편함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><i class="dot mini" id="dotMail" hidden></i></button><button data-act="menu" aria-label="메뉴"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="4" height="4"/><rect x="10" y="4" width="4" height="4"/><rect x="16" y="4" width="4" height="4"/><rect x="4" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/><rect x="16" y="10" width="4" height="4"/><rect x="4" y="16" width="4" height="4"/><rect x="10" y="16" width="4" height="4"/><rect x="16" y="16" width="4" height="4"/></svg></button></div>
 
+    <button class="lbtn ui" id="frBtn" style="left:150px;top:484px" data-act="friend"><svg viewBox="0 0 24 24" fill="#9fe0b5" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3.3-6 6.5-6s6 2 6.5 6z"/><circle cx="17" cy="9" r="2.8" fill="#7fd0a0"/><path d="M15.5 14.2c3-.4 5.6 1.4 6 5.8h-4"/></svg>친구<i class="dot" id="dotFr" hidden></i></button>
     <button class="lbtn ui" id="memoBtn" style="left:36px;top:484px" data-act="memo" hidden><svg viewBox="0 0 24 24" fill="#ffd6f0" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z" fill="#ff5fa8" stroke="none"/></svg>메모리얼</button>
     <button class="lbtn ui" style="left:36px;top:168px" data-act="notice"><svg viewBox="0 0 24 24" fill="#ffd166" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M3 10v4h4l7 4V6L7 10z"/><path d="M17 9a4 4 0 010 6" fill="none" stroke-linecap="round"/></svg>공지</button>
     <button class="lbtn ui" style="left:150px;top:168px" data-go="msg"><svg viewBox="0 0 24 24" fill="#ff8fb0" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><circle cx="12" cy="11" r="3.5" fill="#fff" stroke="none"/></svg>메신저<i class="dot" id="dotMsg" hidden></i></button>
@@ -1984,7 +2000,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.31.1',UPD=null;
+var GAME_VER='1.32.0',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -5529,7 +5545,7 @@ stage.addEventListener('click',function(e){
   }
   var a=t.closest('[data-act]'),tn=t.closest('[data-toast]'),nv=t.closest('[data-nav]');
   if(a){var ac=a.getAttribute('data-act');
-    if(ac==='prev')cycle(-1);else if(ac==='next')cycle(1);else if(ac==='notice')noticeModal();else if(ac==='menu')menuModal();else if(ac==='save')saveModal();else if(ac==='mysnd')sndModal();else if(ac==='svload')saveLoad();else if(ac==='svcopy'){var ta=$('svc');ta.select();var done=function(){toast('저장 코드를 복사했어요');};if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(done,function(){try{document.execCommand('copy');done();}catch(x){toast('코드를 길게 눌러 직접 복사하세요');}});else{try{document.execCommand('copy');done();}catch(x){}}}else if(/^(acct|net)/.test(ac))netAct(ac);else if(ac==='closem')closeModal();else if(ac==='sfx'){sfxOn=!sfxOn;try{localStorage.setItem('gay-archive-sfx',sfxOn?'on':'off');}catch(x){}a.textContent='효과음 '+(sfxOn?'끄기':'켜기');if(sfxOn)sfx('ok');}else if(ac==='replay'){closeModal();startStory('ep1',false);}else if(ac==='att')attModal();else if(ac==='attgo')attClaim();else if(ac==='updgo'){try{persist();}catch(x){}location.reload();}else if(ac==='dev')devModal();else if(ac==='devon')devSet('on');else if(ac==='devoff')devSet('restore');else if(ac==='devkeep')devSet('keep');else if(ac==='termsok')termsOk();else if(ac==='liveok'){closeModal();LIVE.busy=false;}else if(ac==='livemail'){closeModal();LIVE.busy=false;go('mail');}else if(ac==='livecomp')liveComposer();else if(ac==='settings'||ac.indexOf('settab:')===0||ac.indexOf('setv:')===0||ac.indexOf('setspd:')===0||ac.indexOf('settog:')===0||ac==='settest'||ac==='setnotif'||ac==='setterms'||ac==='setname'){if(ac==='settings')settingsModal();else setAct(ac);}else if(ac==='memo'||ac==='memobgm'||ac.indexOf('memoplay:')===0||ac.indexOf('memoset:')===0)memoAct(ac);else if(ac==='opendev'){try{window.open('https://iambachu22.github.io/G-y-archive/dev/','_blank')||(location.href='https://iambachu22.github.io/G-y-archive/dev/');}catch(e){location.href='https://iambachu22.github.io/G-y-archive/dev/';}}else if(ac==='getapp'){LIVE.busy=false;getApp();}else if(ac.indexOf('lc')===0)liveAct(ac);else if(ac==='appexit'){try{window.Capacitor.Plugins.App.exitApp();}catch(e){closeModal();}}else if(ac.indexOf('devrb')===0)devRollback(ac.slice(5));
+    if(ac==='prev')cycle(-1);else if(ac==='next')cycle(1);else if(ac==='notice')noticeModal();else if(ac==='menu')menuModal();else if(ac==='save')saveModal();else if(ac==='mysnd')sndModal();else if(ac==='svload')saveLoad();else if(ac==='svcopy'){var ta=$('svc');ta.select();var done=function(){toast('저장 코드를 복사했어요');};if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(done,function(){try{document.execCommand('copy');done();}catch(x){toast('코드를 길게 눌러 직접 복사하세요');}});else{try{document.execCommand('copy');done();}catch(x){}}}else if(/^(acct|net)/.test(ac))netAct(ac);else if(ac==='closem')closeModal();else if(ac==='sfx'){sfxOn=!sfxOn;try{localStorage.setItem('gay-archive-sfx',sfxOn?'on':'off');}catch(x){}a.textContent='효과음 '+(sfxOn?'끄기':'켜기');if(sfxOn)sfx('ok');}else if(ac==='replay'){closeModal();startStory('ep1',false);}else if(ac==='att')attModal();else if(ac==='attgo')attClaim();else if(ac==='updgo'){try{persist();}catch(x){}location.reload();}else if(ac==='dev')devModal();else if(ac==='devon')devSet('on');else if(ac==='devoff')devSet('restore');else if(ac==='devkeep')devSet('keep');else if(ac==='termsok')termsOk();else if(ac==='liveok'){closeModal();LIVE.busy=false;}else if(ac==='livemail'){closeModal();LIVE.busy=false;go('mail');}else if(ac==='livecomp')liveComposer();else if(ac==='friend'||/^fr(tab|re|copy|find|req|ok|no|del|gift)(:|$)/.test(ac))frAct(ac);else if(ac==='settings'||ac.indexOf('settab:')===0||ac.indexOf('setv:')===0||ac.indexOf('setspd:')===0||ac.indexOf('settog:')===0||ac==='settest'||ac==='setnotif'||ac==='setterms'||ac==='setname'){if(ac==='settings')settingsModal();else setAct(ac);}else if(ac==='memo'||ac==='memobgm'||ac.indexOf('memoplay:')===0||ac.indexOf('memoset:')===0)memoAct(ac);else if(ac==='opendev'){try{window.open('https://iambachu22.github.io/G-y-archive/dev/','_blank')||(location.href='https://iambachu22.github.io/G-y-archive/dev/');}catch(e){location.href='https://iambachu22.github.io/G-y-archive/dev/';}}else if(ac==='getapp'){LIVE.busy=false;getApp();}else if(ac.indexOf('lc')===0)liveAct(ac);else if(ac==='appexit'){try{window.Capacitor.Plugins.App.exitApp();}catch(e){closeModal();}}else if(ac.indexOf('devrb')===0)devRollback(ac.slice(5));
     return;}
   if(nv){
     var n=nv.getAttribute('data-nav');
@@ -5745,6 +5761,126 @@ function appBack(){
 
 
 
+
+
+/* ================= 친구 (Firebase: 익명 로그인 + Firestore REST) ================= */
+var FR={cfg:null,tok:'',exp:0,uid:'',busy:0,tab:'list',list:[],inq:[],last:0,ready:false,err:''};
+function frCfgUrl(){return (location.hostname==='iambachu22.github.io')?'fb.json':'https://iambachu22.github.io/G-y-archive/fb.json';}
+function frLoadCfg(){
+  if(FR.cfg)return Promise.resolve(FR.cfg);
+  return fetch(frCfgUrl()+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(c){if(!c||!c.apiKey||!c.projectId)throw new Error('nocfg');FR.cfg=c;return c;});
+}
+function frAuth(){
+  var c=FR.cfg;if(FR.tok&&Date.now()<FR.exp-60000)return Promise.resolve(FR.tok);
+  var fb=save.fb||{};
+  var req=fb.rt?fetch('https://securetoken.googleapis.com/v1/token?key='+c.apiKey,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(fb.rt)}).then(function(r){return r.json();}).then(function(j){if(!j.id_token)throw new Error('refresh');return {tok:j.id_token,rt:j.refresh_token,uid:j.user_id,exp:+j.expires_in};})
+    :fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+c.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'}).then(function(r){return r.json();}).then(function(j){if(!j.idToken)throw new Error((j.error&&j.error.message)||'signup');return {tok:j.idToken,rt:j.refreshToken,uid:j.localId,exp:+j.expiresIn};});
+  return req.then(function(a){FR.tok=a.tok;FR.exp=Date.now()+a.exp*1000;FR.uid=a.uid;save.fb={uid:a.uid,rt:a.rt,code:(save.fb&&save.fb.uid===a.uid)?save.fb.code:''};persist();return a.tok;});
+}
+function fsBase(){return 'https://firestore.googleapis.com/v1/projects/'+FR.cfg.projectId+'/databases/(default)/documents/';}
+function fsVal(v){if(typeof v==='number')return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};if(typeof v==='boolean')return {booleanValue:v};if(v==null)return {nullValue:null};return {stringValue:String(v)};}
+function fsEnc(o){var f={};Object.keys(o).forEach(function(k){f[k]=fsVal(o[k]);});return {fields:f};}
+function fsDec(d){var o={},f=(d&&d.fields)||{};Object.keys(f).forEach(function(k){var v=f[k];o[k]=('integerValue' in v)?+v.integerValue:('doubleValue' in v)?v.doubleValue:('booleanValue' in v)?v.booleanValue:('stringValue' in v)?v.stringValue:null;});if(d&&d.name)o._id=d.name.split('/').pop();return o;}
+function fs(method,path,body,q){
+  return frAuth().then(function(tok){return fetch(fsBase()+path+(q?'?'+q:''),{method:method,headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});})
+  .then(function(r){if(r.status===404&&method==='GET')return null;return r.text().then(function(t){var j=t?JSON.parse(t):{};if(!r.ok){var e=new Error((j.error&&j.error.status)||('HTTP '+r.status));e.code=r.status;throw e;}return j;});});
+}
+function fsGet(path){return fs('GET',path).then(function(d){return d?fsDec(d):null;});}
+function fsList(path){return fs('GET',path,null,'pageSize=100').then(function(d){return ((d&&d.documents)||[]).map(fsDec);});}
+function fsSet(path,o){return fs('PATCH',path,fsEnc(o));}
+function fsCreate(path,o){return fs('PATCH',path,fsEnc(o),'currentDocument.exists=false');}
+function fsDel(path){return fs('DELETE',path).catch(function(e){if(e.code!==404)throw e;});}
+function frMyProfile(){var c=byId(save.cur)||byId(99);return {name:String(save.name||'선생님').slice(0,10),lv:save.lv||1,rep:c?c.id:99,memo:save.memo||0,code:(save.fb&&save.fb.code)||'',ts:Date.now()};}
+function frNewCode(){var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<8;i++)s+=A[Math.floor(Math.random()*A.length)];return s;}
+function frEnsure(){
+  if(DEVP)return Promise.reject(new Error('dev'));
+  return frLoadCfg().then(frAuth).then(function(){
+    if(save.fb.code)return save.fb.code;
+    var tries=0;function claim(){var c=frNewCode();return fsCreate('codes/'+c,{uid:FR.uid}).then(function(){save.fb.code=c;persist();return c;}).catch(function(e){if((e.code===409||e.code===400)&&++tries<5)return claim();throw e;});}
+    return claim();
+  }).then(function(){
+    if(Date.now()-FR.last<120000&&FR.ready)return;
+    FR.last=Date.now();return fsSet('profiles/'+FR.uid,frMyProfile()).then(function(){FR.ready=true;});
+  });
+}
+function frRefresh(){
+  return frEnsure().then(function(){return Promise.all([fsList('friends/'+FR.uid+'/list'),fsList('friends/'+FR.uid+'/in'),fsList('gifts/'+FR.uid+'/g')]);}).then(function(r){
+    var ids=r[0].map(function(x){return x._id;});FR.inq=r[1];
+    frGifts(r[2]);
+    return Promise.all(ids.map(function(id){return fsGet('profiles/'+id).then(function(p){if(p)p.uid=id;return p;}).catch(function(){return null;});})).then(function(ps){FR.list=ps.filter(Boolean).sort(function(a,b){return (b.ts||0)-(a.ts||0);});});
+  }).then(function(){var d=$('dotFr');if(d)d.hidden=!FR.inq.length;FR.err='';}).catch(function(e){FR.err=e.message==='nocfg'?'nocfg':(e.message||'error');throw e;});
+}
+function frGifts(G){
+  if(!G.length)return;var n=0;
+  G.forEach(function(g){var id='fg_'+g._id;if(!save.mail.some(function(m){return m.id===id;})){save.mail.push({id:id,title:'💌 '+(g.name||'친구')+'의 우정 선물',body:(g.name||'친구')+' 선생님이 행동력을 보내 줬어요.',t:Date.now(),got:0,ap:Math.min(30,+g.ap||10)});n++;}fsDel('gifts/'+FR.uid+'/g/'+g._id).catch(function(){});});
+  if(n){persist();renderHud();toast('💌 친구에게서 우정 선물 '+n+'개가 우편함에 도착했어요');}
+}
+function frAgo(ts){var m=Math.floor((Date.now()-(ts||0))/60000);return m<5?'방금 접속':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전';}
+function frCard(p,btns){var c=byId(p.rep)||byId(99);return '<div class="fr-it"><div class="ph">'+charSVG(c,1)+'</div><div><b>'+esc(p.name||'선생님')+' <span style="font-size:20px;color:#2a8cff">Lv.'+(p.lv||1)+'</span></b><small>대표 학생 '+esc(c.name)+(p.ts?' · '+frAgo(p.ts):'')+'</small></div><span class="sp"></span>'+btns+'</div>';}
+function friendModal(tab){
+  if(tab)FR.tab=tab;
+  if(DEVP){toast('미리보기에서는 친구 기능을 쓸 수 없어요');return;}
+  var code=(save.fb&&save.fb.code)||'',h='';
+  if(FR.err==='nocfg'){openModal('👥 친구','<p style="font-size:28px">친구 기능은 아직 준비 중이에요.</p><p class="hint" style="font-size:22px">운영자가 친구 서버를 켜면 바로 쓸 수 있어요.</p><div class="row"><button class="cta" data-act="closem">닫기</button></div>');return;}
+  h+='<div class="fr-me"><div><b style="font-size:24px;color:#14284f">내 친구 코드</b><div class="hint" style="font-size:19px">친구에게 알려 주면 나를 추가할 수 있어요</div></div><span class="code">'+(code||'…')+'</span><button class="cta sm" data-act="frcopy">복사</button></div>';
+  var T=[['list','친구 '+FR.list.length+'/30',0],['in','받은 요청',FR.inq.length],['add','친구 추가',0]];
+  h+='<div class="fr-tabs">'+T.map(function(t){return '<button class="'+(FR.tab===t[0]?'on':'')+'" data-act="frtab:'+t[0]+'">'+t[1]+(t[2]?'<i>'+t[2]+'</i>':'')+'</button>';}).join('')+'</div>';
+  if(FR.busy&&!FR.ready)h+='<p class="hint" style="font-size:24px">서버에 연결하는 중…</p>';
+  else if(FR.err&&FR.err!=='nocfg')h+='<p class="hint" style="font-size:22px">연결이 잘 안 돼요. 잠시 뒤 다시 열어 주세요. ('+esc(FR.err)+')</p>';
+  else if(FR.tab==='list'){
+    var sent=(save.frGift&&save.frGift.d===today())?save.frGift.to:{};
+    h+='<div class="fr-list">'+(FR.list.length?FR.list.map(function(p){var g=sent[p.uid];return frCard(p,'<button class="cta sm'+(g?' ghost':'')+'" data-act="frgift:'+p.uid+'"'+(g?' disabled':'')+'>'+(g?'✔ 보냄':'🎁 행동력 10')+'</button><button class="cta ghost sm" data-act="frdel:'+p.uid+'">삭제</button>');}).join(''):'<p class="hint" style="font-size:24px">아직 친구가 없어요. 「친구 추가」에서 친구 코드를 넣어 보세요.</p>')+'</div><p class="hint" style="font-size:19px;margin-top:8px">친구마다 하루 한 번 행동력 10을 선물할 수 있어요. 받은 선물은 우편함으로 와요.</p>';
+  }else if(FR.tab==='in'){
+    h+='<div class="fr-list">'+(FR.inq.length?FR.inq.map(function(q){return frCard({name:q.name,lv:q.lv,rep:q.rep,ts:q.ts},'<button class="cta sm" data-act="frok:'+q._id+'">수락</button><button class="cta ghost sm" data-act="frno:'+q._id+'">거절</button>');}).join(''):'<p class="hint" style="font-size:24px">받은 친구 요청이 없어요.</p>')+'</div>';
+  }else{
+    h+='<div class="fr-add"><input id="frCode" maxlength="8" placeholder="친구 코드 8자리" autocomplete="off"><button class="cta" data-act="frfind">찾기</button></div><div id="frFound" style="margin-top:14px"></div>';
+  }
+  h+='<div class="row" style="margin-top:14px"><button class="cta ghost" data-act="frre">↻ 새로고침</button><button class="cta" data-act="closem">닫기</button></div>';
+  openModal('👥 친구',h);
+}
+function frOpen(){
+  FR.busy=1;FR.err='';friendModal();
+  frRefresh().catch(function(){}).then(function(){FR.busy=0;if(!$('modal').hidden&&$('mtitle').textContent==='👥 친구')friendModal();});
+}
+function frAct(ac){
+  var p=ac.split(':'),k=p[0],id=p.slice(1).join(':');
+  if(ac==='friend'){frOpen();return;}
+  if(k==='frtab'){friendModal(id);return;}
+  if(ac==='frre'){frOpen();return;}
+  if(ac==='frcopy'){var c=(save.fb&&save.fb.code)||'';if(!c)return;try{navigator.clipboard.writeText(c).then(function(){toast('친구 코드 '+c+' 를 복사했어요');},function(){prompt('친구 코드',c);});}catch(e){prompt('친구 코드',c);}return;}
+  if(ac==='frfind'){
+    var cd=($('frCode').value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(cd.length!==8){toast('친구 코드 8자리를 넣어 주세요');return;}
+    if(cd===(save.fb&&save.fb.code)){toast('내 코드예요 😅');return;}
+    $('frFound').innerHTML='<p class="hint" style="font-size:22px">찾는 중…</p>';
+    fsGet('codes/'+cd).then(function(c){if(!c||!c.uid)throw new Error('none');return fsGet('profiles/'+c.uid).then(function(pr){if(!pr)throw new Error('none');pr.uid=c.uid;return pr;});}).then(function(pr){
+      var already=FR.list.some(function(x){return x.uid===pr.uid;});
+      $('frFound').innerHTML=frCard(pr,already?'<span class="hint" style="font-size:22px">이미 친구예요</span>':'<button class="cta sm" data-act="frreq:'+pr.uid+'">친구 요청 보내기</button>');
+    }).catch(function(){$('frFound').innerHTML='<p class="hint" style="font-size:22px">그 코드의 선생님을 찾지 못했어요. 다시 확인해 주세요.</p>';});
+    return;
+  }
+  if(k==='frreq'){
+    if(FR.list.length>=30){toast('친구는 30명까지예요');return;}
+    var me=frMyProfile();fsSet('friends/'+id+'/in/'+FR.uid,{name:me.name,lv:me.lv,rep:me.rep,ts:Date.now()}).then(function(){toast('친구 요청을 보냈어요!');sfx('claim');$('frFound').innerHTML='<p class="hint" style="font-size:22px">✔ 요청을 보냈어요. 친구가 수락하면 목록에 나타나요.</p>';}).catch(function(e){toast('요청을 못 보냈어요 ('+e.message+')');});
+    return;
+  }
+  if(k==='frok'){
+    if(FR.list.length>=30){toast('친구는 30명까지예요');return;}
+    var t=Date.now();fsSet('friends/'+FR.uid+'/list/'+id,{ts:t}).then(function(){return fsSet('friends/'+id+'/list/'+FR.uid,{ts:t});}).then(function(){return fsDel('friends/'+FR.uid+'/in/'+id);}).then(function(){toast('친구가 됐어요! 🎉');sfx('claim');FR.tab='list';return frRefresh();}).catch(function(e){toast('수락하지 못했어요 ('+e.message+')');}).then(function(){friendModal();});
+    return;
+  }
+  if(k==='frno'){fsDel('friends/'+FR.uid+'/in/'+id).then(function(){FR.inq=FR.inq.filter(function(q){return q._id!==id;});var d=$('dotFr');if(d)d.hidden=!FR.inq.length;friendModal();});return;}
+  if(k==='frdel'){
+    var f=FR.list.filter(function(x){return x.uid===id;})[0];if(!confirm((f?f.name:'이 친구')+' 선생님을 친구에서 삭제할까요?'))return;
+    fsDel('friends/'+FR.uid+'/list/'+id).then(function(){return fsDel('friends/'+id+'/list/'+FR.uid);}).then(function(){FR.list=FR.list.filter(function(x){return x.uid!==id;});toast('친구를 삭제했어요');friendModal();}).catch(function(e){toast('삭제하지 못했어요 ('+e.message+')');});
+    return;
+  }
+  if(k==='frgift'){
+    var d=today();if(!save.frGift||save.frGift.d!==d)save.frGift={d:d,to:{}};if(save.frGift.to[id])return;
+    var me2=frMyProfile();fsCreate('gifts/'+id+'/g/'+FR.uid+'_'+d.replace(/-/g,''),{from:FR.uid,name:me2.name,ap:10,ts:Date.now()}).then(function(){save.frGift.to[id]=1;persist();toast('🎁 행동력 10을 선물했어요');sfx('claim');friendModal();}).catch(function(e){if(e.code===409||e.code===400){save.frGift.to[id]=1;persist();toast('오늘은 이미 선물했어요');friendModal();}else toast('선물을 못 보냈어요 ('+e.message+')');});
+  }
+}
+function frBg(){if(DEVP||save.tut<TUT.length)return;frRefresh().catch(function(){});}
+setTimeout(frBg,6000);setInterval(function(){if(!document.hidden&&screen==='lobby')frBg();},300000);
 
 /* ================= 게임 설정 화면 ================= */
 var SETTAB='snd';

@@ -290,6 +290,12 @@ tr.chg td:first-child{box-shadow:inset 4px 0 0 #f3b400}
         <label class="f">저장소<input type="text" id="sRepo" value="iambachu22/G-y-archive"></label>
         <label class="f" style="margin-top:10px">GitHub 토큰<input type="password" id="sTok" placeholder="github_pat_…" autocomplete="off"></label>
         <div class="row" style="margin-top:12px"><button class="btn p" id="sSave">저장하고 확인</button><span id="sMsg" class="hint"></span></div>
+        <h3 style="margin-top:22px">👥 친구 서버 (Firebase)</h3>
+        <p class="hint">게임의 친구 기능이 쓰는 서버예요. 휴대폰 알림 때 만든 Firebase 프로젝트를 그대로 써요. 아래 3단계를 한 번만 하면 돼요.</p>
+        <div class="warnbox"><b>① Firebase 콘솔에서 켜기</b><br>· <b>Build → Authentication → 시작하기 → Sign-in method → 익명(Anonymous) 사용 설정</b><br>· <b>Build → Firestore Database → 데이터베이스 만들기</b> (위치: asia-northeast3 서울, 프로덕션 모드)<br>· Firestore → <b>규칙(Rules)</b> 탭에 아래 「규칙 복사」 내용을 통째로 붙여 넣고 <b>게시</b><br><b>② 웹 앱 설정값</b>: ⚙️ 프로젝트 설정 → 내 앱 → <b>&lt;/&gt; 웹 앱 추가</b>(이름 아무거나) → 나오는 firebaseConfig의 <code>apiKey</code>와 <code>projectId</code>를 아래 칸에<br><b>③ 「저장소에 올리기」</b>를 누르면 1~2분 뒤 모든 유저 게임에서 친구 기능이 켜져요.</div>
+        <div class="row" style="margin-top:10px"><label class="f" style="flex:1">apiKey<input type="text" id="sFbKey" placeholder="AIza…" autocomplete="off"></label><label class="f" style="flex:1">projectId<input type="text" id="sFbPid" placeholder="my-project-12345" autocomplete="off"></label></div>
+        <div class="row" style="margin-top:8px"><button class="btn p" id="sFbPush">저장소에 올리기 (fb.json)</button><button class="btn" id="sFbRules">📋 규칙 복사</button><span id="sFbMsg" class="hint"></span></div>
+        <textarea id="sFbRulesT" readonly style="display:none"></textarea>
         <h3 style="margin-top:22px">🤖 AI 도우미 · 무료 Google Gemini 키</h3>
         <label class="f">Gemini API 키<input type="password" id="sGem" placeholder="AIza…" autocomplete="off"></label>
         <div class="row" style="margin-top:8px"><button class="btn p" id="sGemSave">키 저장하고 확인</button><button class="btn r" id="sGemDel">키 지우기</button><span id="sGemMsg" class="hint"></span></div>
@@ -1043,6 +1049,25 @@ $('aiNew').onclick=function(){AI.msgs=[];AI.pend={};$('aiLog').innerHTML='';aiLo
 $('aiEx').onclick=function(e){if(e.target.tagName==='BUTTON'){$('aiIn').value=e.target.textContent;$('aiIn').focus();}};
 aiProvUI();
 aiLog('a','안녕하세요! 밸런스나 스토리를 어떻게 바꾸고 싶은지 말해 주세요.\n변경안을 보여 드리면, 확인하고 「적용」을 누르면 돼요. 적용한 뒤에도 🚀 배포 전까지는 유저에게 안 가요.');
+
+
+/* ---- 친구 서버(Firebase) 설정 ---- */
+var FB_RULES="rules_version = '2';\nservice cloud.firestore {\n  match /databases/{db}/documents {\n    match /profiles/{uid} {\n      allow read: if request.auth != null;\n      allow write: if request.auth != null && request.auth.uid == uid;\n    }\n    match /codes/{code} {\n      allow read: if request.auth != null;\n      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;\n    }\n    match /friends/{uid}/in/{from} {\n      allow read, delete: if request.auth != null && request.auth.uid == uid;\n      allow create, update, delete: if request.auth != null && request.auth.uid == from;\n    }\n    match /friends/{uid}/list/{fid} {\n      allow read: if request.auth != null && request.auth.uid == uid;\n      allow delete: if request.auth != null && (request.auth.uid == uid || request.auth.uid == fid);\n      allow create, update: if request.auth != null && (request.auth.uid == uid ||\n        (request.auth.uid == fid && exists(/databases/$(db)/documents/friends/$(fid)/in/$(uid))));\n    }\n    match /gifts/{uid}/g/{gid} {\n      allow read, delete: if request.auth != null && request.auth.uid == uid;\n      allow create: if request.auth != null && request.resource.data.from == request.auth.uid &&\n        exists(/databases/$(db)/documents/friends/$(uid)/list/$(request.auth.uid));\n    }\n  }\n}\n";
+$('sFbRules').onclick=function(){var t=FB_RULES;var ok=function(){$('sFbMsg').textContent='✅ 규칙을 복사했어요. Firestore → 규칙 탭에 붙여 넣고 게시하세요';};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){var a=$('sFbRulesT');a.style.display='block';a.value=t;a.select();try{document.execCommand('copy');ok();}catch(e){}});else{var a=$('sFbRulesT');a.style.display='block';a.value=t;a.select();try{document.execCommand('copy');ok();}catch(e){}}};
+pagesGet('fb.json').then(function(t){try{var c=JSON.parse(t);if(c&&c.projectId){$('sFbPid').value=c.projectId;$('sFbKey').value=c.apiKey||'';$('sFbMsg').textContent='✅ 지금 연결된 서버: '+c.projectId;}}catch(e){}});
+$('sFbPush').onclick=function(){
+  var k=$('sFbKey').value.trim(),pid=$('sFbPid').value.trim();
+  if(!/^AIza[0-9A-Za-z_\-]{20,}$/.test(k)){$('sFbMsg').textContent='apiKey는 AIza로 시작해요';return;}
+  if(!/^[a-z0-9-]{4,40}$/.test(pid)){$('sFbMsg').textContent='projectId를 확인해 주세요 (영어 소문자·숫자·-)';return;}
+  $('sFbMsg').textContent='확인 중…';
+  fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'}).then(function(r){return r.json();}).then(function(j){
+    if(!j.idToken){var m=(j.error&&j.error.message)||'';throw new Error(/ADMIN_ONLY|OPERATION_NOT_ALLOWED/.test(m)?'익명 로그인이 꺼져 있어요 (①의 첫 줄)':/API key/i.test(m)?'apiKey가 틀렸어요':m||'확인 실패');}
+    return fetch('https://firestore.googleapis.com/v1/projects/'+pid+'/databases/(default)/documents/profiles/__check',{headers:{'Authorization':'Bearer '+j.idToken}}).then(function(r){if(r.status===404||r.ok||r.status===403)return r.status;throw new Error(r.status===400?'Firestore가 아직 없어요 (①의 두 번째 줄)':'Firestore 확인 실패 '+r.status);});
+  }).then(function(st){
+    return ghEdit('fb.json',function(){return JSON.stringify({apiKey:k,projectId:pid});},'친구 서버 연결').then(function(){$('sFbMsg').textContent='✅ 올렸어요! 1~2분 뒤 게임에서 친구 기능이 켜져요'+(st===403?' (규칙 확인: 「규칙 복사」를 게시했는지 확인해 주세요)':'');});
+  }).catch(function(e){$('sFbMsg').textContent='❌ '+e.message;});
+};
 
 function renderAll(){renderEpList();renderEpEdit();if($('t-msg').classList.contains('on'))renderMsg();if($('t-memo').classList.contains('on'))renderMemo();if($('t-bal').classList.contains('on'))renderBal();if($('t-deploy').classList.contains('on'))renderDeploy();updCount();}
 function initAll(){
