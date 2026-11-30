@@ -30,11 +30,12 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%}
+@supports (height:100dvh){html,body{height:100dvh}}
 html{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--paper);font-family:var(--f-body);overflow:hidden;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-#wrap{position:relative;width:100%;height:100%;overflow:hidden}
+#wrap{position:relative;width:100%;height:100%;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px);padding-top:env(safe-area-inset-top,0px)}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;background:#9dd3f7}
 .screen{position:absolute;inset:0}
 svg{display:block}
@@ -369,18 +370,19 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--gold);outl
 .pull:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
 .pull.off{filter:grayscale(.9);opacity:.6}
 #pullres{position:absolute;inset:0;z-index:26;background:radial-gradient(circle at 50% 38%,rgba(120,180,255,.55),rgba(5,12,40,.93));display:grid;place-items:center}
-.prbox{width:1560px;text-align:center}
-.prbox h2{font:400 76px var(--f-ui);color:#fff;margin:0 0 26px;text-shadow:0 3px 0 #2a68c8}
+.prbox{width:1560px;text-align:center;margin-top:-30px}
+.prbox h2{font:400 66px var(--f-ui);color:#fff;margin:0 0 16px;text-shadow:0 3px 0 #2a68c8}
 .prgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
 .prc{position:relative;width:272px;background:#fff;border-radius:12px;overflow:hidden;border:4px solid #bcd6f2;animation:pop .5s both;color:#14284f}
 .prc.s3{border-color:#ffd166;box-shadow:0 0 24px #ffd166}
-.prc .pt{height:250px;background:linear-gradient(160deg,#cfe6ff,#8ab8ee)}
+.prc .pt{height:212px;background:linear-gradient(160deg,#cfe6ff,#8ab8ee)}
 .prc .pt svg{width:100%;height:100%}
 .prc .n{font:400 34px var(--f-ui);margin-top:6px}
 .prc .s{color:#e0a010;font-size:26px;letter-spacing:.1em}
 .prc .m{font-size:22px;color:#4d6690;padding-bottom:10px}
 .prc .tg{position:absolute;left:8px;top:8px;padding:0 12px;border-radius:10px;background:#ff4d5e;color:#fff;font:400 26px var(--f-ui);z-index:2}
-.prbtn{margin-top:34px}
+.prbtn{margin-top:24px;min-width:260px;font-size:40px!important}
+.prhint{display:block;margin-top:10px;font:700 22px var(--f-body);color:rgba(255,255,255,.7)}
 
 /* work */
 #pg-work{background:#8fc4ee}
@@ -1497,7 +1499,7 @@ body.calm #brkfx .bk-burst,body.calm #brkfx .bk-tri{display:none}
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.48.0</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.48.1</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -1854,8 +1856,8 @@ function prefixIds(svg,p){
 
 /* ================= STAGE SCALE ================= */
 var wrap=$('wrap'),stage=$('stage');
-function fit(){var s=Math.min(wrap.clientWidth/1920,wrap.clientHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
-window.addEventListener('resize',fit);fit();
+function fit(){var vv=window.visualViewport,cw=wrap.clientWidth,ch=wrap.clientHeight;if(vv&&vv.height&&vv.height<ch)ch=vv.height;var s=Math.min(cw/1920,ch/1080)*.985;stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,300);});if(window.visualViewport)visualViewport.addEventListener('resize',fit);fit();
 
 /* ================= TITLE SCENE ================= */
 function cloud(x,y,k){return '<g class="cloud" style="animation-delay:'+(-(x/2200)*90)+'s"><g transform="translate(0 '+y+') scale('+k+')" fill="#fff" opacity=".92"><ellipse cx="0" cy="0" rx="120" ry="30"/><ellipse cx="-60" cy="-16" rx="60" ry="30"/><ellipse cx="30" cy="-26" rx="70" ry="36"/><ellipse cx="90" cy="-6" rx="50" ry="22"/></g></g>';}
@@ -2222,7 +2224,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.48.0',UPD=null;
+var GAME_VER='1.48.1',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -2801,7 +2803,7 @@ function doPull(n){
 function showPull(out,n){
   var h='<div class="prbox"><h2>모집 결과</h2><div class="prgrid">'+out.map(function(r,i){
     return '<div class="prc'+(r.c.stars===3?' s3':'')+'" style="animation-delay:'+(i*90)+'ms">'+(r.isNew?'<span class="tg">NEW</span>':'')+'<div class="pt">'+charSVG(r.c,1)+'</div><div class="n">'+r.c.name+'</div><div class="s">'+stars(r.c.stars)+'</div><div class="m">'+(r.isNew?'새 학생':'중복 · 돌파 조각 +1')+'</div></div>';
-  }).join('')+'</div><button id="pullClose" class="cta prbtn" data-pullclose>확인</button></div>';
+  }).join('')+'</div><button id="pullClose" class="cta prbtn" data-pullclose>확인</button><small class="prhint">빈 곳을 눌러도 닫혀요</small></div>';
   $('pullres').className='';$('pullres').innerHTML=h;$('pullres').hidden=false;
 }
 
@@ -5955,7 +5957,7 @@ stage.addEventListener('click',function(e){
   if((el=t.closest('[data-sbcont]'))){storyBack(false);return;}
   if((el=t.closest('[data-sbretry]'))){storyBack(true);return;}
   if((el=t.closest('[data-resclose]'))){closeResult();return;}
-  if((el=t.closest('[data-pullclose]'))){$('pullres').hidden=true;return;}
+  if((el=t.closest('[data-pullclose]'))||(t.id==='pullres'&&!$('pullres').classList.contains('pa'))){$('pullres').hidden=true;return;}
   if((el=t.closest('[data-help]'))){helpModal(el.getAttribute('data-help'));return;}
   if((el=t.closest('[data-pull]'))){doPull(+el.getAttribute('data-pull'));return;}
   if((el=t.closest('[data-pk]'))){RC.sel=+el.getAttribute('data-pk');renderRecruit();return;}
