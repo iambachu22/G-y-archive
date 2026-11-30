@@ -1538,7 +1538,7 @@ body.calm #brkfx .bk-burst,body.calm #brkfx .bk-tri{display:none}
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.54.0</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.55.0</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -2210,6 +2210,12 @@ function tickAP(){
   var n=Math.floor((now-save.apT)/AP_MS);
   if(n>0){save.ap=Math.min(max,save.ap+n);save.apT+=n*AP_MS;if(save.ap>=max)save.apT=now;persist();}
 }
+var AP_BUY=[{g:60,a:60},{g:120,a:60}];
+function apDay(){var d=today();if(!save.apb||save.apb.d!==d)save.apb={d:d,n:0};return save.apb;}
+function apBuyOpen(){var D=apDay(),L=AP_BUY.length;if(D.n>=L){openModal('행동력 충전','<p style="text-align:center;font-size:26px">오늘은 행동력을 모두 샀어요</p><p class="hint" style="text-align:center">하루 '+L+'번까지 · 내일 0시에 초기화</p><div class="row" style="justify-content:center"><button class="cta" data-act="closem">확인</button></div>');return;}
+  var o=AP_BUY[D.n];openModal('행동력 충전','<p style="text-align:center;font-size:26px">젬 <b>'+o.g+'</b>개로 행동력 <b>'+o.a+'</b>을 충전할까요?</p><p class="hint" style="text-align:center">현재 '+save.ap+'/'+apMax()+' · 오늘 '+D.n+'/'+L+'번 구매 · 최대치를 넘어서도 충전돼요</p><div class="row" style="justify-content:center"><button class="cta'+(save.gems<o.g?' off':'')+'" data-apbuyok>구매</button><button class="cta ghost" data-act="closem">취소</button></div>');}
+function apBuyOk(){var D=apDay();if(D.n>=AP_BUY.length)return;var o=AP_BUY[D.n];if(!save.devInf&&save.gems<o.g){toast('젬이 부족해요 (필요 '+o.g+')');return;}var reopen=!$('modal').hidden&&MODAL_BACK;if(!save.devInf)save.gems-=o.g;save.ap+=o.a;D.n++;persist();closeModal();sfx('claim');toast('행동력 +'+o.a+' (오늘 구매 '+D.n+'/'+AP_BUY.length+')');renderHud();if(reopen){var f=MODAL_BACK;MODAL_BACK=null;f();}}
+var MODAL_BACK=null;
 function spendAP(n){var full=save.ap>=apMax();save.ap=Math.max(0,save.ap-n);if(full)save.apT=Date.now();}
 function renderHud(){
   dwApply();devApply();tickAP();capLv();
@@ -2266,7 +2272,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.54.0',UPD=null;
+var GAME_VER='1.55.0',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -2740,7 +2746,7 @@ var I_LOCK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 
 function topbar(title,help){
   return '<div class="tb"><button class="tb-back" data-back aria-label="뒤로">'+I_BACK+'</button>'+
   '<div class="tb-t">'+title+(help?'<i class="tb-h" data-help="'+help+'">?</i>':'')+'</div>'+
-  '<div class="tb-r"><span class="tr">'+I_AP+'<b data-r="ap"></b><i class="pl" data-toast="행동력 충전">+</i></span>'+
+  '<div class="tb-r"><span class="tr">'+I_AP+'<b data-r="ap"></b><i class="pl" data-apbuy>+</i></span>'+
   '<span class="tr">'+I_GOLD+'<b data-r="gold"></b></span>'+
   '<span class="tr">'+I_GEM+'<b data-r="gems"></b><i class="pl" data-toast="젬 충전">+</i></span>'+
   '<button class="tb-ic" data-act="menu" aria-label="설정">'+I_GEAR+'</button><button class="tb-ic" data-home aria-label="로비">'+I_HOME+'</button></div></div>';
@@ -3581,7 +3587,7 @@ function stageModal(i){
   var low=save.ap<cost||tries<=0;
   openModal(S.id+(H?' HARD':'')+'  '+S.name,'<div class="sdx"><div><p>'+S.desc+'</p><div class="apn">추천 Lv.'+(H?Math.min(MAXLV,S.lv+8):S.lv)+'　·　행동력 '+cost+(cost===0?' (튜토리얼)':'')+(H?'　·　오늘 남은 도전 '+tries+'/'+H_LIM:'')+'</div><h4>출현 적 <button class="cta sm ghost afbtn" data-aff>상성 정보</button></h4><div class="enl">'+enh+'</div>'+(bestA.length?'<p class="hint" style="margin:6px 0 0">유리한 공격 타입: '+bestA.map(function(a){return tyBadge('a',a);}).join(' ')+'</p>':'')+'<h4>보상</h4><div class="chips">'+rew+'</div></div>'+
     '<div><h4>출격 학생 <button class="cta sm alt afbtn" data-autoteam="'+i+'">⚡ 자동 편성</button></h4><div class="party">'+ph+'</div></div></div>'+
-    '<div class="row" style="justify-content:flex-end;align-items:center">'+(low?'<span class="hint">행동력이 부족합니다 ('+save.ap+'/'+cost+')</span>':'')+
+    '<div class="row" style="justify-content:flex-end;align-items:center">'+(low?'<span class="hint">행동력이 부족합니다 ('+save.ap+'/'+cost+')</span>'+(save.ap<cost?'<button class="cta ghost" data-apbuy="'+i+'">'+I_AP+' 충전</button>':''):'')+
     '<button class="cta ghost" data-act="closem">닫기</button>'+(done?'<button class="cta alt'+(low?' off':'')+'" data-sweep="'+i+'">소탕 (행동력 '+cost+')</button>':'')+
     '<button class="cta'+(low?' off':'')+'" id="sortieBtn" data-sortie="'+i+'">출격</button></div>');
 }
@@ -6210,6 +6216,8 @@ stage.addEventListener('click',function(e){
     try{localStorage.removeItem(KEY);}catch(x){}
     save=freshSave();cur=byId(99);lobbyGreeted=false;tutShown=-1;persist();closeModal();go('title');toast('초기화했습니다');return;
   }
+  if((el=t.closest('[data-apbuy]'))){var bs=el.getAttribute('data-apbuy');MODAL_BACK=bs?function(){stageModal(+bs);}:null;apBuyOpen();return;}
+  if(t.closest('[data-apbuyok]')){apBuyOk();return;}
   var a=t.closest('[data-act]'),tn=t.closest('[data-toast]'),nv=t.closest('[data-nav]');
   if(a){var ac=a.getAttribute('data-act');
     if(ac==='prev')cycle(-1);else if(ac==='next')cycle(1);else if(ac==='notice')noticeModal();else if(ac==='menu')menuModal();else if(ac==='save')saveModal();else if(ac==='mysnd')sndModal();else if(ac==='svload')saveLoad();else if(ac==='svcopy'){var ta=$('svc');ta.select();var done=function(){toast('저장 코드를 복사했어요');};if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(done,function(){try{document.execCommand('copy');done();}catch(x){toast('코드를 길게 눌러 직접 복사하세요');}});else{try{document.execCommand('copy');done();}catch(x){}}}else if(/^(acct|net)/.test(ac))netAct(ac);else if(ac==='closem')closeModal();else if(ac==='sfx'){sfxOn=!sfxOn;try{localStorage.setItem('gay-archive-sfx',sfxOn?'on':'off');}catch(x){}a.textContent='효과음 '+(sfxOn?'끄기':'켜기');if(sfxOn)sfx('ok');}else if(ac==='replay'){closeModal();startStory('ep1',false);}else if(ac==='att')attModal();else if(ac==='attgo')attClaim();else if(ac==='updgo'){try{persist();}catch(x){}location.reload();}else if(ac==='dev')devModal();else if(ac==='devon')devSet('on');else if(ac==='devoff')devSet('restore');else if(ac==='devkeep')devSet('keep');else if(ac==='termsok')termsOk();else if(ac==='liveok'){closeModal();LIVE.busy=false;}else if(ac==='livemail'){closeModal();LIVE.busy=false;go('mail');}else if(ac==='livecomp')liveComposer();else if(ac==='friend'||/^fr(tab|re|copy|find|req|ok|no|del|gift)(:|$)/.test(ac)){SOC='fr';if(ac.indexOf('frreq:')===0&&$('prof')){var _u=ac.slice(6);profClose();FR.list.length>=30?toast('친구는 30명까지예요'):fsSet('friends/'+_u+'/in/'+FR.uid,(function(m){return {name:m.name,lv:m.lv,rep:m.rep,ts:Date.now()};})(frMyProfile())).then(function(){toast('친구 요청을 보냈어요!');}).catch(function(e){toast('요청을 못 보냈어요 ('+e.message+')');});return;}frAct(ac);}else if(ac==='profile'||/^(prof[a-z]*|frprof)(:|$)/.test(ac))profAct(ac);else if(/^(dm|dmback|dmsend|dmq|clq)(:|$)/.test(ac)){if(ac.indexOf('dm:')===0)profClose();dmAct(ac);}else if(/^(soc|cl[a-z]+)(:|$)/.test(ac))clAct(ac);else if(ac==='settings'||ac.indexOf('settab:')===0||ac.indexOf('setv:')===0||ac.indexOf('setspd:')===0||ac.indexOf('settog:')===0||ac==='settest'||ac==='setnotif'||ac==='setterms'||ac==='setname'){if(ac==='settings')settingsModal();else setAct(ac);}else if(ac==='memo'||ac==='memobgm'||ac.indexOf('memoplay:')===0||ac.indexOf('memoset:')===0)memoAct(ac);else if(ac==='opendev'){try{window.open('https://iambachu22.github.io/G-y-archive/dev/','_blank')||(location.href='https://iambachu22.github.io/G-y-archive/dev/');}catch(e){location.href='https://iambachu22.github.io/G-y-archive/dev/';}}else if(ac==='getapp'){LIVE.busy=false;getApp();}else if(ac.indexOf('lc')===0)liveAct(ac);else if(ac==='appexit'){try{window.Capacitor.Plugins.App.exitApp();}catch(e){closeModal();}}else if(ac.indexOf('devrb')===0)devRollback(ac.slice(5));
