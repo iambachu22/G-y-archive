@@ -1463,7 +1463,7 @@ body.calm #brkfx .bk-burst,body.calm #brkfx .bk-tri{display:none}
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.47.0</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.47.1</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -2185,7 +2185,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.47.0',UPD=null;
+var GAME_VER='1.47.1',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -5510,8 +5510,7 @@ var SHOP={
   {id:'j4',n:'게이그마 ×30',ic:'gg',give:{gg:30},cost:['gems',150],lim:2},
   {id:'j3',n:'벨레프 ×5',ic:'bf',give:{bf:5},cost:['gems',200],lim:2},
   {id:'j5',n:'벨레프 ×3',ic:'bf',give:{bf:3},cost:['gems',300],lim:3},
-  {id:'j6',n:'카페 초대권 ×1',ic:'tk',give:{tk:1},cost:['gems',100],lim:3}]},
- x:{n:'조각 교환소',d:'게이그마로 원하는 학생의 조각을 교환해요',items:null}
+  {id:'j6',n:'카페 초대권 ×1',ic:'tk',give:{tk:1},cost:['gems',100],lim:3}]}
 };
 var SHT='g',SHOP_X=10,SHOP_XL=5;
 function shopDay(){if(!save.shop||save.shop.d!==today())save.shop={d:today(),b:{}};return save.shop.b;}
@@ -5519,7 +5518,7 @@ function shopItems(t){
   if(t!=='x')return SHOP[t].items;
   return ownedList().filter(function(c){return !c.npc&&bmax(c)>bkOf(c);}).map(function(c){return {id:'x'+c.id,n:c.name+' 조각 ×1',cid:c.id,give:{frag:c.id},cost:['gg',SHOP_X],lim:SHOP_XL};});
 }
-function shopFind(id){var all=shopItems('g').concat(shopItems('j'),shopItems('x'));for(var i=0;i<all.length;i++)if(all[i].id===id)return all[i];return null;}
+function shopFind(id){var all=shopItems('g').concat(shopItems('j'));for(var i=0;i<all.length;i++)if(all[i].id===id)return all[i];return null;}
 function curName(k){return {gold:'크레딧',gems:'젬',gg:'게이그마'}[k];}
 function curIc(k){return k==='gold'?I_GOLD:k==='gems'?I_GEM:I_GG;}
 function itemIc(it){
@@ -5723,7 +5722,8 @@ function evBuy(id){
 }
 function renderShop(){
   var b=shopDay(),items=shopItems(SHT);
-  var tabs=['g','j','x'].map(function(t){return '<button class="sh-tab'+(t===SHT?' on':'')+'" data-shtab="'+t+'"><b>'+SHOP[t].n+'</b><small>'+SHOP[t].d+'</small></button>';}).join('');
+  if(!SHOP[SHT])SHT='g';
+  var tabs=['g','j'].map(function(t){return '<button class="sh-tab'+(t===SHT?' on':'')+'" data-shtab="'+t+'"><b>'+SHOP[t].n+'</b><small>'+SHOP[t].d+'</small></button>';}).join('');
   var cards=items.map(function(it){
     var left=it.lim-(b[it.id]||0),have=save[it.cost[0]]||0,ok=left>0&&have>=it.cost[1];
     return '<div class="sh-card'+(left<=0?' sold':'')+'"><span class="sh-lim">남은 수량 '+Math.max(0,left)+'/'+it.lim+'</span><div class="sh-ic'+(it.cid?' fr':'')+'">'+itemIc(it)+'</div><b>'+it.n+'</b>'+
