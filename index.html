@@ -369,7 +369,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--gold);outl
 .pull small svg{width:34px;height:34px}
 .pull:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
 .pull.off{filter:grayscale(.9);opacity:.6}
-#bsvid{position:absolute;inset:0;z-index:40;background:#000;display:grid;place-items:center;cursor:pointer}#bsvid video{width:100%;height:100%;object-fit:cover}#bsvid .bs-skip{position:absolute;right:40px;bottom:30px;font:700 26px var(--f-body);color:rgba(255,255,255,.8)}
+#bsvid{position:absolute;inset:0;z-index:40;background:radial-gradient(circle at 50% 50%,#1d5fa8,#06122b 75%);cursor:pointer;overflow:hidden}#bsvid video{position:absolute;left:50%;top:-730px;width:1440px;height:2560px;object-fit:cover;transform:translateX(-50%);box-shadow:0 0 80px rgba(0,0,0,.6)}#bsvid .bs-skip{position:absolute;right:40px;bottom:30px;font:700 26px var(--f-body);color:rgba(255,255,255,.8)}
 #pullres{position:absolute;inset:0;z-index:26;background:radial-gradient(circle at 50% 38%,rgba(120,180,255,.55),rgba(5,12,40,.93));display:grid;place-items:center}
 .prbox{width:1560px;text-align:center;margin-top:-30px}
 .prbox h2{font:400 66px var(--f-ui);color:#fff;margin:0 0 16px;text-shadow:0 3px 0 #2a68c8}
@@ -1500,7 +1500,7 @@ body.calm #brkfx .bk-burst,body.calm #brkfx .bk-tri{display:none}
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.49.0</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.49.1</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -2227,7 +2227,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.49.0',UPD=null;
+var GAME_VER='1.49.1',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
