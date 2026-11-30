@@ -286,6 +286,30 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--gold);outl
 .al-msg{min-height:30px;text-align:center;font:700 22px var(--f-body);color:#d9324a;margin:6px 0 0}
 .al-cmp{display:flex;align-items:center;gap:18px;justify-content:center;margin:6px 0 12px}.al-cmp>div:not(.vs){flex:1;background:#eef5ff;border-radius:14px;padding:16px;text-align:center}.al-cmp .me{background:#f2f2f6!important}
 .al-cmp small{display:block;font:700 19px var(--f-body);color:#5a6f92}.al-cmp b{display:block;font:400 34px var(--f-ui);color:#14284f}.al-cmp span{display:block;font:700 22px var(--f-body);color:#2f7be8}.al-cmp em{font:700 18px var(--f-body);color:#7a8aa6;font-style:normal}.al-cmp .vs{font:800 40px var(--f-logo);color:#7a8aa6}
+#pg-quest{background:#cfe6f7}
+.qx-bg{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.55),rgba(190,225,250,.35) 40%,rgba(120,175,225,.4)),repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 140px,transparent 140px 300px)}
+.qx-char{position:absolute;left:60px;top:110px;width:660px;height:820px;filter:drop-shadow(0 10px 20px rgba(20,60,120,.25))}.qx-char svg{width:100%;height:100%}
+.qx-bub{position:absolute;left:60px;bottom:24px;width:630px;padding:26px 30px;background:#fff;border-radius:60px;text-align:center;font:700 32px/1.45 var(--f-body);color:#14284f;box-shadow:0 6px 16px rgba(20,60,120,.2)}
+.qx-bub:before{content:'';position:absolute;left:90px;top:-26px;border:16px solid transparent;border-bottom:16px solid #fff;border-left-width:6px}
+.qx-panel{position:absolute;left:748px;top:122px;width:1138px;height:810px;display:flex;flex-direction:column;background:rgba(255,255,255,.55);border-radius:12px 12px 6px 6px;overflow:hidden;box-shadow:0 6px 18px rgba(20,60,120,.2)}
+.qx-tabs{display:flex;flex:none;height:86px}.qx-tabs button{flex:1;background:#fff;color:#1c3a66;font:400 36px var(--f-ui);border-left:2px solid #e1e8f2}.qx-tabs button.on{background:#20395e;color:#ffd84a;clip-path:polygon(0 0,100% 0,95% 100%,0 100%)}
+.qx-list{flex:1;overflow-y:auto;padding:14px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.qx{flex:none;background:linear-gradient(180deg,#fff,#f2f5f9);border-radius:10px;box-shadow:0 4px 0 #c2cad6;padding:12px 18px 16px}
+.qx.got{opacity:.6}.qx.rdy{box-shadow:0 4px 0 #c2cad6,inset 0 0 0 3px #5cc8f5}
+.qx-hd{display:flex;align-items:center;gap:12px;border-bottom:2px solid #dde4ee;padding-bottom:8px}.qx-hd b{font:400 34px var(--f-ui);color:#14284f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qx-tag{flex:none;padding:4px 18px;border-radius:6px;font:400 26px var(--f-ui);color:#fff}.qx-tag.d{background:#2f9bf0}.qx-tag.a{background:#f08a1a}
+.qx-bd{display:flex;align-items:center;gap:14px;margin-top:10px}
+.qx-inf{flex:1;min-width:0}.qx-inf>div{display:flex;gap:28px;align-items:center;font:700 25px var(--f-body);color:#5a6f92;margin-bottom:4px}.qx-inf em{font-style:normal;color:#f04a1a}.qx-inf em.a{color:#7a8aa6}.qx-inf i{font-style:normal;color:#14284f;font-size:28px}
+.qx-bar{height:26px;border-radius:6px;background:#3a4252;overflow:hidden;margin-top:6px;transform:skewX(-8deg);width:92%}.qx-bar i{display:block;height:100%;background:linear-gradient(90deg,#29b8f5,#5ad8ff)}
+.qx-rws{display:flex;gap:8px;flex:none}.qx-rw{position:relative;width:104px;height:92px;border-radius:10px;background:linear-gradient(160deg,#fff,#e6eef8);box-shadow:0 3px 0 #c2cad6;display:grid;place-items:center}.qx-rw svg{width:58px;height:58px}.qx-rw b{position:absolute;right:6px;bottom:2px;font:italic 800 24px var(--f-logo);color:#14284f;text-shadow:0 0 3px #fff}
+.qx-btn{flex:none;width:220px;height:92px;transform:skewX(-10deg);border-radius:8px;background:linear-gradient(180deg,#8fe0ff,#5cc8f5);color:#14284f;font:400 36px var(--f-ui);box-shadow:0 4px 8px rgba(20,60,120,.25)}
+.qx-btn.get{background:linear-gradient(180deg,#ffe27a,#ffc43a);animation:pulse2 1.6s infinite}.qx-btn.off,.qx-btn.done{background:#dde3ea;color:#8a97a8;font-size:28px}
+.qx-meta{position:absolute;left:748px;top:948px;width:800px;height:108px;background:#fff;border-radius:10px;box-shadow:0 6px 14px rgba(20,60,120,.2);display:flex;align-items:center;gap:12px;padding:0 14px 0 20px}
+.qx-mi{flex:1;min-width:0}.qx-mt{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;gap:10px}.qx-mt b{font:400 30px var(--f-ui);color:#14284f}.qx-mt span{font:700 22px var(--f-body);color:#5a6f92}
+.qx-bar.b{width:100%;height:22px;margin-top:8px}
+.qx-meta .qx-rw{width:88px;height:80px}.qx-meta .qx-rw svg{width:48px;height:48px}.qx-meta .qx-btn{width:150px;height:76px;font-size:30px}
+.qx-all{position:absolute;left:1566px;top:948px;width:320px;height:108px;transform:skewX(-10deg);border-radius:10px;background:linear-gradient(180deg,#8fe0ff,#5cc8f5);color:#14284f;font:400 40px var(--f-ui);box-shadow:0 6px 14px rgba(20,60,120,.25)}
+.qx-all.off{background:#dde3ea;color:#8a97a8}.qx-all i{font-style:normal;display:inline-block;min-width:40px;height:40px;line-height:40px;border-radius:20px;background:#ff3b5c;color:#fff;font:800 24px var(--f-body);vertical-align:middle;margin-left:6px}
 #pg-pvp,#pg-raid,#pg-cwar{background:linear-gradient(135deg,#cfeaff,#eaf6ff 50%,#d6ecff)}
 
 .rbulk{width:230px!important;font-size:32px!important;background:linear-gradient(180deg,#ffe27a,#ffc43a)!important;color:#3a2a00!important}
@@ -1510,7 +1534,7 @@ body.calm #brkfx .bk-burst,body.calm #brkfx .bk-tri{display:none}
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.52.2</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.53.0</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -2238,7 +2262,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.52.2',UPD=null;
+var GAME_VER='1.53.0',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -5204,43 +5228,48 @@ var AQ=[
 var QT='d';
 function qList(tab){
   qday();
-  var daily=tab==='d';
-  return (daily?DQ:AQ).map(function(q){
-    var hr=new Date().getHours(),raw=!daily?q.val():q.meta?DQ.filter(function(x){return !x.meta&&save.q.g[x.id];}).length:q.win?((hr>=q.win[0]&&hr<q.win[1])||save.q.g[q.id]?1:0):(save.q.n[q.k]||0);
-    var v=Math.min(q.goal,raw),got=daily?!!save.q.g[q.id]:!!save.ag[q.id];
-    return {q:q,v:v,got:got,done:v>=q.goal};
-  });
+  var L=[];
+  if(tab!=='a')DQ.forEach(function(q){var hr=new Date().getHours(),raw=q.meta?DQ.filter(function(x){return !x.meta&&save.q.g[x.id];}).length:q.win?((hr>=q.win[0]&&hr<q.win[1])||save.q.g[q.id]?1:0):(save.q.n[q.k]||0);var v=Math.min(q.goal,raw);L.push({q:q,v:v,got:!!save.q.g[q.id],done:v>=q.goal,d:1});});
+  if(tab!=='d')AQ.forEach(function(q){var v=Math.min(q.goal,q.val());L.push({q:q,v:v,got:!!save.ag[q.id],done:v>=q.goal,d:0});});
+  return L;
 }
-function qClaimable(){return qList('d').concat(qList('a')).filter(function(x){return x.done&&!x.got;}).length;}
+function qClaimable(){return qList('all').filter(function(x){return x.done&&!x.got;}).length;}
+var QGO={stage:'mission',ex:'mission',talk:'lobby',pull:'recruit',msg:'msg',pvp:'pvp',raid:'raid',enh:'roster'};
+function qGoOf(q){if(q.k)return QGO[q.k]||'';if(q.win||q.meta)return '';var t=q.t;if(/모집/.test(t))return 'recruit';if(/보유/.test(t))return 'recruit';if(/돌파/.test(t))return 'roster';if(/메신저/.test(t))return 'msg';if(/스토리/.test(t))return 'story';return 'mission';}
+function qRewBox(r){var o='';[['gems',I_GEM],['ap',I_AP],['gold',I_GOLD],['gg',I_GG],['bf',I_BF]].forEach(function(p){if(r[p[0]])o+='<div class="qx-rw">'+p[1]+'<b>x'+(r[p[0]]>=10000?Math.round(r[p[0]]/1000)+'k':r[p[0]])+'</b></div>';});return o;}
+function qEnd(){return '오늘 23시 59분 59초까지';}
 function renderQuest(){
-  var L=qList(QT);
-  L.sort(function(a,b){return ((a.got?2:(a.done?0:1))-(b.got?2:(b.done?0:1)));});
-  var tabs=[['d','일일 미션','s'],['a','업적','p']].map(function(t){return '<button class="'+t[2]+(QT===t[0]?' on':'')+'" data-qtab="'+t[0]+'"><span>'+t[1]+'</span></button>';}).join('');
-  var rows=L.map(function(x){
-    return '<div class="qi'+(x.got?' got':'')+(x.done&&!x.got?' rdy':'')+'"><div class="qt"><b>'+x.q.t+'</b><div class="qb"><i style="width:'+(x.v/x.q.goal*100)+'%"></i></div><small>'+x.v+' / '+x.q.goal+'</small></div><div class="qr">'+rewChips(x.q.rew)+'</div>'+
-      (x.got?'<span class="qd">수령 완료</span>':'<button class="cta sm'+(x.done?'':' off')+'" data-qclaim="'+x.q.id+'">'+(x.done?'받기':'진행 중')+'</button>')+'</div>';
-  }).join('');
-  $('pg-quest').innerHTML=topbar('미션')+'<div class="rframe"><div class="rhead"><div class="rtitle"><svg viewBox="0 0 24 24" fill="rgba(255,255,255,.35)" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>미션</div><div class="rtabs">'+tabs+'</div><button class="cta sm" data-qall style="margin-left:20px">모두 받기</button></div>'+
-    '<div class="rbody ql">'+rows+'<p class="hint" style="margin:6px 0 0">'+(QT==='d'?'일일 미션은 매일 자정에 초기화됩니다.':'업적은 한 번만 보상을 받을 수 있어요.')+'</p></div></div>';
+  if(QT!=='d'&&QT!=='a')QT='all';
+  var all=qList(QT),meta=qList('d').filter(function(x){return x.q.meta;})[0];
+  var L=all.filter(function(x){return !x.q.meta;});
+  L.sort(function(a,b){return ((a.got?2:(a.done?0:1))-(b.got?2:(b.done?0:1)))||(b.d-a.d);});
+  var tabs=[['all','전체'],['d','매일'],['a','업적']].map(function(t){return '<button class="'+(QT===t[0]?'on':'')+'" data-qtab="'+t[0]+'">'+t[1]+'</button>';}).join('');
+  var rows=L.map(function(x){var q=x.q,go=qGoOf(q);
+    var btn=x.got?'<button class="qx-btn done" disabled>완료</button>':x.done?'<button class="qx-btn get" data-qclaim="'+q.id+'">받기</button>':(q.win?'<button class="qx-btn off" disabled>'+q.win[0]+'시에 열려요</button>':go?'<button class="qx-btn" data-go="'+go+'">바로가기</button>':'<button class="qx-btn off" disabled>진행 중</button>');
+    return '<div class="qx'+(x.got?' got':'')+(x.done&&!x.got?' rdy':'')+'"><div class="qx-hd"><span class="qx-tag '+(x.d?'d':'a')+'">'+(x.d?'매일':'업적')+'</span><b>'+q.t.replace(/^⚡ /,'')+'</b></div>'+
+      '<div class="qx-bd"><div class="qx-inf">'+(x.d?'<div><span>기간 한정</span><em>'+qEnd()+'</em></div>':'<div><span>달성 보상</span><em class="a">한 번만 받을 수 있어요</em></div>')+'<div><span>횟수</span><i>'+fmt(x.v)+' / '+fmt(q.goal)+'</i></div><div class="qx-bar"><i style="width:'+(x.v/q.goal*100)+'%"></i></div></div>'+
+      '<div class="qx-rws">'+qRewBox(q.rew)+'</div>'+btn+'</div></div>';}).join('');
+  var mt='';
+  if(meta){var mq=meta.q;mt='<div class="qx-meta"><div class="qx-mi"><div class="qx-mt"><b>일일 미션 '+mq.goal+'개 모두 완료</b><span>'+meta.v+' / '+mq.goal+'</span></div><div class="qx-bar b"><i style="width:'+(meta.v/mq.goal*100)+'%"></i></div></div><div class="qx-rws">'+qRewBox(mq.rew)+'</div>'+
+    (meta.got?'<button class="qx-btn done" disabled>완료</button>':'<button class="qx-btn'+(meta.done?' get':' off')+'" data-qclaim="'+mq.id+'"'+(meta.done?'':' disabled')+'>받기</button>')+'</div>';}
+  var c=cur||byId(save.cur)||byId(99),nc=qClaimable();
+  $('pg-quest').innerHTML=topbar('미션')+'<div class="qx-bg"></div><div class="qx-char">'+charSVG(c)+'</div><div class="qx-bub">이쪽은 선생님이<br>해결해 주셔야 할<br>일들입니다.</div>'+
+    '<div class="qx-panel"><div class="qx-tabs">'+tabs+'</div><div class="qx-list">'+rows+'</div></div>'+mt+
+    '<button class="qx-all'+(nc?'':' off')+'" data-qall>모두 받기'+(nc?' <i>'+nc+'</i>':'')+'</button>';
   renderHud();
 }
 function questClaim(id){
-  var x=qList('d').concat(qList('a')).filter(function(y){return y.q.id===id;})[0];
-  if(!x)return;
-  if(x.got)return;
+  var x=qList('all').filter(function(y){return y.q.id===id;})[0];
+  if(!x||x.got)return;
   if(!x.done){toast('아직 목표를 달성하지 못했어요');return;}
-  if(id.charAt(0)==='d')save.q.g[id]=1;else save.ag[id]=1;
+  if(x.d)save.q.g[id]=1;else save.ag[id]=1;
   var t=giveRew(x.q.rew);persist();renderQuest();toast('보상 수령: '+t);
 }
 function questClaimAll(){
-  var L=qList(QT).filter(function(x){return x.done&&!x.got;});
-  if(!L.length){toast('받을 수 있는 보상이 없어요');return;}
-  var tot={gems:0,gold:0,ap:0,gg:0,bf:0};
-  L.forEach(function(x){
-    if(QT==='d')save.q.g[x.q.id]=1;else save.ag[x.q.id]=1;
-    ['gems','gold','ap','gg','bf'].forEach(function(k){tot[k]+=x.q.rew[k]||0;});
-  });
-  var t=giveRew(tot);persist();renderQuest();toast('보상 수령: '+t);
+  var tot={gems:0,gold:0,ap:0,gg:0,bf:0},n=0;
+  for(var pass=0;pass<2;pass++){qList(QT==='a'?'a':QT==='d'?'d':'all').filter(function(x){return x.done&&!x.got;}).forEach(function(x){if(x.d)save.q.g[x.q.id]=1;else save.ag[x.q.id]=1;n++;['gems','gold','ap','gg','bf'].forEach(function(k){tot[k]+=x.q.rew[k]||0;});});}
+  if(!n){toast('받을 수 있는 보상이 없어요');return;}
+  var t=giveRew(tot);persist();renderQuest();toast('보상 '+n+'개 수령: '+t);
 }
 
 /* ---------- 우편 ---------- */
