@@ -276,6 +276,15 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--gold);outl
 .ar-mem{display:flex;flex-direction:column;gap:6px}.ar-mem div{display:flex;align-items:center;gap:10px}.ar-mem .pt{width:40px;height:40px;border-radius:50%;overflow:hidden}.ar-mem .pt svg{width:100%;height:100%}.ar-mem b{flex:1;font:400 22px var(--f-ui)}.ar-mem em{font:700 20px var(--f-body);color:#2f7be8;font-style:normal}
 .ar-res{text-align:center;padding:10px 0 16px}.ar-res>b{display:block;font:italic 800 70px var(--f-logo);color:#2f7be8}.ar-res.lose>b{color:#7a8aa6}.ar-res p{font:700 24px var(--f-body);color:#3a5a8a;margin:6px 0}.ar-res .ar-big{justify-content:center}
 .u.e .tok.pvpc{border-radius:16px;overflow:hidden;box-shadow:0 0 0 5px #ff5a6e}
+
+.al-box{background:#f4f8fd;border-radius:14px;padding:16px 20px;margin-bottom:14px}.al-box h3{margin:0 0 4px;font:400 30px var(--f-ui);color:#14284f}
+.al-in{display:flex;gap:10px;margin-top:10px}.al-in input{flex:1;min-width:0;height:64px;border-radius:10px;border:2px solid #cfdaea;padding:0 16px;font:700 24px var(--f-body);color:#14284f}
+.al-code{text-align:center;background:linear-gradient(180deg,#eef6ff,#dcecff);border-radius:16px;padding:18px;margin-bottom:10px}.al-code small{display:block;font:700 20px var(--f-body);color:#5a6f92}.al-code b{display:block;font:italic 800 64px/1.2 var(--f-logo);letter-spacing:6px;color:#2f7be8;user-select:text;-webkit-user-select:text}.al-code span{font:700 19px var(--f-body);color:#7a5a10}
+.al-code.big b{font-size:84px}
+.al-warn{background:#fff3d6;border-radius:12px;padding:14px 18px;margin:10px 0;font:700 21px var(--f-body);color:#7a5a10}
+.al-msg{min-height:30px;text-align:center;font:700 22px var(--f-body);color:#d9324a;margin:6px 0 0}
+.al-cmp{display:flex;align-items:center;gap:18px;justify-content:center;margin:6px 0 12px}.al-cmp>div:not(.vs){flex:1;background:#eef5ff;border-radius:14px;padding:16px;text-align:center}.al-cmp .me{background:#f2f2f6!important}
+.al-cmp small{display:block;font:700 19px var(--f-body);color:#5a6f92}.al-cmp b{display:block;font:400 34px var(--f-ui);color:#14284f}.al-cmp span{display:block;font:700 22px var(--f-body);color:#2f7be8}.al-cmp em{font:700 18px var(--f-body);color:#7a8aa6;font-style:normal}.al-cmp .vs{font:800 40px var(--f-logo);color:#7a8aa6}
 #pg-pvp,#pg-raid,#pg-cwar{background:linear-gradient(135deg,#cfeaff,#eaf6ff 50%,#d6ecff)}
 
 .rbulk{width:230px!important;font-size:32px!important;background:linear-gradient(180deg,#ffe27a,#ffc43a)!important;color:#3a2a00!important}
@@ -1500,7 +1509,7 @@ body.calm #brkfx .bk-burst,body.calm #brkfx .bk-tri{display:none}
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.49.1</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.50.0</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -2227,7 +2236,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.49.1',UPD=null;
+var GAME_VER='1.50.0',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -5982,6 +5991,7 @@ stage.addEventListener('click',function(e){
   if((el=t.closest('[data-help]'))){helpModal(el.getAttribute('data-help'));return;}
   if((el=t.closest('[data-pull]'))){doPull(+el.getAttribute('data-pull'));return;}
   if((el=t.closest('[data-pk]'))){RC.sel=+el.getAttribute('data-pk');renderRecruit();return;}
+  if((el=t.closest('[data-al]'))){alAct(el.getAttribute('data-al'));return;}
   if((el=t.closest('[data-ar]'))){arAct(el.getAttribute('data-ar'));return;}
   if((el=t.closest('[data-work]'))){go(el.getAttribute('data-work'));return;}
   if((el=t.closest('[data-mmch]'))){var mc=+el.getAttribute('data-mmch');if(mc>0&&!save.clear[zoneLast(mc-1)]){toast(STAGES[zoneLast(mc-1)].id+'를 클리어하면 열립니다');return;}MM_CH=mc;sfx('tap');renderMission();return;}
@@ -6278,6 +6288,104 @@ function appBack(){
 
 
 
+
+
+/* ================= 계정 연동 (연동 코드 + 비밀번호 · Firestore) ================= */
+function sha256hex(str){
+  var b=unescape(encodeURIComponent(str)),i,j,K=[],H=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225],w=[],l=b.length*8;
+  var pr=[];for(var n=2;pr.length<64;n++){var ok=1;for(j=2;j*j<=n;j++)if(n%j===0){ok=0;break;}if(ok)pr.push(n);}
+  for(i=0;i<64;i++)K[i]=(Math.pow(pr[i],1/3)%1)*4294967296|0;
+  b+='\x80';while(b.length%64!==56)b+='\x00';
+  for(i=0;i<8;i++)b+=String.fromCharCode(i<4?0:(l>>>((7-i)*8))&255);
+  for(i=0;i<b.length;i+=64){
+    for(j=0;j<16;j++)w[j]=(b.charCodeAt(i+j*4)<<24)|(b.charCodeAt(i+j*4+1)<<16)|(b.charCodeAt(i+j*4+2)<<8)|b.charCodeAt(i+j*4+3);
+    for(j=16;j<64;j++){var x=w[j-15],y=w[j-2];w[j]=(((x>>>7|x<<25)^(x>>>18|x<<14)^(x>>>3))+w[j-7]+((y>>>17|y<<15)^(y>>>19|y<<13)^(y>>>10))+w[j-16])|0;}
+    var a=H[0],c=H[1],d=H[2],e=H[3],f=H[4],g=H[5],h=H[6],k=H[7];
+    for(j=0;j<64;j++){var t1=(k+((f>>>6|f<<26)^(f>>>11|f<<21)^(f>>>25|f<<7))+((f&g)^(~f&h))+K[j]+w[j])|0,t2=(((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+((a&c)^(a&d)^(c&d)))|0;k=h;h=g;g=f;f=(e+t1)|0;e=d;d=c;c=a;a=(t1+t2)|0;}
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+c)|0;H[2]=(H[2]+d)|0;H[3]=(H[3]+e)|0;H[4]=(H[4]+f)|0;H[5]=(H[5]+g)|0;H[6]=(H[6]+h)|0;H[7]=(H[7]+k)|0;
+  }
+  return H.map(function(v){return ('00000000'+(v>>>0).toString(16)).slice(-8);}).join('');
+}
+var AL={busy:0,conf:null,last:'',msg:''};
+function alKey(code,pw){return sha256hex('G@Y|'+code.toUpperCase().replace(/[^A-Z0-9]/g,'')+'|'+pw);}
+function alGen(){var A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',o='';var r=new Uint32Array(8);try{crypto.getRandomValues(r);}catch(e){for(var i=0;i<8;i++)r[i]=Math.random()*1e9;}for(var j=0;j<8;j++)o+=A[r[j]%A.length];return o.slice(0,4)+'-'+o.slice(4);}
+function alDev(){var d='';try{d=localStorage.getItem('ga-dev')||'';if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('ga-dev',d);}}catch(e){d='x';}return d;}
+function alPack(){var o=JSON.parse(JSON.stringify(save));delete o.acc;return JSON.stringify(o);}
+function alSig(){var o=JSON.parse(alPack());o.ts=0;return JSON.stringify(o);}
+function alReady(){if(DEVP)return Promise.reject(new Error('dev'));return frLoadCfg().then(frAuth);}
+function alPut(k,extra){var ts=Date.now(),body={d:alPack(),lv:save.lv||1,name:String(save.name||'선생님').slice(0,10),n:save.owned.length,ts:ts,dev:alDev(),ver:GAME_VER};
+  return fs('PATCH','acc/'+k,fsEnc(body),extra||'').then(function(){return ts;});}
+function alUp(force){
+  if(!save.acc||AL.busy||!save.prologue)return Promise.resolve(0);
+  var sg=alSig();if(!force&&sg===AL.last)return Promise.resolve(0);
+  AL.busy=1;var k=save.acc.k;
+  return alReady().then(function(){return force?null:fs('GET','acc/'+k,null,'mask.fieldPaths=ts&mask.fieldPaths=dev&mask.fieldPaths=lv');}).then(function(d){
+    var o=d?fsDec(d):null;
+    if(o&&o.dev!==alDev()&&o.ts>(save.acc.t||0)){AL.conf=o;if(!AL.warned){AL.warned=1;toast('☁ 다른 기기에서 더 최근에 저장한 진행이 있어요 · 설정 → 계정 연동');}return 0;}
+    return alPut(k).then(function(ts){save.acc.t=ts;AL.last=sg;AL.conf=null;try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}return ts;});
+  }).catch(function(e){AL.msg=arErr(e);return 0;}).then(function(r){AL.busy=0;return r;});
+}
+setInterval(function(){if(save&&save.acc)alUp(false);},150000);
+document.addEventListener('visibilitychange',function(){if(document.hidden&&save&&save.acc)alUp(false);});
+function alTime(t){if(!t)return '없음';var d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+function alModal(){
+  var h='';
+  if(save.acc){
+    h+='<div class="al-code"><small>내 연동 코드</small><b>'+save.acc.c+'</b><span>비밀번호와 함께 꼭 적어 두세요</span></div>';
+    h+='<p class="hint">마지막 클라우드 저장: '+alTime(save.acc.t)+' · 2~3분마다, 그리고 게임을 닫을 때 자동으로 저장돼요.</p>';
+    if(AL.conf)h+='<div class="al-warn">다른 기기에서 <b>'+alTime(AL.conf.ts)+'</b>에 저장한 진행(Lv.'+AL.conf.lv+')이 있어요. 어느 쪽을 쓸지 골라 주세요.<div class="row"><button class="cta" data-al="pullc">☁ 서버 진행 불러오기</button><button class="cta ghost" data-al="force">📱 이 기기 진행으로 덮어쓰기</button></div></div>';
+    h+='<div class="row"><button class="cta" data-al="now">☁ 지금 클라우드에 저장</button><button class="cta ghost" data-al="pullc">서버 진행 다시 불러오기</button></div>';
+    h+='<div class="row" style="margin-top:8px"><button class="cta alt" data-al="unlink">이 기기 연동 해제</button></div>';
+  }else{
+    h+='<div class="al-box"><h3>① 이 기기 진행을 연동하기</h3><p class="hint">연동 코드를 만들면 지금 진행이 클라우드에 저장되고, 다른 기기에서 코드와 비밀번호로 이어 할 수 있어요.</p>'+
+      '<div class="al-in"><input type="password" id="alP1" maxlength="30" placeholder="비밀번호 (4자 이상)" autocomplete="new-password"><input type="password" id="alP2" maxlength="30" placeholder="비밀번호 한 번 더" autocomplete="new-password"><button class="cta" data-al="make">연동 코드 만들기</button></div></div>';
+    h+='<div class="al-box"><h3>② 다른 기기 진행 불러오기</h3><p class="hint">다른 기기에서 만든 연동 코드와 비밀번호를 넣어요. 이 기기의 지금 진행은 불러온 진행으로 바뀌어요.</p>'+
+      '<div class="al-in"><input type="text" id="alC" maxlength="9" placeholder="연동 코드 (예: ABCD-1234)" autocomplete="off" style="text-transform:uppercase"><input type="password" id="alP3" maxlength="30" placeholder="비밀번호" autocomplete="current-password"><button class="cta" data-al="find">불러오기</button></div></div>';
+  }
+  h+='<p class="al-msg" id="alMsg">'+esc(AL.msg||'')+'</p>';
+  AL.msg='';openModal('🔗 계정 연동',h);
+}
+function alSay(t){var m=$('alMsg');if(m)m.textContent=t;else toast(t);}
+function alApply(o,code,k){
+  var d;try{d=JSON.parse(o.d);}catch(e){alSay('저장된 진행을 읽지 못했어요');return;}
+  if(!d||!Array.isArray(d.owned)||!d.owned.length){alSay('저장된 진행이 비어 있어요');return;}
+  save=Object.assign(freshSave(),d);save.acc={c:code,k:k,t:o.ts};AL.last=alSig();AL.conf=null;
+  FR.tok='';FR.exp=0;FR.uid=(save.fb&&save.fb.uid)||'';cur=byId(save.cur)||byId(save.owned[0])||byId(99);
+  try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}
+  closeModal();go('lobby');renderHud();toast('☁ 진행을 불러왔어요! (Lv.'+save.lv+' · 학생 '+save.owned.length+'명)');
+}
+function alAct(a){
+  if(AL.busy)return;
+  if(a==='open'){alModal();return;}
+  if(a==='make'){
+    var p1=($('alP1')||{}).value||'',p2=($('alP2')||{}).value||'';
+    if(p1.length<4){alSay('비밀번호는 4자 이상이어야 해요');return;}if(p1!==p2){alSay('비밀번호가 서로 달라요');return;}
+    var code=alGen(),k=alKey(code,p1);AL.busy=1;alSay('연동 코드를 만드는 중…');
+    alReady().then(function(){return alPut(k,'currentDocument.exists=false');}).then(function(ts){
+      save.acc={c:code,k:k,t:ts};AL.last=alSig();persist();AL.busy=0;
+      openModal('🔗 연동 완료!','<div class="al-code big"><small>내 연동 코드</small><b>'+code+'</b><span>이 코드와 방금 정한 비밀번호를 꼭 적어 두세요.<br>비밀번호는 저장되지 않아서 잊어버리면 찾을 수 없어요.</span></div><div class="row" style="justify-content:center"><button class="cta" data-al="open">확인</button></div>');
+    }).catch(function(e){AL.busy=0;alSay(e.code===409?'잠시 후 다시 눌러 주세요':arErr(e));});
+    return;
+  }
+  if(a==='find'||a==='pullc'){
+    var code2,k2;
+    if(a==='pullc'){if(!save.acc)return;code2=save.acc.c;k2=save.acc.k;}
+    else{code2=(($('alC')||{}).value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');var pw=($('alP3')||{}).value||'';
+      if(code2.length!==8){alSay('연동 코드 8자리를 넣어 주세요');return;}if(!pw){alSay('비밀번호를 넣어 주세요');return;}
+      code2=code2.slice(0,4)+'-'+code2.slice(4);k2=alKey(code2,pw);}
+    AL.busy=1;alSay('찾는 중…');
+    alReady().then(function(){return fsGet('acc/'+k2);}).then(function(o){
+      AL.busy=0;if(!o||!o.d){alSay(a==='find'?'연동 코드나 비밀번호가 맞지 않아요':'서버에 저장된 진행이 없어요');return;}
+      var d={};try{d=JSON.parse(o.d);}catch(e){}
+      AL.pend={o:o,c:code2,k:k2};
+      openModal('☁ 진행 불러오기','<div class="al-cmp"><div><small>서버 진행</small><b>'+esc(o.name||'선생님')+'</b><span>Lv.'+o.lv+' · 학생 '+(o.n||((d.owned||[]).length))+'명</span><em>'+alTime(o.ts)+' 저장</em></div><div class="vs">→</div><div class="me"><small>이 기기 진행</small><b>'+esc(save.name||'선생님')+'</b><span>Lv.'+save.lv+' · 학생 '+save.owned.length+'명</span><em>지금</em></div></div><p class="hint" style="text-align:center">불러오면 이 기기의 지금 진행은 서버 진행으로 바뀌어요.</p><div class="row" style="justify-content:center"><button class="cta" data-al="apply">서버 진행 불러오기</button><button class="cta ghost" data-al="open">취소</button></div>');
+    }).catch(function(e){AL.busy=0;alSay(arErr(e));});
+    return;
+  }
+  if(a==='apply'){if(AL.pend){var P=AL.pend;AL.pend=null;alApply(P.o,P.c,P.k);}return;}
+  if(a==='now'||a==='force'){alUp(true).then(function(ts){if(ts){toast('☁ 클라우드에 저장했어요');}alModal();});return;}
+  if(a==='unlink'){if(!confirm('이 기기의 연동을 해제할까요?\n(클라우드에 저장된 진행은 남아 있고, 코드와 비밀번호로 다시 불러올 수 있어요)'))return;delete save.acc;AL.conf=null;persist();alModal();toast('연동을 해제했어요');return;}
+}
 
 /* ================= 1:1 모의전 · 총력전 · 클랜전 (Firestore) ================= */
 var PVPC={},AR={pvp:null,opp:[],rank:[],raid:[],cw:null,err:'',busy:0,tab:'opp'};
@@ -6897,11 +7005,11 @@ function settingsModal(tab){
   }else if(SETTAB==='acc'){
     h+='<div class="row" style="margin-bottom:6px"><button class="cta" data-act="profile">👤 내 프로필 (계정 정보)</button></div>';
     h+=setRow('선생님 이름','스토리에서 불리는 이름','<input type="text" id="setName" maxlength="10" value="'+esc(save.name||'선생님')+'"><button class="cta sm" data-act="setname">바꾸기</button>');
-    h+='<div class="row"><button class="cta" data-act="save">💾 저장 코드</button><button class="cta" data-act="acct">☁ 계정·클라우드'+(NET.token?' ✓':'')+'</button><button class="cta ghost" data-act="replay">프롤로그 다시 보기</button><button class="cta ghost" data-act="setterms">이용 안내 다시 보기</button></div>';
+    h+='<div class="row"><button class="cta" data-act="save">💾 저장 코드</button><button class="cta" data-al="open">🔗 계정 연동'+(save.acc?' ✓':'')+'</button><button class="cta ghost" data-act="replay">프롤로그 다시 보기</button><button class="cta ghost" data-act="setterms">이용 안내 다시 보기</button></div>';
     h+='<div class="row" style="margin-top:10px"><button class="cta alt" id="resetBtn">진행 상황 초기화</button></div><p class="hint" id="resetHint"></p>';
   }else{
     h+=setRow('게임 버전','v'+esc(GAME_VER)+(PATCH.cur?' · 패치 v'+(PATCH.cur.ver||0):''),'');
-    h+=setRow('저장 위치',NET.token?'클라우드 + 이 기기':'이 기기 (저장 코드로 옮길 수 있어요)','');
+    h+=setRow('저장 위치',save.acc?'이 기기 + 클라우드 (연동 코드 '+save.acc.c+')':'이 기기 (계정 연동으로 다른 기기와 이어 할 수 있어요)','');
     h+=setRow('만든 사람','G@Y Archive 개발팀 · 친구들 출연','');
     h+='<div class="row"><button class="cta ghost" data-act="notice">📢 공지 보기</button></div>';
   }
