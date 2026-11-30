@@ -1463,7 +1463,7 @@ body.calm #brkfx .bk-burst,body.calm #brkfx .bk-tri{display:none}
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.47.1</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.47.2</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -2185,7 +2185,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.47.1',UPD=null;
+var GAME_VER='1.47.2',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -3253,7 +3253,6 @@ function renderMission(){
   var rows=ids.map(function(i){var S=STAGES[i];
     var done=H?!!save.clearH[i]:!!save.clear[i],open=H?hOpen(i):(i===0||!!save.clear[stPrev(i)]);
     return '<div class="mz-row'+(open?'':' lock')+(done?' done':'')+'"><div class="mz-id">'+S.id+(H?'<em>H</em>':'')+starsHTML(stStar(i,H))+'</div><div class="mz-nm"><b>'+S.name+'</b><small>권장 Lv.'+(H?Math.min(MAXLV,S.lv+8):S.lv)+(H?' · 하드':'')+'</small></div>'+
-      (H&&open?'<div class="mz-fr">'+charSVG(byId(hFrag(i)),1)+'</div>':'')+
       '<button class="mz-go'+(open?'':' off')+'"'+(H||i!==0?'':' id="node0"')+' data-stage="'+i+'">'+(open?'입장':'🔒')+'</button></div>';}).join('');
   var canSweep=ids.some(function(i){return H?!!save.clearH[i]:!!save.clear[i];});
   $('pg-mission').innerHTML=topbar('임무')+
@@ -3264,7 +3263,7 @@ function renderMission(){
     '<button class="mz-btn'+(got?' got':(zs>=zmax?' ready':' off'))+'" data-zrw="'+z+'">'+(got?'보상 완료':(zs>=zmax?'보상 받기':'보상 💎'+(H?400:200)))+'</button>'+
     '<button class="mz-btn sw'+(canSweep?'':' off')+'" data-zsweep="'+z+'">일괄 소탕</button></div></div>'+
     '<div class="mz-list"><div class="mz-tab"><button class="'+(H?'':'on')+'" data-mmhard="0">Normal</button><button class="h'+(H?' on':'')+'" data-mmhard="1">Hard</button></div>'+
-    (H?'<div class="mz-hnote">적이 훨씬 강해요 · 학생 조각 획득 · 스테이지당 하루 '+H_LIM+'회</div>':'')+
+    (H?'<div class="mz-hnote">적이 훨씬 강해요 · 게이그마·벨레프 보너스 · 스테이지당 하루 '+H_LIM+'회</div>':'')+
     '<div class="mz-rows">'+rows+'</div></div>';
   renderHud();
 }
@@ -3421,7 +3420,7 @@ function stageModal(i){
   var en={};S.en.forEach(function(k){en[k]=(en[k]||0)+1;});
   var enh=Object.keys(en).map(function(k){return '<div class="en"><div class="eic" style="border-color:'+DEF[ETYPE[k].df][1]+'">'+enemySVG(k)+'</div>'+ETYPE[k].n+' ×'+en[k]+'<span class="ent">'+tyBadge('a',ETYPE[k].at)+tyBadge('d',ETYPE[k].df)+(ETYPE[k].refl?'<span style="background:#d8f4ff;color:#1f7fa8;border-radius:8px;padding:0 10px;margin-left:6px;font-weight:800">반사 '+Math.round(ETYPE[k].refl*100)+'%</span>':'')+'</span></div>';}).join('');
   var bestA=ATK_K.filter(function(a){return S.en.some(function(k){return affMul(a,ETYPE[k].df)>1;});});
-  var rew=(H?'<span class="chip2 hfc">'+byId(hFrag(i)).name+' 조각 2'+(done?'':'+3')+'</span>':'')+(S.ev?'<span class="chip2 evc">'+evCurI(S.ev)+evCurN(S.ev)+' '+S.can+(done?'':' (최초 ×3)')+'</span>':'')+'<span class="chip2">크레딧 '+fmt(H?Math.round(S.gold*1.5):S.gold)+'</span><span class="chip2">교사 EXP '+S.exp+'</span><span class="chip2">학생 EXP '+S.sexp+'</span>'+(done?'':'<span class="chip2">최초 클리어 젬 '+(H?Math.round(S.gems*.5):S.gems)+'</span>');
+  var rew=(H?'<span class="chip2 hfc">하드 보너스 · 게이그마 +7'+(done?'':' (최초 +6 · 벨레프 +1)')+'</span>':'')+(S.ev?'<span class="chip2 evc">'+evCurI(S.ev)+evCurN(S.ev)+' '+S.can+(done?'':' (최초 ×3)')+'</span>':'')+'<span class="chip2">크레딧 '+fmt(H?Math.round(S.gold*1.5):S.gold)+'</span><span class="chip2">교사 EXP '+S.exp+'</span><span class="chip2">학생 EXP '+S.sexp+'</span>'+(done?'':'<span class="chip2">최초 클리어 젬 '+(H?Math.round(S.gems*.5):S.gems)+'</span>');
   var ph=party.map(function(c){return '<div class="pm"><div class="pt">'+charSVG(c,1)+fitTag(c,i)+'</div>'+c.name+'<br>Lv.'+slv(c)+'<div class="pmt">'+tyBadge('a',c.at)+'</div></div>';}).join('');
   var low=save.ap<cost||tries<=0;
   openModal(S.id+(H?' HARD':'')+'  '+S.name,'<div class="sdx"><div><p>'+S.desc+'</p><div class="apn">추천 Lv.'+(H?Math.min(MAXLV,S.lv+8):S.lv)+'　·　행동력 '+cost+(cost===0?' (튜토리얼)':'')+(H?'　·　오늘 남은 도전 '+tries+'/'+H_LIM:'')+'</div><h4>출현 적 <button class="cta sm ghost afbtn" data-aff>상성 정보</button></h4><div class="enl">'+enh+'</div>'+(bestA.length?'<p class="hint" style="margin:6px 0 0">유리한 공격 타입: '+bestA.map(function(a){return tyBadge('a',a);}).join(' ')+'</p>':'')+'<h4>보상</h4><div class="chips">'+rew+'</div></div>'+
@@ -3932,9 +3931,9 @@ function applyRewards(i,party,sweep,hard){
     persist();qadd('stage',1);
     return {S:S,first:f1,gems:g1,gg:gg1,bf:bf1,up:up,grow:grow,tb:0,lv:save.lv,frag:null,hard:false,can:cn,bon:bon};}
   var gems=0,frag=null;
-  if(hard){save.gold+=Math.round(S.gold*.5);if(!save.hday||save.hday.d!==today())save.hday={d:today(),n:{}};save.hday.n[i]=(save.hday.n[i]||0)+1;var fid=hFrag(i),fn=2+(first?3:0);save.frag[fid]=(save.frag[fid]||0)+fn;frag={id:fid,n:fn};if(first){gems=Math.round(S.gems*.5);save.gems+=gems;save.clearH[i]=1;}}
+  if(hard){save.gold+=Math.round(S.gold*.5);if(!save.hday||save.hday.d!==today())save.hday={d:today(),n:{}};save.hday.n[i]=(save.hday.n[i]||0)+1;if(first){gems=Math.round(S.gems*.5);save.gems+=gems;save.clearH[i]=1;}}
   else if(first){gems=S.gems;save.gems+=gems;save.clear[i]=1;}
-  var gg=1+rnd(3)+Math.max(0,stZone(i))+(hard?3:0),bf=((i>=5&&Math.random()<.35)||hard)?1:0;if(first&&S.bf)bf+=S.bf;save.gg=(save.gg||0)+gg;save.bf=(save.bf||0)+bf;
+  var gg=1+rnd(3)+Math.max(0,stZone(i))+(hard?(7+(first?6:0)):0),bf=((i>=5&&Math.random()<.35)||hard)?(hard&&first?2:1):0;if(first&&S.bf)bf+=S.bf;save.gg=(save.gg||0)+gg;save.bf=(save.bf||0)+bf;
   var tb=0;if(!sweep&&!save.tutBonus&&save.tut<=5){save.tutBonus=1;save.gems+=1200;tb=1200;}
   persist();
   qadd('stage',1);
@@ -4980,7 +4979,7 @@ function giveRew(r){
   if(r.gg){save.gg=(save.gg||0)+r.gg;t.push('게이그마 '+r.gg);}
   if(r.bf){save.bf=(save.bf||0)+r.bf;t.push('벨레프 '+r.bf);}
   if(r.items){if(!save.items)save.items={};Object.keys(r.items).forEach(function(k){save.items[k]=(save.items[k]||0)+r.items[k];var g=giftById(k);t.push((g?g.n:k)+' '+r.items[k]);});}
-  if(r.stu){var sc=byId(r.stu);if(sc){if(save.owned.indexOf(r.stu)<0){save.owned.push(r.stu);save.slv[r.stu]=save.slv[r.stu]||1;t.push('학생 '+sc.name+' 합류!');}else{if(!save.frag)save.frag={};save.frag[r.stu]=(save.frag[r.stu]||0)+5;t.push(sc.name+' 조각 5');}}}
+  if(r.stu){var sc=byId(r.stu);if(sc){if(save.owned.indexOf(r.stu)<0){save.owned.push(r.stu);save.slv[r.stu]=save.slv[r.stu]||1;t.push('학생 '+sc.name+' 합류!');}else{save.gg=(save.gg||0)+20;t.push(sc.name+' 중복 · 게이그마 20');}}}
   return t.join(', ');
 }
 function rewChips(r){
@@ -5643,7 +5642,6 @@ var EVSTORY=[
 ];
 var I_CAN='<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3" fill="#dfe6ee" stroke="#6a7a8c" stroke-width="1.2"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6" fill="#c9d3de" stroke="#6a7a8c" stroke-width="1.2"/><rect x="4" y="9" width="16" height="7" fill="#ff5a2e"/><text x="12" y="14.6" text-anchor="middle" font-size="5" font-weight="900" fill="#fff" font-family="Arial">FOOD</text></svg>';
 var EVT='story',EVID=2,EVSHOP=[
- {id:'e1',n:'크레이지 11 원준 조각 ×5',ic:'frag',cost:300,lim:10,r:{frag:[18,5]}},
  {id:'e2',n:'젬 300',ic:'gem',cost:200,lim:5,r:{gems:300}},
  {id:'e3',n:'게이그마 20',ic:'gg',cost:150,lim:5,r:{gg:20}},
  {id:'e4',n:'벨레프 5',ic:'bf',cost:200,lim:5,r:{bf:5}},
@@ -5651,8 +5649,6 @@ var EVT='story',EVID=2,EVSHOP=[
  {id:'e6',n:'크레딧 50,000',ic:'gold',cost:100,lim:10,r:{gold:50000}}
 ];
 var EVSHOP2=[
- {id:'f1',n:'영웅 시절 주호 조각 ×5',ic:'frag',fid:25,cost:300,lim:10,r:{frag:[25,5]}},
- {id:'f2',n:'해커 유준 조각 ×5',ic:'frag',fid:26,cost:300,lim:10,r:{frag:[26,5]}},
  {id:'f3',n:'젬 300',ic:'gem',cost:200,lim:5,r:{gems:300}},
  {id:'f4',n:'게이그마 20',ic:'gg',cost:150,lim:5,r:{gg:20}},
  {id:'f5',n:'벨레프 5',ic:'bf',cost:200,lim:5,r:{bf:5}},
@@ -6020,7 +6016,7 @@ document.addEventListener('keydown',function(e){
 
 /* ================= 앱 부팅 (프로토타입) ================= */
 var BOOT={step:0,tm:null,done:false};
-var BOOT_TIPS=['TIP. 상성이 맞는 학생을 편성하면 피해가 최대 2배!','TIP. 카페에서 선물을 주면 인연이 빠르게 올라가요.','TIP. 제조에서 학생이 좋아하는 선물을 만들 수 있어요.','TIP. HSB의 인연 스토리를 끝까지 보면 무언가 열린대요…','TIP. 임무 결과창의 기여도에서 MVP를 확인해 보세요.','TIP. 하드 모드에서는 학생 조각을 얻을 수 있어요.'];
+var BOOT_TIPS=['TIP. 상성이 맞는 학생을 편성하면 피해가 최대 2배!','TIP. 카페에서 선물을 주면 인연이 빠르게 올라가요.','TIP. 제조에서 학생이 좋아하는 선물을 만들 수 있어요.','TIP. HSB의 인연 스토리를 끝까지 보면 무언가 열린대요…','TIP. 임무 결과창의 기여도에서 MVP를 확인해 보세요.','TIP. 학생 조각은 모집에서 중복으로 나왔을 때만 얻을 수 있어요.'];
 function bootShow(n){var ks=['.bt-pub','.bt-warn','.bt-load'];ks.forEach(function(k,i){var e=document.querySelector('#boot '+k);if(e)e.classList.toggle('on',i===n);});}
 function bootStep(){
   clearTimeout(BOOT.tm);if(BOOT.done)return;
