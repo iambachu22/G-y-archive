@@ -646,6 +646,10 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--gold);outl
 .rempty{padding:40px;font-size:34px;color:#4d6690;text-align:center}
 /* team */
 .tm-slots{position:absolute;left:18px;right:18px;top:112px;height:400px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.tm-pre{display:flex;gap:8px;margin-left:24px}.tm-pre button{width:150px;height:72px;border-radius:10px;background:rgba(255,255,255,.85);color:#1c3a66;font:400 26px/1 var(--f-ui);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:3px solid transparent}
+.tm-pre button small{font:700 16px var(--f-body);color:#6a7c98}.tm-pre button.on{background:#20395e;color:#ffd84a;border-color:#ffd84a}.tm-pre button.on small{color:#cfe0f5}
+.tm-stg{margin-left:16px;padding:10px 20px;border-radius:10px;background:rgba(20,40,80,.65);color:#fff;font:400 26px var(--f-ui);white-space:nowrap;max-width:520px;overflow:hidden;text-overflow:ellipsis}
+.tm-go{position:absolute;right:50px;bottom:40px;z-index:5;width:320px;height:120px;transform:skewX(-10deg);border-radius:12px;background:linear-gradient(180deg,#ffe27a,#ffc43a);color:#3a2a00;font:400 52px var(--f-ui);box-shadow:0 8px 20px rgba(0,0,0,.35);animation:pulse2 1.6s infinite}
 .tm-slot .in b{font-size:30px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm-slot .in small{font-size:19px!important;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tm-slot{position:relative;border-radius:12px;background:rgba(255,255,255,.5);border:3px dashed #8fb4d8;overflow:hidden;color:#14284f}
 .tm-slot.f{border-style:solid;border-color:#fff;background:#f2fafe;cursor:pointer;box-shadow:0 4px 12px rgba(30,70,130,.35)}
@@ -1534,7 +1538,7 @@ body.calm #brkfx .bk-burst,body.calm #brkfx .bk-tri{display:none}
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.53.0</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.54.0</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -2262,7 +2266,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.53.0',UPD=null;
+var GAME_VER='1.54.0',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -2715,6 +2719,7 @@ var ENTER={};
 var lobbyGreeted=false,ATTSHOWN=0;
 function secId(n){return (n==='title'||n==='prologue'||n==='lobby')?n:'pg-'+n;}
 function go(n){
+  if(n!=='team')TM_PREP=null;
   var ss=document.querySelectorAll('.screen'),i;
   for(i=0;i<ss.length;i++)ss[i].hidden=(ss[i].id!==secId(n));
   screen=n;closeModal();
@@ -5300,6 +5305,11 @@ function mailClaimAll(){
 }
 
 /* ---------- 편성 ---------- */
+var TM_PREP=null;
+function presets(){if(!save.pre||save.pre.length!==4){var o=save.pre||[];save.pre=[0,1,2,3].map(function(k){return o[k]||(k===0?save.team.slice():[]);});save.preI=save.preI||0;}save.pre[save.preI||0]=save.team.slice();return save.pre;}
+function presetSwitch(k){var P=presets();if(k===save.preI)return;P[save.preI||0]=save.team.slice();save.preI=k;var nt=(P[k]||[]).filter(function(id){return save.owned.indexOf(id)>-1;}).slice(0,TEAM_MAX);if(!nt.length){nt=save.team.slice();toast('파티 '+(k+1)+'이(가) 비어 있어서 지금 편성을 복사했어요');}save.team=nt;P[k]=nt.slice();persist();renderTeam();}
+function prepOpen(label,fn){TM_PREP={label:label,fn:fn};go('team');}
+function prepGo(){if(!TM_PREP)return;var f=TM_PREP.fn;TM_PREP=null;f();}
 function teamToggle(id){
   var i=save.team.indexOf(id);
   if(i>-1){
@@ -5310,9 +5320,10 @@ function teamToggle(id){
     if((id===11&&save.team.indexOf(2)>-1)||(id===2&&save.team.indexOf(11)>-1)){toast('흐꾸파퀴 현준과 흐꾸흐꾸 현준은 동시에 편성할 수 없어요');return;}
     save.team.push(id);
   }
-  persist();renderTeam();
+  presets();persist();renderTeam();
 }
 function renderTeam(){
+  var P=presets();
   var T=formation(),i;
   var slots='';
   for(i=0;i<TEAM_MAX;i++){
@@ -5329,8 +5340,8 @@ function renderTeam(){
   var dwbar='';
   if(save.team.indexOf(13)>-1){var f0=!save.dwf;
     dwbar='<div class="dwbar"><div class="dw-av">'+charSVG(byId(13),1)+'</div><b>스파이더•동우 형태</b><button class="dwb'+(f0?' on':'')+'" data-dwf="0">⚔ 전투<small>STRIKER · 거미줄 연타</small></button><button class="dwb'+(f0?'':' on')+'" data-dwf="1">✚ 서포트<small>SPECIAL · 거미줄 그물망</small></button></div>';}
-  $('pg-team').innerHTML=topbar('편성')+'<div class="rframe"><div class="rhead"><div class="rtitle"><svg viewBox="0 0 24 24" fill="rgba(255,255,255,.35)" stroke="#fff" stroke-width="1.8" stroke-linejoin="round">'+ICONS.form+'</svg>출격 편성</div>'+(dwbar||'<span class="hint" style="color:#fff;font-size:28px">후방 학생은 뒤에서 지원하고, 적은 전열을 먼저 노려요 (최대 6명)</span>')+'</div>'+
-    '<div class="tm-slots">'+slots+'</div><div class="rbody tmp">'+pool+'</div></div>';
+  $('pg-team').innerHTML=topbar('편성')+'<div class="rframe"><div class="rhead"><div class="rtitle"><svg viewBox="0 0 24 24" fill="rgba(255,255,255,.35)" stroke="#fff" stroke-width="1.8" stroke-linejoin="round">'+ICONS.form+'</svg>'+(TM_PREP?'출격 준비':'출격 편성')+'</div><div class="tm-pre">'+[0,1,2,3].map(function(k){var n=(P[k]||[]).length;return '<button class="'+((save.preI||0)===k?'on':'')+'" data-preset="'+k+'">파티 '+(k+1)+'<small>'+(n?n+'명':'비어 있음')+'</small></button>';}).join('')+'</div>'+(TM_PREP?'<span class="tm-stg">'+esc(TM_PREP.label)+'</span>':'')+(dwbar||'<span class="hint" style="color:#fff;font-size:20px;margin-left:auto;line-height:1.3;white-space:nowrap">적은 FRONT를 먼저 노려요<br>최대 6명</span>')+'</div>'+
+    '<div class="tm-slots">'+slots+'</div><div class="rbody tmp">'+pool+'</div></div>'+(TM_PREP?'<button class="tm-go" data-prepgo>출격 ▶</button>':'');
   renderHud();
 }
 
@@ -6131,7 +6142,9 @@ stage.addEventListener('click',function(e){
     stageModal(+el.getAttribute('data-stage'));return;
   }
   if((el=t.closest('[data-autoteam]'))){var ai=+el.getAttribute('data-autoteam');autoTeam(ai);stageModal(ai);toast('적 상성에 맞춰 자동 편성했어요!');return;}
-  if((el=t.closest('[data-sortie]'))){startBattle(+el.getAttribute('data-sortie'));return;}
+  if((el=t.closest('[data-sortie]'))){var si0=+el.getAttribute('data-sortie'),S0=STAGES[si0];prepOpen(S0.id+' '+S0.name+(MM_HARD&&!S0.ev?' · HARD':''),function(){startBattle(si0);});return;}
+  if((el=t.closest('[data-preset]'))){presetSwitch(+el.getAttribute('data-preset'));return;}
+  if(t.closest('[data-prepgo]')){prepGo();return;}
   if((el=t.closest('[data-zrw]'))){zoneReward(+el.getAttribute('data-zrw'));return;}
   if((el=t.closest('[data-zsweep]'))){zoneSweep(+el.getAttribute('data-zsweep'));return;}
   if((el=t.closest('[data-sweep]'))){sweepStage(+el.getAttribute('data-sweep'));return;}
@@ -6608,7 +6621,7 @@ function renderRaid(){
   var we=new Date(weekStart().getTime()+604800000),left=Math.max(0,Math.ceil((we-Date.now())/3600000));
   $('pg-raid').innerHTML=topbar('총력전')+'<div class="ar-wrap"><div class="ar-side raid"><div class="ar-h">이번 주 보스</div><div class="ar-boss">'+enemySVG(bk)+'</div><b class="ar-bn">'+esc(BO.n)+'</b><small class="ar-bs">'+esc(BO.sub||'')+'</small>'+
     '<p class="ar-note">체력 '+fmt(RAID_HP)+' · 제한 시간 '+(RAID_T/1000)+'초<br>점수 = 준 피해 (격파하면 +300만 + 남은 1초당 5만)</p><div class="ar-tk">오늘 남은 도전 <b>'+D.raid+'</b>'+(D.rb<3?'<button class="ar-buy" data-ar="raidbuy">'+I_GEM+RAID_BUY[D.rb]+' · 도전권 +1</button>':'<span class="ar-bought">오늘 구매 끝</span>')+'<small class="ar-bc">구매 '+D.rb+'/3</small></div><div class="ar-me">이번 주 내 최고 <b>'+fmt(best)+'</b>'+(myRank>0?' · '+myRank+'위':'')+'</div>'+
-    '<button class="cta ar-go'+(D.raid>0?'':' off')+'" data-ar="raidgo">현재 편성으로 도전</button><p class="ar-note">시즌 종료까지 약 '+(left>=24?Math.floor(left/24)+'일 ':'')+(left%24)+'시간 · 매주 월요일 보스가 바뀌어요</p></div>'+
+    '<button class="cta ar-go'+(D.raid>0?'':' off')+'" data-ar="raidgo">편성하고 도전</button><p class="ar-note">시즌 종료까지 약 '+(left>=24?Math.floor(left/24)+'일 ':'')+(left%24)+'시간 · 매주 월요일 보스가 바뀌어요</p></div>'+
     '<div class="ar-main"><div class="ar-tabs"><button class="on">이번 주 랭킹</button><button data-ar="raidref">↻ 새로고침</button></div><div class="ar-list">'+(AR.raid.length?AR.raid.map(function(o,i){var c=byId(o.rep)||byId(99),me=FR.uid&&o.uid===FR.uid;return '<div class="ar-rk'+(me?' me':'')+(i<3?' top':'')+'"><span class="no">'+(i+1)+'</span><span class="pt">'+charSVG(c,1)+'</span><b>'+esc(o.name||'선생님')+'</b><small>'+(o.clanName?esc(o.clanName)+' · ':'')+'Lv.'+o.lv+'</small><em>'+fmt(o.score)+'</em></div>';}).join(''):'<p class="ar-empty">'+(AR.busy?'불러오는 중…':(AR.err||'아직 이번 주 기록이 없어요. 첫 번째로 도전해 보세요!'))+'</p>')+'</div></div></div>';
   renderHud();
   if(!AR.raidL||AR.raidL!==seasonKey()){AR.raidL=seasonKey();raidLoad();}
@@ -6648,8 +6661,8 @@ function arAct(a){
   var p=a.split(':');
   if(p[0]==='tab'){AR.tab=p[1];renderPvp();if(p[1]==='rank'&&!AR.rank.length)pvpLoad();return;}
   if(p[0]==='pvpref'){AR.opp=[];pvpLoad();renderPvp();return;}
-  if(p[0]==='fight'){pvpFight(+p[1]);return;}
-  if(p[0]==='raidgo'){raidGo();return;}
+  if(p[0]==='fight'){var oi=+p[1],oo=AR.opp[oi];if(!oo)return;if(arDay().pvp<=0){toast('오늘 도전 횟수를 모두 썼어요');return;}prepOpen('1:1 모의전 · vs '+oo.name,function(){pvpFight(oi);});return;}
+  if(p[0]==='raidgo'){if(arDay().raid<=0){toast('오늘 도전 횟수를 모두 썼어요');return;}var rbk=raidBoss();prepOpen('총력전 · '+(BOSS[rbk]?BOSS[rbk].n:ETYPE[rbk].n),raidGo);return;}
   if(p[0]==='raidbuy'){var D=arDay();if(D.rb>=3){toast('도전권은 하루 3번까지만 살 수 있어요');return;}var pr=RAID_BUY[D.rb];
     if(save.gems<pr){toast('젬이 부족해요 (필요 '+pr+')');return;}
     openModal('총력전 도전권 구매','<p style="text-align:center;font-size:26px">젬 <b>'+pr+'</b>개로 총력전 도전권 1장을 살까요?</p><p class="hint" style="text-align:center">오늘 '+D.rb+'/3번 구매 · 내일 0시에 초기화</p><div class="row" style="justify-content:center"><button class="cta" data-ar="raidbuyok">구매</button><button class="cta ghost" data-act="closem">취소</button></div>');return;}
