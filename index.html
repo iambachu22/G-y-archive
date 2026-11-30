@@ -1538,7 +1538,7 @@ body.calm #brkfx .bk-burst,body.calm #brkfx .bk-tri{display:none}
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.55.0</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.55.1</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -2272,7 +2272,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.55.0',UPD=null;
+var GAME_VER='1.55.1',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -6622,7 +6622,10 @@ function modeEnd(M,win,inf){
   }
 }
 function raidUpload(){var C=myClanInfo(),R0=save.raid||{};return frEnsure().then(function(){return fsSet('raid/'+seasonKey()+'/s/'+FR.uid,{name:String(save.name||'선생님').slice(0,10),lv:save.lv,rep:save.cur||99,score:R0.best||0,clan:C.clan,clanName:C.clanName,team:(R0.team||[]).join(','),ts:Date.now()});});}
-function raidLoad(){AR.busy=1;AR.err='';return fsQuery('raid/'+seasonKey(),'s','score',100).then(function(L){AR.raid=L.map(function(o){o.uid=o._id;return o;});}).catch(function(e){AR.err=arErr(e);}).then(function(){AR.busy=0;if(screen==='raid')renderRaid();});}
+function raidSync(L){var R0=save.raid||{};if(R0.s!==seasonKey()||!(R0.best>0)||!FR.uid)return null;var C=myClanInfo(),me=null;L.forEach(function(o){if(o._id===FR.uid)me=o;});
+  if(me&&me.score>=R0.best&&(me.clan||'')===C.clan&&(me.clanName||'')===C.clanName&&me.name===String(save.name||'선생님').slice(0,10))return null;
+  return raidUpload().then(function(){return fsQuery('raid/'+seasonKey(),'s','score',100);});}
+function raidLoad(){AR.busy=1;AR.err='';return frEnsure().then(function(){return fsQuery('raid/'+seasonKey(),'s','score',100);}).then(function(L){return raidSync(L)||L;}).then(function(L){AR.raid=L.map(function(o){o.uid=o._id;return o;});}).catch(function(e){AR.err=arErr(e);}).then(function(){AR.busy=0;if(screen==='raid')renderRaid();});}
 function renderRaid(){
   var D=arDay(),bk=raidBoss(),BO=BOSS[bk]||{n:ETYPE[bk].n,sub:''},best=save.raid&&save.raid.s===seasonKey()?save.raid.best:0,myRank=-1;
   AR.raid.forEach(function(o,i){if(FR.uid&&o.uid===FR.uid)myRank=i+1;});
@@ -6643,7 +6646,7 @@ function raidGo(){
 }
 function cwarLoad(){
   AR.busy=1;AR.err='';
-  return Promise.all([fsQuery('raid/'+seasonKey(),'s','score',300),fsQuery('','pvp','rt',300)]).then(function(r){
+  return frEnsure().then(function(){return Promise.all([fsQuery('raid/'+seasonKey(),'s','score',300).then(function(L){var p=raidSync(L);return p?p.then(function(){return fsQuery('raid/'+seasonKey(),'s','score',300);}):L;}),fsQuery('','pvp','rt',300)]);}).then(function(r){
     var C={};function add(o,pts,kind){if(!o.clan)return;var c=C[o.clan]||(C[o.clan]={id:o.clan,n:o.clanName||'클랜',pts:0,raid:0,pvp:0,mem:{}});c.pts+=pts;c[kind]+=pts;var m=c.mem[o._id]||(c.mem[o._id]={name:o.name,rep:o.rep,pts:0});m.pts+=pts;}
     r[0].forEach(function(o){add(o,Math.round((o.score||0)/1000),'raid');});
     r[1].forEach(function(o){if(o.w||o.l)add(o,Math.round((o.rt||0)*(1+Math.min(50,o.w||0)/50)),'pvp');});
