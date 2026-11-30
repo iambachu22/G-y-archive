@@ -243,6 +243,16 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--gold);outl
 
 /* roster */
 #pg-roster{background:linear-gradient(180deg,#bfe6f8,#a2d4ee)}
+.rbulk{width:230px!important;font-size:32px!important;background:linear-gradient(180deg,#ffe27a,#ffc43a)!important;color:#3a2a00!important}
+.rtitle{white-space:nowrap}
+#pg-roster .rsel:not(.rbulk){width:220px}
+.bk-op{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bk-op>span{width:70px;font:700 22px var(--f-body);color:#5a6f92}
+.bk-op button{padding:10px 20px;border-radius:10px;background:#eef3fb;color:#1c3a66;font:400 24px var(--f-ui);border:2px solid #d3deee}.bk-op button.on{background:#2f7be8;color:#fff;border-color:#2f7be8}
+.bk-list{max-height:430px;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bk-row{display:flex;align-items:center;gap:10px;background:#f4f7fc;border-radius:10px;padding:6px 12px}.bk-row.up{background:#eaf6ff;box-shadow:inset 0 0 0 2px #8fd0ff}
+.bk-row .pt{width:52px;height:52px;border-radius:50%;overflow:hidden;flex:none}.bk-row .pt svg{width:100%;height:100%}
+.bk-row b{flex:1;font:400 22px var(--f-ui);color:#1c3a66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bk-lv{font:700 20px var(--f-body);color:#5a6f92;white-space:nowrap}.bk-lv em{font-style:normal;color:#e0821a}
+.bk-sum{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 16px;border-radius:12px;background:#fff7e0}.bk-sum svg{width:36px;height:36px}.bk-sum span{font:700 22px var(--f-body);color:#7a5a10}.bk-sum b{font:400 32px var(--f-ui);color:#1c3a66}.bk-sum small{margin-left:auto;font:700 18px var(--f-body);color:#8a7a5a}
 .rframe{position:absolute;left:26px;right:26px;top:104px;bottom:20px;background:rgba(98,164,206,.6);border:3px solid rgba(255,255,255,.7);border-radius:12px}
 .rhead{display:flex;align-items:center;gap:16px;height:104px;padding:0 24px 0 34px}
 .rtitle{display:flex;align-items:center;gap:16px;font-family:var(--f-ui);font-size:50px;color:#fff;text-shadow:0 2px 0 #1f5a9a,0 0 10px rgba(30,90,160,.6);margin-right:auto}
@@ -1448,7 +1458,7 @@ body.calm #brkfx .bk-burst,body.calm #brkfx .bk-tri{display:none}
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.45.0</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.46.0</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -1618,8 +1628,8 @@ var ST=[
   skills:[{n:'타격지점 일격',cd:9000,c0:4500,d:'노린 적 1체의 급소를 정확히 쳐서 즉사시킵니다. 보스는 즉사하지 않고 최대 체력의 12% 피해를 받습니다. 조준할 수 있어요. 대신 체력이 매우 낮고 받는 피해가 30% 늘어납니다. (쿨타임 9초)'}],
   hair:'#1e1a22',hairD:'#0e0b12',halo:'#ff3b3b',
   lines:['보여. 네 타격지점.','한 번이면 충분해.','선생님, 뒤에서 지켜 줘요. 저는 맞으면 아파요.']},
- {id:25,name:'영웅 시절 주호',btn:'영웅 시절<br>주호',school:'저파르 학원',role:'스트라이커',stars:3,g:'m',photo:19,hero:1,mul:1.7,hpx:1.7,tag:'0티어 · 전설로 남은 영웅',ex:'영웅의 귀환',exType:'herox',exc:3,
-  exDesc:'코스트 3. 0티어. 적 전체에게 공격력의 400% 치명 피해를 주고, 아군 전체 체력 30% 회복 + 8초간 받는 피해 -60%. 패시브 [영웅은 쓰러지지 않는다]: 전투마다 한 번, 쓰러지면 체력 60%로 부활하고 EX 코스트 +3.',
+ {id:25,name:'영웅 시절 주호',btn:'영웅 시절<br>주호',school:'저파르 학원',role:'스트라이커',stars:3,g:'m',photo:19,hero:1,mul:1.7,hpx:1.7,tag:'0티어 · 전설로 남은 영웅',ex:'영웅의 귀환',exType:'herox',exc:7,
+  exDesc:'코스트 7. 0티어. 적 전체에게 공격력의 400% 치명 피해를 주고, 아군 전체 체력 30% 회복 + 8초간 받는 피해 -60%. 패시브 [영웅은 쓰러지지 않는다]: 전투마다 한 번, 쓰러지면 체력 60%로 부활하고 EX 코스트 +3.',
   hair:'#1c1a1e',hairD:'#0a090b',halo:'#ffd34d',
   lines:['브이. 영웅이 돌아왔다.','선생님, 걱정 마세요. 영웅은 절대 지지 않아요.','그때처럼… 다 같이 지켜 줄게.']},
  {id:27,name:'의문의 생존자 코드네임 HSB',btn:'코드네임<br>HSB',school:'소속 불명',role:'스트라이커',stars:3,g:'m',photo:21,hsb:1,mul:1.6,hpx:1.5,tag:'0티어 딜러 · 정체불명',ex:'정밀 저격',exType:'hsbx',exc:4,
@@ -2170,7 +2180,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.45.0',UPD=null;
+var GAME_VER='1.46.0',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -2660,7 +2670,7 @@ function renderRoster(){
     (R.search?'<input id="rq" class="rinp" value="'+esc(R.q)+'" placeholder="이름 검색" maxlength="10" autocomplete="off">':'')+
     '<button class="rsq" data-rsearch aria-label="검색"><span>'+I_SEARCH+'</span></button>'+
     '<button class="rsel" data-rsort><span>'+({lv:'Lv',star:'★ 등급',name:'이름'}[R.key])+'</span></button>'+
-    '<button class="rsq" data-rorder aria-label="정렬 방향"><span>≡'+(R.desc?'↓':'↑')+'</span></button></div><div class="rbody" id="rgrid"></div></div>';
+    '<button class="rsq" data-rorder aria-label="정렬 방향"><span>≡'+(R.desc?'↓':'↑')+'</span></button><button class="rsel rbulk" data-bulkenh><span>⚡ 일괄 강화</span></button></div><div class="rbody" id="rgrid"></div></div>';
   fillRoster();renderHud();
 }
 function fillRoster(){
@@ -4746,6 +4756,32 @@ function enhUp(id,n){
   qadd('enh',did);sfx('up');persist();renderHud();if(screen==='roster')fillRoster();
   studentModal(id,1);toast(c.name+' Lv.'+slv(c)+' 달성!');
 }
+var BULK={sc:'team',tg:'max'};
+function bulkPlan(){
+  var cap=lvCap(),ids=(BULK.sc==='team'?(save.team||[]):ownedList().map(function(c){return c.id;})).filter(function(id,i,a){return byId(id)&&a.indexOf(id)===i&&save.owned.indexOf(id)>-1;});
+  var cur={},tgt={},gold=save.gold,cost=0,ups=0;
+  ids.forEach(function(id){var L=slv(byId(id));cur[id]=L;tgt[id]=Math.min(cap,BULK.tg==='max'?cap:L+(+BULK.tg));});
+  while(true){var best=null;ids.forEach(function(id){if(cur[id]<tgt[id]&&(best===null||cur[id]<cur[best]))best=id;});if(best===null)break;var cc=300+cur[best]*80;if(gold<cc)break;gold-=cc;cost+=cc;cur[best]++;ups++;}
+  var left=0;ids.forEach(function(id){for(var l=cur[id];l<tgt[id];l++)left+=300+l*80;});
+  return {ids:ids,cur:cur,cost:cost,ups:ups,left:left,cap:cap};
+}
+function bulkModal(){
+  var P=bulkPlan(),ch=P.ids.filter(function(id){return P.cur[id]>slv(byId(id));});
+  var opt=function(k,v,t){return '<button class="'+(BULK[k]===v?'on':'')+'" data-bulk="'+k+':'+v+'">'+t+'</button>';};
+  var rows=P.ids.map(function(id){var c=byId(id),L=slv(c),to=P.cur[id];return '<div class="bk-row'+(to>L?' up':'')+'"><span class="pt">'+charSVG(c,1)+'</span><b>'+c.name+'</b><span class="bk-lv">Lv.'+L+(to>L?' <em>→ Lv.'+to+'</em>':(L>=P.cap?' <small>최대</small>':''))+'</span></div>';}).join('');
+  openModal('일괄 강화','<div class="bk-op"><span>대상</span>'+opt('sc','team','편성 학생')+opt('sc','all','보유 학생 전체')+'</div>'+
+    '<div class="bk-op"><span>목표</span>'+opt('tg','5','+5')+opt('tg','10','+10')+opt('tg','max','최대 (Lv.'+P.cap+')')+'</div>'+
+    '<p class="hint" style="margin:6px 0 10px">레벨이 낮은 학생부터 골고루 올려요. 크레딧이 모자라면 가능한 만큼만 강화해요.</p>'+
+    '<div class="bk-list">'+(rows||'<p class="hint">대상 학생이 없어요.</p>')+'</div>'+
+    '<div class="bk-sum">'+I_GOLD+'<span>필요 크레딧</span><b>'+fmt(P.cost)+'</b><small>보유 '+fmt(save.gold)+(P.left?' · 목표까지 '+fmt(P.left)+' 더 필요':'')+'</small></div>'+
+    '<div class="row" style="justify-content:center;margin-top:12px;gap:12px"><button class="cta'+(P.ups?'':' off')+'" data-bulkgo>'+(P.ups?ch.length+'명 · '+P.ups+'레벨 강화':'강화할 수 있는 학생이 없어요')+'</button><button class="cta ghost" data-act="closem">닫기</button></div>');
+}
+function bulkGo(){
+  var P=bulkPlan();if(!P.ups){toast(save.gold<300?'크레딧이 부족합니다':'더 올릴 수 있는 학생이 없어요');return;}
+  save.gold-=P.cost;var n=0;P.ids.forEach(function(id){if(P.cur[id]>slv(byId(id))){save.slv[id]=P.cur[id];save.sxp[id]=0;n++;}});
+  qadd('enh',P.ups);sfx('up');persist();renderHud();if(screen==='roster')fillRoster();
+  toast(n+'명 · 총 '+P.ups+'레벨 강화 완료!');bulkModal();
+}
 /* ---------- 돌파 재료 (게이그마 / 벨레프) ---------- */
 var MAT={gg:{n:'게이그마',per:5,d:'보랏빛으로 빛나는 결정. 5개를 모으면 조각 1개를 대신해요'},bf:{n:'벨레프',per:3,d:'금빛 깃털 모양의 희귀 재료. 3개로 조각 1개를 대신해요'}};
 var I_UNI='<svg viewBox="0 0 64 64"><defs><linearGradient id="mu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fd0"/><stop offset=".5" stop-color="#8fd8ff"/><stop offset="1" stop-color="#ffe08a"/></linearGradient></defs><path d="M32 4l24 28-24 28L8 32z" fill="url(#mu)" stroke="#fff" stroke-width="4"/><path d="M32 14l14 18-14 18" fill="#fff" opacity=".35"/></svg>';
@@ -5892,6 +5928,9 @@ stage.addEventListener('click',function(e){
   if((el=t.closest('[data-lobby]'))){cur=byId(+el.getAttribute('data-lobby'));showStudent(true);closeModal();if(screen==='stu')renderStu();toast(cur.name+'을(를) 로비 대표로 설정했어요');return;}
   if((el=t.closest('[data-break]'))){breakUp(+el.getAttribute('data-break'));return;}
   if((el=t.closest('[data-stab]'))){var sp=el.getAttribute('data-stab').split(':');sfx('tap');SD.id=+sp[0];SD.tab=+sp[1];renderStu();return;}
+  if((el=t.closest('[data-bulkenh]'))){bulkModal();return;}
+  if((el=t.closest('[data-bulk]'))){var bp=el.getAttribute('data-bulk').split(':');BULK[bp[0]]=bp[1];bulkModal();return;}
+  if((el=t.closest('[data-bulkgo]'))){bulkGo();return;}
   if((el=t.closest('[data-enh]'))){var ep=el.getAttribute('data-enh').split(':');enhUp(+ep[0],+ep[1]);return;}
   if((el=t.closest('[data-cs]'))){var cp=el.getAttribute('data-cs').split(':'),cl=csLock(+cp[0],+cp[1]);if(cl){toast(cl);return;}CSFROM=screen;closeModal();startStory('cs:'+cp[0]+':'+cp[1],false);return;}
   if((el=t.closest('[data-tm]'))){teamToggle(+el.getAttribute('data-tm'));return;}
