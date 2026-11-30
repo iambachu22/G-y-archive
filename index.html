@@ -646,6 +646,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--gold);outl
 .rempty{padding:40px;font-size:34px;color:#4d6690;text-align:center}
 /* team */
 .tm-slots{position:absolute;left:18px;right:18px;top:112px;height:400px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cta.red{background:linear-gradient(180deg,#ff6b7d,#e0344c)!important;color:#fff!important;border-color:#c22a40!important}
 .tr-box{display:flex;gap:30px;align-items:flex-start}.tr-pt{width:260px;height:260px;border-radius:16px;overflow:hidden;flex:none;background:#dfeaf7}.tr-pt svg,.tr-pt img{width:100%;height:100%;object-fit:cover}
 .tr-in{flex:1;font-size:24px}.tr-st{font:400 28px var(--f-ui);color:#f0a800;margin-bottom:10px}.tr-how{color:#3a5a88;font-weight:700}
 .tm-pre{display:flex;gap:8px;margin-left:24px}.tm-pre button{width:150px;height:72px;border-radius:10px;background:rgba(255,255,255,.85);color:#1c3a66;font:400 26px/1 var(--f-ui);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:3px solid transparent}
@@ -1540,7 +1541,7 @@ body.calm #brkfx .bk-burst,body.calm #brkfx .bk-tri{display:none}
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.56.0</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.57.0</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -2276,7 +2277,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.56.0',UPD=null;
+var GAME_VER='1.57.0',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -6216,6 +6217,7 @@ stage.addEventListener('click',function(e){
   if((el=t.closest('[data-nown]'))){var nc=byId(+el.getAttribute('data-nown'));sfx('tap');
     var how=nc.gift?'초보 선생님 지원 우편으로 받을 수 있어요':(PICK.some(function(q){return q.id===nc.id;})?'지금 픽업 모집 중이에요!':(STD3.indexOf(nc.id)>-1||POOL2.indexOf(nc.id)>-1||POOL1.indexOf(nc.id)>-1?'모집에서 만날 수 있어요':'아직 만날 방법이 없어요'));
     trialModal(nc,how);return;}
+  if((el=t.closest('[data-clask]'))){var ci=+el.getAttribute('data-clask'),B0=CLASK;CLASK=null;if(ci<0||!B0){SOC='cl';clModal();return;}closeModal();SOC='cl';B0[ci].fn();return;}
   if((el=t.closest('[data-trial]'))){closeModal();trialStart(+el.getAttribute('data-trial'));return;}
   if((el=t.closest('[data-dwf]'))){var nf=+el.getAttribute('data-dwf');if((save.dwf?1:0)!==nf){save.dwf=nf;dwApply();persist();sfx('up');toast('스파이더•동우: '+(nf?'서포트 형태 (SPECIAL · 후방)':'전투 형태 (STRIKER · 전방)')+'로 변신!');renderTeam();}return;}
   if((el=t.closest('[data-go]'))){go(el.getAttribute('data-go'));return;}
@@ -6670,8 +6672,8 @@ function raidGo(){
 }
 function cwarLoad(){
   AR.busy=1;AR.err='';
-  return frEnsure().then(function(){return Promise.all([fsQuery('raid/'+seasonKey(),'s','score',300).then(function(L){var p=raidSync(L);return p?p.then(function(){return fsQuery('raid/'+seasonKey(),'s','score',300);}):L;}),fsQuery('','pvp','rt',300)]);}).then(function(r){
-    var C={};function add(o,pts,kind){if(!o.clan)return;var c=C[o.clan]||(C[o.clan]={id:o.clan,n:o.clanName||'클랜',pts:0,raid:0,pvp:0,mem:{}});c.pts+=pts;c[kind]+=pts;var m=c.mem[o._id]||(c.mem[o._id]={name:o.name,rep:o.rep,pts:0});m.pts+=pts;}
+  return frEnsure().then(function(){return Promise.all([fs('GET','clans',null,'pageSize=100').then(function(d){var M={};((d&&d.documents)||[]).map(fsDec).forEach(function(c){M[c._id]=clBan(c);});AR.ban=M;}).catch(function(){AR.ban={};}).then(function(){return fsQuery('raid/'+seasonKey(),'s','score',300);}).then(function(L){var p=raidSync(L);return p?p.then(function(){return fsQuery('raid/'+seasonKey(),'s','score',300);}):L;}),fsQuery('','pvp','rt',300)]);}).then(function(r){
+    var C={};function add(o,pts,kind){if(!o.clan||(AR.ban&&AR.ban[o.clan]&&AR.ban[o.clan].indexOf(o._id)>-1))return;var c=C[o.clan]||(C[o.clan]={id:o.clan,n:o.clanName||'클랜',pts:0,raid:0,pvp:0,mem:{}});c.pts+=pts;c[kind]+=pts;var m=c.mem[o._id]||(c.mem[o._id]={name:o.name,rep:o.rep,pts:0});m.pts+=pts;}
     r[0].forEach(function(o){add(o,Math.round((o.score||0)/1000),'raid');});
     r[1].forEach(function(o){if(o.w||o.l)add(o,Math.round((o.rt||0)*(1+Math.min(50,o.w||0)/50)),'pvp');});
     AR.cw=Object.keys(C).map(function(k){var c=C[k];c.list=Object.keys(c.mem).map(function(u){return c.mem[u];}).sort(function(a,b){return b.pts-a.pts;});return c;}).sort(function(a,b){return b.pts-a.pts;});
@@ -7011,6 +7013,15 @@ function socialOpen(t){if(t)SOC=t;if(t)DM.with='';if(SOC==='cl')clOpen();else fr
 var CL_EMB=['🏰','⚔️','🛡️','🔥','🌙','⭐','🍀','🐉','🎮','🍔','👑','💎'],CL_MAX=20;
 var CL={tab:'home',c:null,mem:[],chat:[],app:[],list:[],busy:0,ct:0,form:{emb:'🏰',join:'open'}};
 function clLv(x){return Math.min(10,1+Math.floor((x||0)/30));}
+function clBan(c){return String((c&&c.ban)||'').split(',').filter(Boolean);}
+var CLASK=null;
+function clAsk(title,msg,btns){CLASK=btns;openModal(title,'<p style="text-align:center;font-size:26px;line-height:1.5">'+msg+'</p><div class="row" style="justify-content:center;margin-top:16px">'+btns.map(function(b,i){return '<button class="cta'+(b.cls?' '+b.cls:'')+'" data-clask="'+i+'">'+b.t+'</button>';}).join('')+'<button class="cta ghost" data-clask="-1">취소</button></div>');}
+function clKick(m,ban){var id=save.clan;if(!id||!CL.c)return;
+  var bl=clBan(CL.c);if(ban&&bl.indexOf(m._id)<0)bl.push(m._id);var bn={};try{bn=JSON.parse(CL.c.banN||'{}');}catch(e){}if(ban)bn[m._id]=m.name;
+  var job=ban?fs('PATCH','clans/'+id,fsEnc({ban:bl.slice(-50).join(','),banN:JSON.stringify(bn)}),'updateMask.fieldPaths=ban&updateMask.fieldPaths=banN'):Promise.resolve();
+  job.then(function(){return fsDel('clans/'+id+'/members/'+m._id);}).then(function(){return fsDel('clans/'+id+'/apply/'+m._id).catch(function(){});}).then(function(){return clCount(id);})
+  .then(function(){fs('POST','clans/'+id+'/chat',fsEnc({uid:FR.uid,name:frMyProfile().name,text:'🚪 '+m.name+' 선생님이 클랜에서 내보내졌어요',ts:Date.now()})).catch(function(){});toast(m.name+' 선생님을 내보냈어요'+(ban?' (차단)':''));clOpen();})
+  .catch(function(e){toast('내보내지 못했어요 ('+e.message+')');clOpen();});}
 function clMine(){return save.clan&&CL.c&&CL.c._id===save.clan;}
 function clLeader(){return clMine()&&CL.c.leader===FR.uid;}
 function clLoad(){
@@ -7021,7 +7032,7 @@ function clLoad(){
       if(!c){save.clan='';persist();CL.c=null;return clLoad();}
       CL.c=c;if(c.name&&save.clanN!==c.name){save.clanN=c.name;}
       return fsList('clans/'+id+'/members').then(function(m){
-        if(!m.some(function(x){return x._id===FR.uid;})){save.clan='';persist();CL.c=null;toast('클랜에서 나와졌어요');return clLoad();}
+        if(!m.some(function(x){return x._id===FR.uid;})){save.clan='';persist();CL.c=null;toast(clBan(c).indexOf(FR.uid)>-1?'클랜장이 클랜에서 내보냈어요':'클랜에서 나와졌어요');fsSet('profiles/'+FR.uid,Object.assign(frMyProfile(),{clan:''})).catch(function(){});return clLoad();}
         CL.mem=m.sort(function(a,b){return (a.role==='leader'?-1:0)-(b.role==='leader'?-1:0)||(b.pts||0)-(a.pts||0);});clPresLoad().then(function(){if(SOC==='cl'&&CL.tab==='mem'&&!$('modal').hidden&&$('mtitle').textContent==='소셜')clModal();});
         var me=frMyProfile();var mine=m.filter(function(x){return x._id===FR.uid;})[0];
         var upd=(mine.name!==me.name||mine.lv!==me.lv||mine.rep!==me.rep)?fsSet('clans/'+id+'/members/'+FR.uid,Object.assign({},mine,{name:me.name,lv:me.lv,rep:me.rep,ts:Date.now(),_id:undefined})).catch(function(){}):null;
@@ -7060,7 +7071,7 @@ function clModal(){
     var T=[['home','🏠 홈'],['mem','👥 멤버'],['chat','💬 채팅'+(clUnread()&&CL.tab!=='chat'?' 🔴':'')]].concat(clLeader()?[['admin','⚙ 관리'+(CL.app.length?' ('+CL.app.length+')':'')]]:[]);
     h+='<div class="fr-tabs">'+T.map(function(t){return '<button class="'+(CL.tab===t[0]?'on':'')+'" data-act="cltab:'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div>';
     if(CL.tab==='mem'){
-      h+='<div class="fr-list">'+CL.mem.map(function(m){var b='';if(clLeader()&&m._id!==FR.uid)b='<button class="cta ghost sm" data-act="clkick:'+m._id+'">내보내기</button>';
+      h+='<div class="fr-list">'+CL.mem.map(function(m){var b='';if(clLeader()&&m._id!==FR.uid)b='<button class="cta ghost sm" data-act="clgive:'+m._id+'">👑 넘기기</button><button class="cta red sm" data-act="clkick:'+m._id+'">내보내기</button>';
         return frCard({name:m.name,lv:m.lv,rep:m.rep,ts:m.ts},'<small style="font-size:20px;color:#5d6f92;margin-right:10px">기여 '+(m.pts||0)+'</small>'+b,m._id===FR.uid?{ts:Date.now(),on:true}:(CLPRES[m._id]||{ts:m.ts,on:false}),m._id).replace('</b>',(m.role==='leader'?'<span class="cl-role">클랜장</span>':'')+'</b>');}).join('')+'</div>';
     }else if(CL.tab==='chat'){
       h+='<div class="cl-chat" id="clChat">'+chHTML(CL.chat,'첫 인사를 남겨 보세요!')+'</div><div class="cl-send"><input id="clMsg" maxlength="100" placeholder="클랜에 메시지 (100자)"><button class="cta" data-act="clsend">보내기</button></div>'+chQuick('clq');
@@ -7068,6 +7079,9 @@ function clModal(){
     }else if(CL.tab==='admin'){
       h+='<div class="cl-form"><label>클랜 공지<textarea id="clNote" maxlength="120" rows="2">'+esc(c.notice||'')+'</textarea></label><label>소개<input id="clDesc2" maxlength="60" value="'+esc(c.desc||'')+'"></label>'+
         '<div class="set-opt" style="margin-bottom:10px"><button class="'+(c.join==='open'?'on':'')+'" data-act="cljoinset:open">누구나 바로 가입</button><button class="'+(c.join==='approve'?'on':'')+'" data-act="cljoinset:approve">승인 후 가입</button></div><button class="cta sm" data-act="clsaveinfo">저장</button></div>';
+      var BL=clBan(c),BN={};try{BN=JSON.parse(c.banN||'{}');}catch(e){}
+      h+='<h4 style="margin:16px 0 8px;font-size:24px">멤버 관리 <small style="font-size:19px;color:#6a7c98">· 내보내기·클랜장 넘기기</small></h4><div class="fr-list" style="max-height:300px">'+CL.mem.filter(function(m){return m._id!==FR.uid;}).map(function(m){return frCard({name:m.name,lv:m.lv,rep:m.rep,ts:m.ts},'<small style="font-size:20px;color:#5d6f92;margin-right:10px">기여 '+(m.pts||0)+'</small><button class="cta ghost sm" data-act="clgive:'+m._id+'">👑 넘기기</button><button class="cta red sm" data-act="clkick:'+m._id+'">내보내기</button>',false);}).join('')+(CL.mem.length<2?'<p class="hint" style="font-size:22px">아직 다른 멤버가 없어요.</p>':'')+'</div>'+
+        (BL.length?'<h4 style="margin:16px 0 8px;font-size:24px">차단 '+BL.length+'</h4><div class="fr-list" style="max-height:200px">'+BL.map(function(u){return '<div class="fr-it"><div><b>'+esc(BN[u]||'선생님')+'</b><small>다시 가입·신청할 수 없어요</small></div><span class="sp"></span><button class="cta ghost sm" data-act="clunban:'+u+'">차단 해제</button></div>';}).join('')+'</div>':'');
       h+='<h4 style="margin:16px 0 8px;font-size:24px">가입 신청 '+CL.app.length+'</h4><div class="fr-list" style="max-height:260px">'+(CL.app.length?CL.app.map(function(a){return frCard(a,'<button class="cta sm" data-act="clacc:'+a._id+'">수락</button><button class="cta ghost sm" data-act="clrej:'+a._id+'">거절</button>',false);}).join(''):'<p class="hint" style="font-size:22px">신청이 없어요.</p>')+'</div>';
     }else{
       if(c.notice)h+='<div class="cl-note">📌 '+esc(c.notice)+'</div>';
@@ -7103,6 +7117,7 @@ function clAct(ac){
   }
   if(k==='cljoin'){
     var c=CL.list.filter(function(x){return x._id===v;})[0];if(!c)return;var me2=frMyProfile();
+    if(clBan(c).indexOf(FR.uid)>-1){toast('이 클랜에서 차단돼서 다시 가입할 수 없어요');return;}
     if(c.join==='open'){
       fsSet('clans/'+v+'/members/'+FR.uid,{name:me2.name,lv:me2.lv,rep:me2.rep,role:'member',pts:0,att:'',ts:Date.now()}).then(function(){return clCount(v);}).then(function(n){
         if(n>CL_MAX){fsDel('clans/'+v+'/members/'+FR.uid);clCount(v);throw new Error('가득 찼어요');}
@@ -7111,6 +7126,7 @@ function clAct(ac){
         CL.tab='home';sfx('claim');toast('🏰 「'+c.name+'」에 가입했어요!');clOpen();
       }).catch(function(e){toast('가입하지 못했어요 ('+e.message+')');});
     }else{
+      if(clBan(c).indexOf(FR.uid)>-1){toast('이 클랜에서 차단돼서 신청할 수 없어요');return;}
       fsSet('clans/'+v+'/apply/'+FR.uid,{name:me2.name,lv:me2.lv,rep:me2.rep,ts:Date.now()}).then(function(){if(!save.clanApply)save.clanApply={};save.clanApply[v]=1;persist();toast('가입 신청을 보냈어요. 클랜장이 수락하면 들어가져요');clModal();}).catch(function(e){toast('신청하지 못했어요 ('+e.message+')');});
     }
     return;
@@ -7139,7 +7155,16 @@ function clAct(ac){
     return;
   }
   if(!clLeader())return;
-  if(k==='clkick'){var m=CL.mem.filter(function(x){return x._id===v;})[0];if(!m||!confirm(m.name+' 선생님을 클랜에서 내보낼까요?'))return;fsDel('clans/'+id+'/members/'+v).then(function(){return clCount(id);}).then(function(){toast('내보냈어요');clOpen();});return;}
+  if(k==='clkick'){var m=CL.mem.filter(function(x){return x._id===v;})[0];if(!m||v===FR.uid)return;
+    clAsk('멤버 내보내기','<b>'+esc(m.name)+'</b> 선생님을 클랜에서 내보낼까요?<br><small style="font-size:20px;color:#6a7c98">「내보내고 차단」하면 다시 가입·신청할 수 없어요</small>',[
+      {t:'내보내기',fn:function(){clKick(m,false);}},{t:'내보내고 차단',cls:'red',fn:function(){clKick(m,true);}}]);return;}
+  if(k==='clgive'){var m2=CL.mem.filter(function(x){return x._id===v;})[0];if(!m2||v===FR.uid)return;
+    clAsk('클랜장 넘기기','<b>'+esc(m2.name)+'</b> 선생님에게 클랜장을 넘길까요?<br><small style="font-size:20px;color:#6a7c98">넘기면 나는 일반 멤버가 돼요</small>',[{t:'넘기기',fn:function(){
+      var me4=CL.mem.filter(function(x){return x._id===FR.uid;})[0]||{};
+      fs('PATCH','clans/'+id,fsEnc({leader:v}),'updateMask.fieldPaths=leader').then(function(){return fsSet('clans/'+id+'/members/'+v,clClean(Object.assign({},m2,{role:'leader'})));}).then(function(){return fsSet('clans/'+id+'/members/'+FR.uid,clClean(Object.assign({},me4,{role:'member'})));})
+      .then(function(){fs('POST','clans/'+id+'/chat',fsEnc({uid:FR.uid,name:frMyProfile().name,text:'👑 '+m2.name+' 선생님이 새 클랜장이 됐어요!',ts:Date.now()})).catch(function(){});toast('클랜장을 넘겼어요');CL.tab='home';clOpen();}).catch(function(e){toast('넘기지 못했어요 ('+e.message+')');clOpen();});}}]);return;}
+  if(k==='clunban'){var bl=clBan(CL.c).filter(function(u){return u!==v;});var bn=Object.assign({},CL.c.banN||{});
+    fs('PATCH','clans/'+id,fsEnc({ban:bl.join(',')}),'updateMask.fieldPaths=ban').then(function(){toast('차단을 풀었어요');clOpen();}).catch(function(e){toast('풀지 못했어요 ('+e.message+')');});return;}
   if(k==='clacc'){
     if(CL.mem.length>=CL_MAX){toast('클랜이 가득 찼어요');return;}
     var a=CL.app.filter(function(x){return x._id===v;})[0];if(!a)return;
