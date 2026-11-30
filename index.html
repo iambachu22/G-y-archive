@@ -1541,7 +1541,7 @@ body.calm #brkfx .bk-burst,body.calm #brkfx .bk-tri{display:none}
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.59.0</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.59.1</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -2295,7 +2295,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.59.0',UPD=null;
+var GAME_VER='1.59.1',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -7067,7 +7067,7 @@ function clMine(){return save.clan&&CL.c&&CL.c._id===save.clan;}
 function clLeader(){return clMine()&&CL.c.leader===FR.uid;}
 function clLoad(){
   return frEnsure().then(function(){
-    if(!save.clan){CL.c=null;CL.mem=[];return fs('GET','clans',null,'pageSize=30&orderBy=exp%20desc').then(function(d){CL.list=((d&&d.documents)||[]).map(fsDec);});}
+    if(!save.clan){CL.c=null;CL.mem=[];return fs('GET','clans',null,'pageSize=30&orderBy=exp%20desc').then(function(d){CL.list=((d&&d.documents)||[]).map(fsDec);}).then(function(){var ap=save.clanApply||{};return Promise.all(Object.keys(ap).map(function(cid){return fsGet('clans/'+cid+'/apply/'+FR.uid).then(function(x){if(!x){delete ap[cid];}}).catch(function(){});})).then(function(){persist();});});}
     var id=save.clan;
     return fsGet('clans/'+id).then(function(c){
       if(!c){save.clan='';persist();CL.c=null;return clLoad();}
@@ -7104,7 +7104,7 @@ function clModal(){
       h+='<div class="row" style="margin:0 0 12px"><input id="clQ" placeholder="클랜 이름으로 찾기" style="flex:1;font-size:24px;padding:10px 14px;border-radius:12px;border:2px solid #bcd6f0" value="'+esc(CL.q||'')+'"><button class="cta" data-act="clsearch">찾기</button><button class="cta alt" data-act="cltab:make">＋ 만들기</button></div>';
       var L=CL.list.filter(function(c){return !CL.q||String(c.name).indexOf(CL.q)>-1;});
       var ap=save.clanApply||{};
-      h+='<div class="fr-list">'+(L.length?L.map(function(c){return '<div class="fr-it"><div class="cl-emb" style="width:84px;height:84px;font-size:46px;background:#e4edf9;border-color:#cfe0f5">'+esc(c.emb||'🏰')+'</div><div><b>'+esc(c.name)+' <span style="font-size:20px;color:#2a8cff">Lv.'+clLv(c.exp)+'</span></b><small>'+esc(c.desc||'')+' · 멤버 '+(c.n||1)+'/'+CL_MAX+' · '+(c.join==='open'?'바로 가입':'승인 필요')+'</small></div><span class="sp"></span>'+((c.n||1)>=CL_MAX?'<span class="hint">가득 참</span>':ap[c._id]?'<span class="hint" style="font-size:20px">신청함</span>':'<button class="cta sm" data-act="cljoin:'+c._id+'">'+(c.join==='open'?'가입':'가입 신청')+'</button>')+'</div>';}).join(''):'<p class="hint" style="font-size:24px">아직 클랜이 없어요. 첫 클랜을 만들어 보세요!</p>')+'</div>';
+      h+='<div class="fr-list">'+(L.length?L.map(function(c){return '<div class="fr-it"><div class="cl-emb" style="width:84px;height:84px;font-size:46px;background:#e4edf9;border-color:#cfe0f5">'+esc(c.emb||'🏰')+'</div><div><b>'+esc(c.name)+' <span style="font-size:20px;color:#2a8cff">Lv.'+clLv(c.exp)+'</span></b><small>'+esc(c.desc||'')+' · 멤버 '+(c.n||1)+'/'+CL_MAX+' · '+(c.join==='open'?'바로 가입':'승인 필요')+'</small></div><span class="sp"></span>'+((c.n||1)>=CL_MAX?'<span class="hint">가득 참</span>':ap[c._id]?'<span class="hint" style="font-size:20px;margin-right:8px">⏳ 신청함</span><button class="cta ghost sm" data-act="clapcancel:'+c._id+'">신청 취소</button>':'<button class="cta sm" data-act="cljoin:'+c._id+'">'+(c.join==='open'?'가입':'가입 신청')+'</button>')+'</div>';}).join(''):'<p class="hint" style="font-size:24px">아직 클랜이 없어요. 첫 클랜을 만들어 보세요!</p>')+'</div>';
     }
   }else{
     var c=CL.c,lv=clLv(c.exp),me=CL.mem.filter(function(m){return m._id===FR.uid;})[0]||{},attd=me.att===today();
@@ -7172,6 +7172,9 @@ function clAct(ac){
     }
     return;
   }
+  if(k==='clapcancel'){var cc=CL.list.filter(function(x){return x._id===v;})[0];
+    clAsk('가입 신청 취소','<b>'+esc(cc?cc.name:'이 클랜')+'</b>에 보낸 가입 신청을 취소할까요?',[{t:'신청 취소',cls:'red',fn:function(){
+      fsDel('clans/'+v+'/apply/'+FR.uid).catch(function(e){if(!/404|NOT_FOUND/.test(String(e&&e.message)))throw e;}).then(function(){if(save.clanApply)delete save.clanApply[v];persist();toast('가입 신청을 취소했어요');clOpen();}).catch(function(e){toast('취소하지 못했어요 ('+e.message+')');clOpen();});}}]);return;}
   var id=save.clan;if(!id||!CL.c)return;
   if(ac==='clatt'){
     var me3=CL.mem.filter(function(m){return m._id===FR.uid;})[0]||{};if(me3.att===today())return;
