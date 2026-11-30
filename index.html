@@ -1509,7 +1509,7 @@ body.calm #brkfx .bk-burst,body.calm #brkfx .bk-tri{display:none}
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.51.0</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.52.0</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -2237,7 +2237,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.51.0',UPD=null;
+var GAME_VER='1.52.0',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -3149,6 +3149,13 @@ var ETYPE={drone:{n:'경비 드론',hp:240,atk:18,cd:1500,c:'#6fb4f0',at:'normal
  fzchick:{n:'양념치킨 좀비',hp:600,atk:52,cd:1200,c:'#d8452c',at:'pen',df:'light'},fztteok:{n:'떡볶이 덩굴',hp:900,atk:48,cd:1700,c:'#ff5a4a',at:'exp',df:'spec'},
  zero:{n:'관리 프로그램 ZERO',hp:12500,atk:98,cd:1300,c:'#3affc8',at:'mys',df:'spec',boss:1},
  hsb:{n:'의문의 생존자 HSB',hp:7600,atk:50,cd:1300,c:'#7a8aa8',at:'unk',df:'unk',boss:1},
+ chefboss:{n:'급식 대마왕',hp:30000,atk:150,cd:1250,c:'#ff5a2e',at:'exp',df:'heavy',boss:1,mx:{aoe:[8000,1.8,'불판 볶음!!'],enr:1}},
+ iceboss:{n:'빙결 수영 코치',hp:32000,atk:150,cd:1250,c:'#7fd6ff',at:'pen',df:'elas',boss:1,mx:{stun:[14000,2000,'전원 얼음!!'],aoe:[10000,1.3,'빙판 다이빙!'],enr:1}},
+ trainboss:{n:'막차 기관사',hp:34000,atk:155,cd:1250,c:'#ffc43a',at:'exp',df:'heavy',boss:1,mx:{chain:[9000,4,2.2,'급정거!!'],shield:[.66,.33],enr:1}},
+ libboss:{n:'금서의 사서',hp:28000,atk:155,cd:1250,c:'#b07dff',at:'mys',df:'spec',boss:1,mx:{heal:[15000,.04,'금서 낭독…'],mark:[8000,3.0,'반납 기한 초과!'],enr:1}},
+ thunderboss:{n:'천둥 학생회장',hp:36000,atk:160,cd:1250,c:'#ffe14a',at:'son',df:'light',boss:1,mx:{chain:[7000,6,1.6,'낙뢰 연쇄!'],stun:[18000,1500,'정전!!'],enr:1}},
+ nightboss:{n:'악몽 교감',hp:38000,atk:165,cd:1250,c:'#5a3a8a',at:'mys',df:'spec',boss:1,mx:{drain:.5,aoe:[9000,1.7,'벌점 폭탄!'],heal:[15000,.05,'악몽 연장'],enr:1}},
+ gradboss:{n:'졸업하지 않는 자',hp:36000,atk:135,cd:1250,c:'#ff4f8b',at:'unk',df:'spec',boss:1,mx:{aoe:[9000,1.5,'졸업장 폭풍!'],stun:[18000,1500,'국민의례!'],chain:[12000,5,1.5,'교가 제창!'],heal:[20000,.05,'유급…'],shield:[.75,.5,.25],enr:1}},
  pdongwoo:{n:'패널티 동우',hp:30000,atk:150,cd:1250,c:'#ffd23a',at:'exp',df:'heavy',boss:1},
  kicker:{n:'축구부 공격수',hp:2600,atk:104,cd:1300,c:'#ff6a3a',at:'exp',df:'light'},defender:{n:'축구부 수비수',hp:3600,atk:84,cd:1700,c:'#3a7bd5',at:'pen',df:'heavy'},refbot:{n:'심판 드론',hp:2000,atk:92,cd:1500,c:'#ffd23a',at:'mys',df:'spec'},
  dongwoo:{n:'물만난 동우',hp:9000,atk:100,cd:1300,c:'#3ab0ff',at:'son',df:'elas',boss:1},
@@ -3178,6 +3185,13 @@ var BOSS={
  hero:{n:'영웅 시절 주호',sub:'시계탑 최상층 · 전설로 남은 영웅',L:['주호: 그때 나는… 이 학원의 영웅이었지.','주호: 브이. 영웅은 절대 지지 않아.'],rage:'주호: 영웅은 쓰러지지 않는다!',art:function(){return heroSVG(0);}},
  zero:{n:'관리 프로그램 ZERO',sub:'학원 서버실 · 첫 번째 관리 프로그램',L:['ZERO: 침입자 확인. 오류를 제거한다.','ZERO: 완벽한 학원에 너희는 필요 없다.'],rage:'ZERO: 방화벽 전개. 강제 종료 가속.',art:function(){return zeroSVG(0);}},
  hsb:{n:'의문의 생존자 코드네임 HSB',sub:'멸망한 도시의 또 다른 생존자',L:['HSB: ……왔네.','HSB: 살아남을 수 있는지, 확인해 볼게.'],rage:'HSB: ……이제 진심이다.',art:function(){return hsbSVG(0);}},
+ chefboss:{n:'급식 대마왕',sub:'제14구역 · 불타는 급식실',L:['급식 대마왕: 오늘 메뉴는… 너희다!','급식 대마왕: 남기면 안 된다. 하나도!'],rage:'급식 대마왕: 곱빼기다아!!',art:function(){return enemySVG('chefboss');}},
+ iceboss:{n:'빙결 수영 코치',sub:'제15구역 · 얼어붙은 수영장',L:['빙결 코치: 물이 왜 얼었냐고? 내가 얼렸지.','빙결 코치: 50바퀴 돌기 전엔 못 나간다.'],rage:'빙결 코치: 절대영도 훈련 시작!',art:function(){return enemySVG('iceboss');}},
+ trainboss:{n:'막차 기관사',sub:'제16구역 · 폭주 지하철',L:['막차 기관사: 이번 역은… 종점입니다.','막차 기관사: 내리실 수 없습니다.'],rage:'막차 기관사: 무정차 통과!!',art:function(){return enemySVG('trainboss');}},
+ libboss:{n:'금서의 사서',sub:'제17구역 · 거꾸로 도서관',L:['금서의 사서: 쉿. 도서관에서는 조용히.','금서의 사서: 이 책을 읽은 자는 돌아갈 수 없지.'],rage:'금서의 사서: 모든 책장이 무너진다!',art:function(){return enemySVG('libboss');}},
+ thunderboss:{n:'천둥 학생회장',sub:'제18구역 · 번개 옥상',L:['천둥 회장: 학생회 규칙 1조. 회장 말이 곧 번개다.','천둥 회장: 옥상 출입 금지라고 했을 텐데.'],rage:'천둥 회장: 탄핵은 없다!!',art:function(){return enemySVG('thunderboss');}},
+ nightboss:{n:'악몽 교감',sub:'제19구역 · 꿈속 교무실',L:['악몽 교감: 지각이군. 영원히.','악몽 교감: 깨어날 수 있을 것 같나?'],rage:'악몽 교감: 무기한 정학이다!!',art:function(){return enemySVG('nightboss');}},
+ gradboss:{n:'졸업하지 않는 자',sub:'제20구역 · 마지막 졸업식',L:['졸업하지 않는 자: 축하한다. 그리고… 아무도 졸업하지 못한다.','졸업하지 않는 자: 이 학교의 마지막 수업은, 나다.'],rage:'졸업하지 않는 자: 영원히 재학하라!!',art:function(){return enemySVG('gradboss');}},
  pdongwoo:{n:'패널티 동우',sub:'제13구역 · 페널티 박스의 지배자',L:['동우: 휘슬 불렸다. 지금부터 전부 반칙이야.','동우: 페널티킥… 막을 수 있으면 막아 봐!'],rage:'동우: 추가시간이다!! 끝날 때까지 끝난 게 아니야!',art:function(){return enemySVG('pdongwoo');}},
  dongwoo:{n:'물만난 동우',sub:'총력전 · 아스팔트를 바다로 착각한 남자',vid:1,L:['동우: 여기가… 바로 내 바다다!!','동우: 접영으로 너희 전부 쓸어 주마! 푸하하!'],rage:'동우: 물 만난 물고기다아아!!',art:function(){return enemySVG('dongwoo');}},
  juhoB:{n:'자존심 센 영웅 주호',sub:'어깨빵 사건 · 피해자(라고 주장하는 쪽)',L:['주호: 브이. 영웅은 먼저 사과하지 않아.','주호: 대답이 듣고 싶으면… 나를 이겨 봐!'],rage:'주호: 영웅의 자존심은 꺾이지 않아!',art:function(){return charSVG(byId(25));}},
@@ -3268,9 +3282,44 @@ var STAGES=[
  {id:'13-2',name:'오프사이드 트랩',desc:'수비수들이 한 줄로 막아섭니다. 심판 드론은 아무것도 보지 못한 척합니다.',lv:70,ap:40,gold:435000,exp:2400,sexp:1900,gems:400,en:['defender','defender','refbot','kicker'],z:12,zp:1,sx:61},
  {id:'13-3',name:'옐로카드 남발',desc:'심판 드론이 아무에게나 카드를 꺼냅니다. 아군만요.',lv:70,ap:40,gold:450000,exp:2400,sexp:1900,gems:400,en:['refbot','refbot','kicker','defender'],z:12,zp:2,sx:62},
  {id:'13-4',name:'추가시간 10분',desc:'끝날 듯 끝나지 않는 경기. 지친 몸으로 마지막 수비벽을 뚫어야 합니다.',lv:70,ap:40,gold:465000,exp:2400,sexp:1900,gems:400,en:['defender','kicker','refbot','shade','kicker'],z:12,zp:3,sx:63},
- {id:'13-5',name:'패널티 동우',desc:'페널티 박스 한가운데, 동우가 공을 내려놓습니다. 「이거 들어가면 너희 전부 퇴장이야.」 (제한 시간 90초)',lv:70,ap:48,gold:520000,exp:2800,sexp:2200,gems:2500,en:['defender','refbot','pdongwoo'],z:12,zp:4,sx:65,bf:15}
+ {id:'13-5',name:'패널티 동우',desc:'페널티 박스 한가운데, 동우가 공을 내려놓습니다. 「이거 들어가면 너희 전부 퇴장이야.」 (제한 시간 90초)',lv:70,ap:48,gold:520000,exp:2800,sexp:2200,gems:2500,en:['defender','refbot','pdongwoo'],z:12,zp:4,sx:65,bf:15},
+ {id:'14-1',name:'한 줄 서기',desc:'배식 줄이 끝도 없이 늘어섭니다. 새치기하면 혼나요.',lv:70,ap:42,gold:450000,exp:3000,sexp:2400,gems:500,en:['kicker','jfan','defender','jfan'],prev:78,z:13,zp:0,sx:66,hx:2.70,ax:1.15},
+ {id:'14-2',name:'불판 위의 식판',desc:'바닥이 뜨겁습니다. 오래 서 있지 마세요.',lv:70,ap:42,gold:450000,exp:3000,sexp:2400,gems:500,en:['crabbot','kicker','defender','refbot'],z:13,zp:1,sx:67,hx:2.79,ax:1.15},
+ {id:'14-3',name:'잔반 처리반',desc:'남긴 음식을 노리는 무리가 몰려옵니다.',lv:70,ap:42,gold:450000,exp:3000,sexp:2400,gems:500,en:['mop','mop','defender','shade','kicker'],z:13,zp:2,sx:68,hx:2.88,ax:1.15},
+ {id:'14-4',name:'곱빼기 대기실',desc:'주방 문 앞, 마지막 경비가 국자를 들고 섭니다.',lv:70,ap:42,gold:450000,exp:3000,sexp:2400,gems:500,en:['defender','defender','refbot','kicker','shade'],z:13,zp:3,sx:69,hx:2.97,ax:1.15},
+ {id:'14-5',name:'급식 대마왕',desc:'불타는 급식실. 오늘 메뉴는… 너희다! (제한 시간 90초)',lv:70,ap:50,gold:600000,exp:3000,sexp:2400,gems:3000,en:['defender','refbot','chefboss'],z:13,zp:4,sx:70,hx:1.00,ax:1.00,bf:16},
+ {id:'15-1',name:'얼음 탈의실',desc:'바닥이 미끄러워 제대로 서 있기도 힘듭니다.',lv:70,ap:42,gold:490000,exp:3000,sexp:2400,gems:540,en:['jelly','diver','jelly','defender'],prev:83,z:14,zp:0,sx:68,hx:2.88,ax:1.20},
+ {id:'15-2',name:'빙판 레인',desc:'얼어붙은 수영장 위로 선수들이 미끄러져 옵니다.',lv:70,ap:42,gold:490000,exp:3000,sexp:2400,gems:540,en:['diver','diver','crabbot','kicker'],z:14,zp:1,sx:69,hx:2.97,ax:1.20},
+ {id:'15-3',name:'다이빙대',desc:'높은 곳에서 얼음 덩어리가 떨어집니다.',lv:70,ap:42,gold:490000,exp:3000,sexp:2400,gems:540,en:['skybird','diver','cloudgol','jelly'],z:14,zp:2,sx:70,hx:3.06,ax:1.20},
+ {id:'15-4',name:'코치의 호루라기',desc:'「한 바퀴 더!」 호루라기 소리가 멈추지 않습니다.',lv:70,ap:42,gold:490000,exp:3000,sexp:2400,gems:540,en:['defender','diver','refbot','cloudgol','diver'],z:14,zp:3,sx:71,hx:3.15,ax:1.20},
+ {id:'15-5',name:'빙결 수영 코치',desc:'얼어붙은 수영장. 물이 왜 얼었냐고? 내가 얼렸지. (제한 시간 90초)',lv:70,ap:50,gold:660000,exp:3000,sexp:2400,gems:3300,en:['defender','refbot','iceboss'],z:14,zp:4,sx:72,hx:1.12,ax:1.03,bf:18},
+ {id:'16-1',name:'막차 승강장',desc:'마지막 열차를 기다리는 그림자들이 고개를 듭니다.',lv:70,ap:42,gold:530000,exp:3000,sexp:2400,gems:580,en:['shade','shade','ydrone','defender'],prev:88,z:15,zp:0,sx:70,hx:3.06,ax:1.25},
+ {id:'16-2',name:'흔들리는 객차',desc:'급정거할 때마다 균형이 무너집니다.',lv:70,ap:42,gold:530000,exp:3000,sexp:2400,gems:580,en:['kicker','shade','crabbot','defender'],z:15,zp:1,sx:71,hx:3.15,ax:1.25},
+ {id:'16-3',name:'환승 통로',desc:'끝없이 이어지는 통로. 출구 표시가 계속 바뀝니다.',lv:70,ap:42,gold:530000,exp:3000,sexp:2400,gems:580,en:['ydrone','ydrone','shade','cloudgol','refbot'],z:15,zp:2,sx:72,hx:3.24,ax:1.25},
+ {id:'16-4',name:'기관실 앞',desc:'「이번 역은 종점입니다」 방송이 반복됩니다.',lv:70,ap:42,gold:530000,exp:3000,sexp:2400,gems:580,en:['defender','cloudgol','shade','kicker','refbot'],z:15,zp:3,sx:73,hx:3.33,ax:1.25},
+ {id:'16-5',name:'막차 기관사',desc:'폭주 지하철. 이번 역은… 종점입니다. (제한 시간 90초)',lv:70,ap:50,gold:720000,exp:3000,sexp:2400,gems:3600,en:['defender','refbot','trainboss'],z:15,zp:4,sx:74,hx:1.24,ax:1.06,bf:20},
+ {id:'17-1',name:'거꾸로 서가',desc:'천장에 꽂힌 책이 머리 위로 쏟아집니다.',lv:70,ap:42,gold:570000,exp:3000,sexp:2400,gems:620,en:['thorn','skybird','shade','thorn'],prev:93,z:16,zp:0,sx:72,hx:3.24,ax:1.30},
+ {id:'17-2',name:'금서 열람실',desc:'펼치면 안 되는 책을 누군가 펼쳤습니다.',lv:70,ap:42,gold:570000,exp:3000,sexp:2400,gems:620,en:['shade','shade','refbot','thorn'],z:16,zp:1,sx:73,hx:3.33,ax:1.30},
+ {id:'17-3',name:'연체자 명단',desc:'반납 기한을 넘긴 자들이 사서의 하수인이 되었습니다.',lv:70,ap:42,gold:570000,exp:3000,sexp:2400,gems:620,en:['kicker','shade','thorn','defender','shade'],z:16,zp:2,sx:74,hx:3.42,ax:1.30},
+ {id:'17-4',name:'서고 최심부',desc:'마지막 책장 뒤, 사서의 목소리가 들립니다.',lv:70,ap:42,gold:570000,exp:3000,sexp:2400,gems:620,en:['cloudgol','shade','thorn','refbot','defender'],z:16,zp:3,sx:75,hx:3.51,ax:1.30},
+ {id:'17-5',name:'금서의 사서',desc:'거꾸로 도서관. 쉿. 도서관에서는 조용히. (제한 시간 90초)',lv:70,ap:50,gold:780000,exp:3000,sexp:2400,gems:3900,en:['defender','refbot','libboss'],z:16,zp:4,sx:76,hx:1.36,ax:1.09,bf:22},
+ {id:'18-1',name:'비상계단',desc:'계단을 오를수록 하늘이 번쩍입니다.',lv:70,ap:42,gold:610000,exp:3000,sexp:2400,gems:660,en:['skybird','skybird','ydrone','kicker'],prev:98,z:17,zp:0,sx:74,hx:3.42,ax:1.35},
+ {id:'18-2',name:'피뢰침 숲',desc:'번개가 아무 데나 떨어집니다. 운이 필요합니다.',lv:70,ap:42,gold:610000,exp:3000,sexp:2400,gems:660,en:['ydrone','skybird','cloudgol','refbot'],z:17,zp:1,sx:75,hx:3.51,ax:1.35},
+ {id:'18-3',name:'학생회 경호대',desc:'회장을 지키는 정예 경호대가 길을 막습니다.',lv:70,ap:42,gold:610000,exp:3000,sexp:2400,gems:660,en:['defender','defender','kicker','refbot','skybird'],z:17,zp:2,sx:76,hx:3.60,ax:1.35},
+ {id:'18-4',name:'옥상 헬기장',desc:'폭풍 한가운데, 회장이 기다리고 있습니다.',lv:70,ap:42,gold:610000,exp:3000,sexp:2400,gems:660,en:['cloudgol','defender','ydrone','kicker','skybird'],z:17,zp:3,sx:77,hx:3.69,ax:1.35},
+ {id:'18-5',name:'천둥 학생회장',desc:'번개 옥상. 학생회 규칙 1조. 회장 말이 곧 번개다. (제한 시간 90초)',lv:70,ap:50,gold:840000,exp:3000,sexp:2400,gems:4200,en:['defender','refbot','thunderboss'],z:17,zp:4,sx:78,hx:1.48,ax:1.12,bf:24},
+ {id:'19-1',name:'끝나지 않는 복도',desc:'같은 복도를 계속 걷고 있는 것 같습니다.',lv:70,ap:42,gold:650000,exp:3000,sexp:2400,gems:700,en:['shade','shade','shade','refbot'],prev:103,z:18,zp:0,sx:76,hx:3.60,ax:1.40},
+ {id:'19-2',name:'벌점 기록실',desc:'모두의 벌점이 무한히 쌓여 갑니다.',lv:70,ap:42,gold:650000,exp:3000,sexp:2400,gems:700,en:['refbot','refbot','shade','defender'],z:18,zp:1,sx:77,hx:3.69,ax:1.40},
+ {id:'19-3',name:'가위눌림 교실',desc:'몸이 무거워 움직이기 힘듭니다.',lv:70,ap:42,gold:650000,exp:3000,sexp:2400,gems:700,en:['shade','cloudgol','shade','kicker','refbot'],z:18,zp:2,sx:78,hx:3.78,ax:1.40},
+ {id:'19-4',name:'교감실 문 앞',desc:'「들어와라.」 문이 저절로 열립니다.',lv:70,ap:42,gold:650000,exp:3000,sexp:2400,gems:700,en:['defender','shade','cloudgol','shade','refbot'],z:18,zp:3,sx:79,hx:3.87,ax:1.40},
+ {id:'19-5',name:'악몽 교감',desc:'꿈속 교무실. 지각이군. 영원히. (제한 시간 90초)',lv:70,ap:50,gold:900000,exp:3000,sexp:2400,gems:4500,en:['defender','refbot','nightboss'],z:18,zp:4,sx:80,hx:1.60,ax:1.15,bf:26},
+ {id:'20-1',name:'졸업식장 입구',desc:'모든 구역의 적들이 한자리에 모였습니다.',lv:70,ap:42,gold:690000,exp:3000,sexp:2400,gems:740,en:['kicker','diver','shade','defender','skybird'],prev:108,z:19,zp:0,sx:78,hx:3.78,ax:1.45},
+ {id:'20-2',name:'내빈 축사',desc:'끝나지 않는 축사. 지루함도 공격이 됩니다.',lv:70,ap:42,gold:690000,exp:3000,sexp:2400,gems:740,en:['refbot','refbot','cloudgol','shade','defender'],z:19,zp:1,sx:79,hx:3.87,ax:1.45},
+ {id:'20-3',name:'졸업장 수여',desc:'받으면 안 되는 졸업장이 날아옵니다.',lv:70,ap:42,gold:690000,exp:3000,sexp:2400,gems:740,en:['shade','kicker','defender','ydrone','cloudgol'],z:19,zp:2,sx:80,hx:3.96,ax:1.45},
+ {id:'20-4',name:'교가 제창',desc:'모두가 같은 노래를 부르며 다가옵니다. 마지막 관문입니다.',lv:70,ap:42,gold:690000,exp:3000,sexp:2400,gems:740,en:['defender','defender','cloudgol','shade','refbot'],z:19,zp:3,sx:81,hx:4.05,ax:1.45},
+ {id:'20-5',name:'졸업하지 않는 자',desc:'마지막 졸업식. 축하한다. 그리고… 아무도 졸업하지 못한다. (제한 시간 90초)',lv:70,ap:50,gold:960000,exp:3000,sexp:2400,gems:4800,en:['shade','defender','gradboss'],z:19,zp:4,sx:82,hx:1.72,ax:1.18,bf:28}
 ];
-var ZONES=['제1구역 · 저파르 학원 외곽','제2구역 · 이면 학원 지하','제3구역 · 의무실 연구동','제4구역 · 가루르 학원 축제장','제5구역 · 흐꾸흐꾸 체육관','제6구역 · 시계탑','제7구역 · 되살아난 기계 공장','제8구역 · 종지기의 심장','제9구역 · 학원 서버실','제10구역 · 심해 연구소','제11구역 · 무너진 하늘 정원','제12구역 · 최후의 회랑','제13구역 · 페널티 박스'];
+var ZONES=['제1구역 · 저파르 학원 외곽','제2구역 · 이면 학원 지하','제3구역 · 의무실 연구동','제4구역 · 가루르 학원 축제장','제5구역 · 흐꾸흐꾸 체육관','제6구역 · 시계탑','제7구역 · 되살아난 기계 공장','제8구역 · 종지기의 심장','제9구역 · 학원 서버실','제10구역 · 심해 연구소','제11구역 · 무너진 하늘 정원','제12구역 · 최후의 회랑','제13구역 · 페널티 박스','제14구역 · 불타는 급식실','제15구역 · 얼어붙은 수영장','제16구역 · 폭주 지하철','제17구역 · 거꾸로 도서관','제18구역 · 번개 옥상','제19구역 · 꿈속 교무실','제20구역 · 마지막 졸업식'];
 var HFR=[99,100,2,9,6,10,11,12,13,14,15,16,18,19,24,25,26,27,28,29,3,5,20,22,23];
 var MM_HARD=false,H_LIM=3;
 function hFrag(i){return HFR[i%HFR.length];}
@@ -3296,8 +3345,8 @@ function missionBg(){
   o+='<path d="'+d+'" stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round" opacity=".9"/><path d="'+d+'" stroke="#2c6fd6" stroke-width="6" fill="none" stroke-dasharray="4 18" stroke-linecap="round"/></svg>';
   return o;
 }
-var ZTAGS=['#학원외곽 #첫임무 #순찰','#지하통로 #이면학원 #어둠','#의무실 #연구동 #실험체','#축제 #가루르학원 #노점','#체육관 #흐꾸흐꾸 #훈련','#시계탑 #멈춘시간 #종소리','#공장 #기계 #재가동','#종지기 #심장부 #결전','#서버실 #ZERO #해킹','#심해 #연구소 #리바이어선','#하늘정원 #구름 #폭풍','#최후의회랑 #그림자 #마지막수업','#페널티박스 #반칙 #추가시간'];
-var ZPAL=[['#8fd3ff','#eaf7ff','#5b9bd8'],['#3b3f6e','#7a6fa8','#262a4d'],['#bfeee0','#f2fffb','#5fb7a0'],['#ffb3c8','#fff0d6','#e0607a'],['#ffd98a','#fff6e0','#e09b3a'],['#c7b6ff','#f1ecff','#7d62c8'],['#9aa6b8','#e2e7ee','#5a6678'],['#7d5a9e','#d8c6ef','#4a2f66'],['#0c2a36','#1f5f6e','#3affc8'],['#0e3b6b','#3a8fd0','#7fd6ff'],['#ffe7a8','#fffdf2','#7cc8ff'],['#2a1f3d','#5a4a7a','#ff4f8b'],['#1f7a3a','#7fd08a','#0f4a22']];
+var ZTAGS=['#학원외곽 #첫임무 #순찰','#지하통로 #이면학원 #어둠','#의무실 #연구동 #실험체','#축제 #가루르학원 #노점','#체육관 #흐꾸흐꾸 #훈련','#시계탑 #멈춘시간 #종소리','#공장 #기계 #재가동','#종지기 #심장부 #결전','#서버실 #ZERO #해킹','#심해 #연구소 #리바이어선','#하늘정원 #구름 #폭풍','#최후의회랑 #그림자 #마지막수업','#페널티박스 #반칙 #추가시간','#급식실 #불판 #곱빼기','#수영장 #빙판 #50바퀴','#지하철 #막차 #종점','#도서관 #금서 #반납기한','#옥상 #번개 #학생회','#교무실 #악몽 #정학','#졸업식 #마지막수업 #영원한재학'];
+var ZPAL=[['#8fd3ff','#eaf7ff','#5b9bd8'],['#3b3f6e','#7a6fa8','#262a4d'],['#bfeee0','#f2fffb','#5fb7a0'],['#ffb3c8','#fff0d6','#e0607a'],['#ffd98a','#fff6e0','#e09b3a'],['#c7b6ff','#f1ecff','#7d62c8'],['#9aa6b8','#e2e7ee','#5a6678'],['#7d5a9e','#d8c6ef','#4a2f66'],['#0c2a36','#1f5f6e','#3affc8'],['#0e3b6b','#3a8fd0','#7fd6ff'],['#ffe7a8','#fffdf2','#7cc8ff'],['#2a1f3d','#5a4a7a','#ff4f8b'],['#1f7a3a','#7fd08a','#0f4a22'],['#ff8a5c','#ffe0c8','#8a2a14'],['#bfe8ff','#f2fbff','#3a7bd5'],['#3a3f4a','#8a96a8','#ffc43a'],['#2a1f3d','#7a5aa8','#b07dff'],['#1d3b78','#5a7fd8','#ffe14a'],['#1a0f2e','#4a3a6a','#ff4f6e'],['#14284f','#ff8fb1','#ffd23a']];
 function zoneArt(z){var P=ZPAL[z%ZPAL.length],seed=z*37+11;function rr(){seed=(seed*9301+49297)%233280;return seed/233280;}
   var o='<svg viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="za'+z+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+P[0]+'"/><stop offset="1" stop-color="'+P[1]+'"/></linearGradient></defs><rect width="800" height="480" fill="url(#za'+z+')"/>';
   if(z===9)for(var k=0;k<14;k++)o+='<circle cx="'+(rr()*800)+'" cy="'+(rr()*420)+'" r="'+(4+rr()*10)+'" fill="#fff" opacity=".35"/>';
@@ -3434,6 +3483,13 @@ function enemySVG(k){
    gymboss:'<rect x="20" y="22" width="60" height="58" rx="14" fill="#ff8a5c" stroke="#fff" stroke-width="5"/><rect x="20" y="30" width="60" height="10" fill="#fff"/><rect x="30" y="48" width="40" height="14" rx="7" fill="#10315e"/><circle cx="40" cy="55" r="4" fill="#ff2a2a"/><circle cx="60" cy="55" r="4" fill="#ff2a2a"/><path d="M50 80v8" stroke="#fff" stroke-width="3"/><rect x="44" y="86" width="16" height="8" rx="3" fill="#c3cad8"/>',
    gear:'<path d="M50 10l7 10 12-4 2 12 12 4-4 12 10 7-10 7 4 12-12 4-2 12-12-4-7 10-7-10-12 4-2-12-12-4 4-12-10-7 10-7-4-12 12-4 2-12 12 4z" fill="#c9a66b" stroke="#fff" stroke-width="4"/><circle cx="50" cy="50" r="16" fill="#10315e"/><circle cx="50" cy="50" r="7" fill="#ff5a6e"/>',
    bellt:'<path d="M50 14c-18 0-26 16-26 36v14l-8 10h68l-8-10V50c0-20-8-36-26-36z" fill="#b8a0ff" stroke="#fff" stroke-width="5"/><circle cx="50" cy="84" r="7" fill="#fff"/><circle cx="50" cy="46" r="9" fill="#10315e"/><circle cx="50" cy="46" r="4" fill="#ff5a6e"/>',
+   chefboss:'<path d="M22 40q-6-22 14-22 4-12 14-12t14 12q20 0 14 22z" fill="#fff" stroke="#ff5a2e" stroke-width="4"/><rect x="24" y="40" width="52" height="38" rx="10" fill="#ffe0b8" stroke="#fff" stroke-width="4"/><circle cx="40" cy="56" r="4" fill="#14284f"/><circle cx="60" cy="56" r="4" fill="#14284f"/><path d="M40 68q10 6 20 0" stroke="#c0392b" stroke-width="4" fill="none"/><path d="M78 70l16-20M84 76l14 6" stroke="#8a96a8" stroke-width="6" stroke-linecap="round"/><path d="M20 92q10-14 20 0t20 0 20 0" stroke="#ff5a2e" stroke-width="6" fill="none"/>',
+   iceboss:'<path d="M50 6l10 18 20-4-8 18 16 12-20 6 2 20-20-10-20 10 2-20-20-6 16-12-8-18 20 4z" fill="#dff6ff" stroke="#7fd6ff" stroke-width="4"/><circle cx="42" cy="44" r="4" fill="#1d3b78"/><circle cx="58" cy="44" r="4" fill="#1d3b78"/><path d="M40 58h20" stroke="#1d3b78" stroke-width="4"/><rect x="40" y="76" width="20" height="16" rx="4" fill="#7fd6ff"/><circle cx="50" cy="84" r="4" fill="#fff"/>',
+   trainboss:'<rect x="14" y="20" width="72" height="56" rx="14" fill="#ffc43a" stroke="#fff" stroke-width="5"/><rect x="24" y="30" width="22" height="18" rx="4" fill="#1d3b5e"/><rect x="54" y="30" width="22" height="18" rx="4" fill="#1d3b5e"/><circle cx="32" cy="62" r="6" fill="#fff"/><circle cx="68" cy="62" r="6" fill="#fff"/><circle cx="34" cy="86" r="8" fill="#3a3f4a"/><circle cx="66" cy="86" r="8" fill="#3a3f4a"/><path d="M50 8v12" stroke="#ff3b3b" stroke-width="6"/>',
+   libboss:'<path d="M14 30l36-14 36 14v52l-36 12-36-12z" fill="#2a1f3d" stroke="#b07dff" stroke-width="5"/><path d="M50 16v78" stroke="#b07dff" stroke-width="3"/><circle cx="34" cy="48" r="7" fill="#fff"/><circle cx="66" cy="48" r="7" fill="#fff"/><circle cx="34" cy="48" r="3" fill="#ff4f8b"/><circle cx="66" cy="48" r="3" fill="#ff4f8b"/><path d="M24 70h20M56 70h20M24 78h16M60 78h16" stroke="#b07dff" stroke-width="3"/>',
+   thunderboss:'<circle cx="50" cy="44" r="30" fill="#1d3b78" stroke="#ffe14a" stroke-width="5"/><path d="M56 14L36 48h14l-8 34 26-42H52z" fill="#ffe14a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><rect x="30" y="80" width="40" height="14" rx="4" fill="#ffe14a"/><text x="50" y="91" text-anchor="middle" font-size="10" font-weight="900" fill="#1d3b78">회장</text>',
+   nightboss:'<path d="M50 6c-22 0-34 18-34 38 0 14 6 26 16 32l-8 18h52l-8-18c10-6 16-18 16-32 0-20-12-38-34-38z" fill="#5a3a8a" stroke="#c8b6ff" stroke-width="4"/><path d="M30 40q8-8 16 0M54 40q8-8 16 0" stroke="#fff" stroke-width="4" fill="none"/><circle cx="38" cy="46" r="3" fill="#ff4f6e"/><circle cx="62" cy="46" r="3" fill="#ff4f6e"/><path d="M36 64q14 10 28 0" stroke="#ff4f6e" stroke-width="4" fill="none"/><text x="78" y="22" font-size="16" fill="#c8b6ff">z</text><text x="86" y="12" font-size="12" fill="#c8b6ff">z</text>',
+   gradboss:'<path d="M10 30l40-18 40 18-40 18z" fill="#14284f" stroke="#ff4f8b" stroke-width="4"/><path d="M84 32v20" stroke="#ffd23a" stroke-width="4"/><circle cx="84" cy="54" r="4" fill="#ffd23a"/><path d="M26 40v22c0 14 48 14 48 0V40" fill="#2a1f3d" stroke="#ff4f8b" stroke-width="4"/><circle cx="40" cy="56" r="5" fill="#ff4f8b"/><circle cx="60" cy="56" r="5" fill="#ff4f8b"/><rect x="30" y="74" width="40" height="18" rx="4" fill="#fff6d6" stroke="#ffd23a" stroke-width="3"/><path d="M36 83h28" stroke="#c0392b" stroke-width="3"/>',
    kicker:'<circle cx="50" cy="26" r="14" fill="#ffe0b8" stroke="#fff" stroke-width="4"/><path d="M34 44h32l-4 28H38z" fill="#ff6a3a" stroke="#fff" stroke-width="4"/><path d="M42 72l-12 22M58 72l20 8" stroke="#14284f" stroke-width="7" stroke-linecap="round"/><circle cx="86" cy="82" r="10" fill="#fff" stroke="#14284f" stroke-width="3"/><text x="50" y="64" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">9</text>',
    defender:'<circle cx="50" cy="24" r="14" fill="#ffe0b8" stroke="#fff" stroke-width="4"/><path d="M26 42h48l-6 34H32z" fill="#3a7bd5" stroke="#fff" stroke-width="4"/><path d="M38 76v18M62 76v18" stroke="#14284f" stroke-width="8" stroke-linecap="round"/><path d="M18 50l14 4M82 50l-14 4" stroke="#ffe0b8" stroke-width="7" stroke-linecap="round"/><text x="50" y="66" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">4</text>',
    refbot:'<circle cx="50" cy="44" r="26" fill="#14284f" stroke="#ffd23a" stroke-width="5"/><path d="M34 44h32" stroke="#ffd23a" stroke-width="5"/><circle cx="50" cy="44" r="7" fill="#ff4f6e"/><path d="M20 30h-12M80 30h12" stroke="#cfd6e0" stroke-width="5" stroke-linecap="round"/><rect x="40" y="74" width="20" height="16" rx="3" fill="#ffd23a"/><rect x="64" y="70" width="14" height="20" rx="2" fill="#ff3b3b" stroke="#fff" stroke-width="2"/>',
@@ -3518,13 +3574,13 @@ function startBattle(i,sty){
   spendAP(cost);persist();
   }
   var H=(sty||S.ev)?false:MM_HARD;if(H&&hTries(i)<=0){toast('오늘 도전 횟수를 다 썼어요');return;}
-  var six=S.sx!=null?S.sx:i,party=formation(),sc=(1+six*.45)*(H?2.2:1),sa=(1+six*.28)*(H?1.6:1),units=[];
+  var six=S.sx!=null?S.sx:i,party=formation(),sc=(1+six*.45)*(H?2.2:1)*(S.hx||1),sa=(1+six*.28)*(H?1.6:1)*(S.ax||1),units=[];
   var FP=[[440,650],[410,890],[330,770],[260,970],[520,760],[170,840]],RP=[[200,650],[190,890],[110,770],[120,990],[60,700],[40,910]],fi=0,ri=0,ep=[[1520,620],[1660,770],[1440,830],[1600,940],[1760,650],[1740,900]];
   party.forEach(function(c,k){var s=stat(c),rr=isRear(c),pos=rr?RP[ri++]:FP[fi++];units.push({side:'p',at:c.at,df:c.df,c:c,n:c.forms?c.forms[0].n:c.name,max:s.hp,hp:s.hp,atk:Math.round(s.atk*(c.pos==='후방'?.75:1)),cd:1000,t:350+k*160,x:pos[0],y:pos[1],alive:true,exCost:s.cost,rear:rr,rage:0,rageT:0,fi:0,gd:0,scd:c.skills?skillsOf(c).map(function(q){return q.c0;}):null});});
   var pmul=S.ev===9?1:1+.2*Math.max(0,party.length-4);
-  S.en.forEach(function(k,j){var E=ETYPE[k],hp=Math.round(E.hp*sc*pmul);units.push({side:'e',at:E.at,df:E.df,k:k,n:E.n,max:hp,hp:hp,atk:Math.round(E.atk*sa),cd:E.cd,t:600+j*220,x:ep[j][0],y:ep[j][1],alive:true});});
+  S.en.forEach(function(k,j){var E=ETYPE[k],hp=Math.round(E.hp*sc*pmul);units.push({side:'e',at:E.at,df:E.df,k:k,n:(S.hx&&!E.boss?'정예 ':'')+E.n,max:hp,hp:hp,atk:Math.round(E.atk*sa),cd:E.cd,t:600+j*220,x:ep[j][0],y:ep[j][1],alive:true,elite:S.hx?1:0});});
   B={si:i,units:units,party:party,time:60000,cost:0,auto:!!(SET.autoB&&save.tut>=TUT.length),speed:Math.min(3,Math.max(1,save.spd||1)),paused:(save.tut===4),over:false,spent:cost,iv:0,hard:H,story:!!sty};
-  if(S.en.indexOf('pdongwoo')>-1||S.en.indexOf('deepboss')>-1||S.en.indexOf('skyking')>-1||S.en.indexOf('shadowt')>-1||S.en.indexOf('necro')>-1||S.en.indexOf('rider')>-1||S.en.indexOf('fzboss')>-1||S.en.indexOf('mopboss')>-1||S.en.indexOf('hsb')>-1||S.en.indexOf('zero')>-1)B.time=90000;
+  if(S.en.some(function(k){return ETYPE[k]&&ETYPE[k].mx;})||S.en.indexOf('pdongwoo')>-1||S.en.indexOf('deepboss')>-1||S.en.indexOf('skyking')>-1||S.en.indexOf('shadowt')>-1||S.en.indexOf('necro')>-1||S.en.indexOf('rider')>-1||S.en.indexOf('fzboss')>-1||S.en.indexOf('mopboss')>-1||S.en.indexOf('hsb')>-1||S.en.indexOf('zero')>-1)B.time=90000;
   $('bt-bg').style.filter=$('bt-gl').style.filter=S.ev?'sepia(.55) saturate(1.6) hue-rotate(-28deg) brightness(.7)':'';
   go('battle');
   buildBattle();
@@ -3709,6 +3765,7 @@ function shot(a,t,cls){
   setTimeout(function(){if(p.parentNode)p.parentNode.removeChild(p);},260);
 }
 function dealDmg(a,t,d,crit){
+  if(a&&a.side==='e'&&a.alive&&ETYPE[a.k]&&ETYPE[a.k].mx&&ETYPE[a.k].mx.drain&&t&&t.side==='p')a.hp=Math.min(a.max,a.hp+Math.round(d*ETYPE[a.k].mx.drain));
   if(a&&a.ycard&&a.side==='p')d=Math.round(d*.5);
   if(t&&t.inv>0&&a!==t){floatNum(t,'무적','');return;}
   if(t&&t.c&&t.c.hsb&&!t.svd&&t.alive&&t.hp-d<t.max*.3&&t.hp>0){t.svd=1;t.inv=4000;floatNum(t,'의문의 생존자!','rage');fx('aura',t,'#7a8aa8');if(t.hp-d<=0){return;}}
@@ -3892,7 +3949,7 @@ function useMs0(k,j){
   if(u.c.id===24){
     fxFlash('#ff3b3b');fx('ring',u,'#ff3b3b');
     var tk=aimOr(u,f.slice().sort(function(a,b){return b.hp-a.hp;})[0]);
-    if(tk){shot(u,tk);floatNum(u,'보인다…','rage');setTimeout(function(){if(!B||B.over||!tk.alive)return;fx('ring',tk,'#ff3b3b');fx('slash',tk,'#ffffff');fx('burst',tk,'#ff3b3b');var isB=!!(tk.k&&(tk.k==='boss'||(ETYPE[tk.k]&&ETYPE[tk.k].boss)||BOSS[tk.k]));if(isB){floatNum(tk,'급소 명중!','rage');dealDmg(u,tk,Math.round((B.mode==='raid'||tk.k==='pdongwoo')?Math.min(tk.max*.12,u.atk*12):tk.max*.12),true);}else{floatNum(tk,'즉사!','rage');dealDmg(null,tk,Math.round(tk.hp*10+999),true);}},260);}
+    if(tk){shot(u,tk);floatNum(u,'보인다…','rage');setTimeout(function(){if(!B||B.over||!tk.alive)return;fx('ring',tk,'#ff3b3b');fx('slash',tk,'#ffffff');fx('burst',tk,'#ff3b3b');var isB=!!(tk.elite||tk.k&&(tk.k==='boss'||(ETYPE[tk.k]&&ETYPE[tk.k].boss)||BOSS[tk.k]));if(isB){floatNum(tk,'급소 명중!','rage');dealDmg(u,tk,Math.round((B.mode==='raid'||tk.elite||tk.k==='pdongwoo'||(ETYPE[tk.k]&&ETYPE[tk.k].mx))?Math.min(tk.max*.12,u.atk*12):tk.max*.12),true);}else{floatNum(tk,'즉사!','rage');dealDmg(null,tk,Math.round(tk.hp*10+999),true);}},260);}
     btHud();return true;
   }
   if(u.c.id===29){
@@ -3908,7 +3965,7 @@ function useMs0(k,j){
     btHud();return true;
   }
   if(u.c.id===27){
-    var hbig=function(x){return !!(x.k&&(x.k==='boss'||(ETYPE[x.k]&&ETYPE[x.k].boss)||BOSS[x.k]));};
+    var hbig=function(x){return !!(x.elite||x.k&&(x.k==='boss'||(ETYPE[x.k]&&ETYPE[x.k].boss)||BOSS[x.k]));};
     if(j===0){
       fxFlash('#c8d2e8');fx('ring',u,'#c8d2e8');var ht=aimOr(u,f.slice().sort(function(a,b){return b.hp-a.hp;})[0]);
       if(ht){shot(u,ht);floatNum(u,'정밀 저격.','rage');setTimeout(function(){if(!B||B.over||!ht.alive)return;fx('slash',ht,'#ffffff');fx('burst',ht,'#c8d2e8');
@@ -3990,6 +4047,17 @@ function btTick(){
   B.units.forEach(function(hb){if(hb.k!=='hsb'||!hb.alive||B.over)return;hb.sn=(hb.sn==null?10000:hb.sn)-dt;if(hb.sn<=0){hb.sn=hb.ph2?6000:10000;hsbSnipe(hb);}});
   B.units.forEach(function(mb){if(mb.k!=='fzboss'||!mb.alive||B.over)return;mb.mc=(mb.mc==null?12000:mb.mc)-dt;if(mb.mc<=0){mb.mc=mb.ph2?8000:12000;malaBomb(mb);}if(mb.ph2&&!mb.refill){mb.refill=1;var hh=Math.round(mb.max*.15);mb.hp=Math.min(mb.max,mb.hp+hh);floatNum(mb,'+'+fmt(hh),'heal');}});
   B.units.forEach(function(pu){if(!PVPC[pu.k]||!pu.alive||B.over||pu.side!=='e')return;pu.xc=(pu.xc==null?6000+Math.random()*5000:pu.xc)-dt;if(pu.xc<=0){pu.xc=9000+Math.random()*3000;var tg=B.units.filter(function(x){return x.side==='p'&&x.alive;});if(!tg.length)return;var tt=tg[Math.floor(Math.random()*tg.length)];floatNum(pu,(pu.exn||'EX')+'!','rage');fx('burst',tt,'#ff5a6e');shot(pu,tt);dealDmg(pu,tt,Math.round(pu.atk*2.6),true);}});
+  B.units.forEach(function(bx){var E=ETYPE[bx.k],M=E&&E.mx;if(!M||!bx.alive||B.over||bx.side!=='e')return;
+    var pls=B.units.filter(function(x){return x.side==='p'&&x.alive;});if(!pls.length)return;bx.mt=bx.mt||{};
+    function due(key,ms,first){bx.mt[key]=(bx.mt[key]==null?(first||ms*.6):bx.mt[key])-dt;if(bx.mt[key]<=0){bx.mt[key]=ms*(bx.ph2?.75:1);return true;}return false;}
+    if(M.enr&&!bx.ph2&&bx.hp<bx.max*.5){bx.ph2=1;bx.atk=Math.round(bx.atk*1.3);floatNum(bx,BOSS[bx.k]?BOSS[bx.k].rage:'분노!','rage');fxFlash(E.c);}
+    if(M.shield){bx.sh=bx.sh||0;if(bx.sh<M.shield.length&&bx.hp<bx.max*M.shield[bx.sh]){bx.sh++;bx.inv=3000;floatNum(bx,'무적 방어막!','rage');fx('aura',bx,'#ffffff');}}
+    if(M.aoe&&due('aoe',M.aoe[0])){floatNum(bx,M.aoe[2],'rage');fxFlash(E.c);pls.forEach(function(t,n){setTimeout(function(){if(!B||B.over||!t.alive)return;fx('burst',t,E.c);dealDmg(bx,t,Math.round(bx.atk*M.aoe[1]),true);},90*n);});}
+    if(M.stun&&due('stun',M.stun[0])){floatNum(bx,M.stun[2],'rage');fxFlash('#bfe8ff');pls.forEach(function(t){t.t=Math.max(t.t,0)+M.stun[1];fx('ring',t,'#bfe8ff');});}
+    if(M.chain&&due('chain',M.chain[0])){floatNum(bx,M.chain[3],'rage');for(var ci=0;ci<M.chain[1];ci++)(function(ci){setTimeout(function(){if(!B||B.over||!bx.alive)return;var al=B.units.filter(function(x){return x.side==='p'&&x.alive;});if(!al.length)return;var t=al[Math.floor(Math.random()*al.length)];shot(bx,t);fx('slash',t,E.c);dealDmg(bx,t,Math.round(bx.atk*M.chain[2]),true);},160*ci);})(ci);}
+    if(M.heal&&due('heal',M.heal[0])){var hv=Math.round(bx.max*M.heal[1]);bx.hp=Math.min(bx.max,bx.hp+hv);floatNum(bx,M.heal[2]+' +'+fmt(hv),'heal');fx('aura',bx,'#7fe0a0');}
+    if(M.mark&&due('mark',M.mark[0])){var mt=pls.slice().sort(function(a,b){return b.atk-a.atk;})[0];floatNum(bx,M.mark[2],'rage');shot(bx,mt);setTimeout(function(){if(!B||B.over||!mt.alive)return;fx('ring',mt,'#ff4f8b');fx('burst',mt,E.c);dealDmg(bx,mt,Math.round(bx.atk*M.mark[1]),true);},400);}
+  });
   B.units.forEach(function(pd){if(pd.k!=='pdongwoo'||!pd.alive||B.over)return;
     var pls=B.units.filter(function(x){return x.side==='p'&&x.alive;});if(!pls.length)return;
     if(!pd.ph2&&pd.hp<pd.max*.5){pd.ph2=1;pd.hp=Math.min(pd.max,pd.hp+Math.round(pd.max*.15));pd.atk=Math.round(pd.atk*1.3);floatNum(pd,'추가시간!! 체력 회복 +15%','rage');fxFlash('#ffd23a');}
