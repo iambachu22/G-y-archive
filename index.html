@@ -1541,7 +1541,7 @@ body.calm #brkfx .bk-burst,body.calm #brkfx .bk-tri{display:none}
     </svg>
     <div class="sub">학원 수집형 RPG</div>
     <div id="protoTag">PROTOTYPE</div>
-    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.59.2</span><br>Region : kr</div>
+    <div id="ver">UID : 10 000 001<br>Ver : <span id="verNum">1.60.0</span><br>Region : kr</div>
     <button class="sbtn nobtn" id="btnNotice" style="top:858px"><span>공지</span></button>
     <button class="sbtn nobtn" id="btnMenu" style="top:930px;padding:12px 30px"><span>MENU</span></button>
     <div id="tap"><b>TAP TO START</b></div>
@@ -1896,7 +1896,7 @@ var TRIAL=null;
 function slv(c){if(TRIAL&&TRIAL.id===c.id&&save.owned.indexOf(c.id)<0)return TRIAL_LV;return save.slv[c.id]||1;}
 var TRIAL_LV=50;
 function apMax(){return 20+(save.lv-1)*2;}
-var MAXLV=70;function need(l){return 100+(l-1)*60;}
+var MAXLV=80;function need(l){return 100+(l-1)*60;}
 function capLv(){if(!save)return;if(save.lv>MAXLV){save.lv=MAXLV;}if(save.lv>=MAXLV)save.exp=0;var m=save.slv||{};for(var k in m)if(m[k]>MAXLV){m[k]=MAXLV;if(save.sxp)save.sxp[k]=0;}}
 function sNeed(l){return 60+l*20;}
 function stat(c){
@@ -2295,7 +2295,7 @@ function noticeModal(){openModal('공지',liveListHTML()+'<p><b>G@Y Archive 프�
 /* ================= ONLINE (계정 · 클라우드 저장) ================= */
 var NET={base:'',token:'',id:'',busy:false,t:0,last:0};
 /* ===== 게임 버전 / 업데이트 알림 ===== */
-var GAME_VER='1.59.2',UPD=null;
+var GAME_VER='1.60.0',UPD=null;
 function cmpVer(a,b){a=String(a||'0').split('.').map(Number);b=String(b||'0').split('.').map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1;}return 0;}
 function updBase(){var b=NET.base||window.GAY_SERVER||'';return b?b.replace(/\/+$/,''):'';}
 function updCheck(){
@@ -6929,7 +6929,7 @@ var TITLES=[
  ['new','신입 선생님','처음 학원에 온 선생님',function(){return true;}],
  ['lv20','든든한 선생님','선생님 레벨 20 달성',function(){return save.lv>=20;}],
  ['lv50','베테랑 선생님','선생님 레벨 50 달성',function(){return save.lv>=50;}],
- ['lv80','전설의 선생님','선생님 최대 레벨(70) 달성',function(){return save.lv>=70;}],
+ ['lv80','전설의 선생님','선생님 최대 레벨('+MAXLV+') 달성',function(){return save.lv>=MAXLV;}],
  ['col10','학생 수집가','학생 10명 보유',function(){return save.owned.length>=10;}],
  ['col20','학원의 인기인','학생 20명 보유',function(){return save.owned.length>=20;}],
  ['story','이야기꾼','본편 스토리 30화 감상',function(){return Object.keys(save.story||{}).length>=30;}],
