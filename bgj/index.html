@@ -607,12 +607,12 @@ const BASE=[
 const CH={};
 for(const [id,name,el,r,role,lk] of BASE)CH[id]={name,el,r,lk,...kitOf(role,r)};
 Object.assign(CH,{
- jrhj:{name:'줄넘기 우승 현준',el:'게',r:3,role:'디버퍼',pu:1,atk:140,hp:1150,en:45,mx:120,ul:100,lk:{img:'jrhj'},
-  pas:{n:'전교 줄넘기 챔피언',nofu:1,d:'금메달을 보면 왠지 엄청 강해진 기분이 든다 (기분만)'},
-  n:{n:'줄 휘두르기',fx:[{t:'dmg',m:1}]},
-  s:[{n:'전설의 이단 뛰기',c:25,d:'눈에 보이지 않는 속도로 줄을 돌려 적을 연타한다',fx:[{t:'dmg',m:.35,h:6},{t:'debuff',s:'atk',v:.15,d:2,tg:'one'}]},
-     {n:'쌩쌩이 100회',c:40,d:'우승을 차지한 필살 쌩쌩이로 모든 적을 휘감는다',fx:[{t:'dmg',m:.1,h:10,tg:'all'},{t:'debuff',s:'def',v:.15,d:2,tg:'all'}]}],
-  u:{n:'금메달 세리머니',d:'눈부신 금메달을 들어 올려 모든 적의 기를 꺾는다',fx:[{t:'dmg',m:1.5,tg:'all'},{t:'debuff',s:'def',v:.2,d:2,tg:'all'},{t:'stun',c:.3}]}},
+ jrhj:{name:'줄넘기 우승 현준',el:'게',r:3,role:'디버퍼',pu:1,atk:240,hp:1500,en:60,mx:130,ul:95,lk:{img:'jrhj'},
+  pas:{n:'전교 줄넘기 챔피언',d:'아군이 스킬을 쓸 때마다 50% 확률로 줄넘기 추가타 (공격력 300%)'},
+  n:{n:'줄 휘두르기',fx:[{t:'dmg',m:1.4},{t:'debuff',s:'def',v:.1,d:2,tg:'one'}]},
+  s:[{n:'전설의 이단 뛰기',c:25,d:'눈에 보이지 않는 속도로 줄을 돌려 적을 연타한다',fx:[{t:'dmg',m:.9,h:6},{t:'debuff',s:'atk',v:.5,d:2,tg:'one'},{t:'stun',c:1,sure:1}]},
+     {n:'쌩쌩이 100회',c:40,d:'우승을 차지한 필살 쌩쌩이로 모든 적을 휘감는다',fx:[{t:'dmg',m:.45,h:10,tg:'all'},{t:'debuff',s:'def',v:.45,d:3,tg:'all'},{t:'dot',m:1.5,d:3,tg:'all'}]}],
+  u:{n:'금메달 세리머니',d:'눈부신 금메달을 들어 올려 모든 적의 기를 꺾는다',fx:[{t:'debuff',s:'def',v:.35,d:3,tg:'all'},{t:'debuff',s:'atk',v:.4,d:2,tg:'all'},{t:'dmg',m:4.5,tg:'all'},{t:'stun',c:1,sure:1,tg:'all'}]}},
  gseungbin:{name:'거대한 승빈',el:'중',r:3,role:'유틸러',pu:1,atk:185,hp:1700,en:55,mx:130,ul:105,lk:{img:'gseungbin'},
   pas:{n:'거인의 어깨',nofu:1,ugr:1,d:'아군이 궁극기를 쓰면 그 아군의 궁 게이지를 40% 즉시 되돌려준다'},
   n:{n:'꾹 누르기',fx:[{t:'dmg',m:1.5}]},
@@ -944,7 +944,7 @@ function showLobby(){where='lobby';music('lobby');applyMute();clearInterval(banT
  const drawBan=()=>{const b=BANS[banI%BANS.length];const el=$('#ban');if(!el)return;el.style.background=b.bg;el.innerHTML=`<h4>${b.t}</h4><p>${b.p}</p><div class="pv">${b.ch?avatar(CH[b.ch].lk,CH[b.ch].el,1):avatar(EN.raid.lk,'게',1)}</div>`;el.onclick=b.go;$('#dots').innerHTML=BANS.map((_,i)=>`<i class="${i===banI%BANS.length?'on':''}"></i>`).join('')};
  drawBan();banT=setInterval(()=>{if(where!=='lobby'){clearInterval(banT);return}banI++;drawBan()},4000)}
 /* ===== 로비 캐릭터 ===== */
-const LINES={jrhj:['이 금메달 보여? 줄넘기 우승이야.','쌩쌩이 100회, 숨도 안 쉬고 해.','나 엄청 강해. …아마도.','줄만 있으면 누구든 이길 수 있어.'],gseungbin:['내 어깨에 올라타. 더 멀리 보여줄게.','쿵… 아, 미안. 방금 바닥 밟았어.','원준아, 궁 또 써. 내가 채워줄게.','크니까 좋은 점? 다 같이 태울 수 있지.'],suheon:['콜록… 링거 좀 갈아줄래?','아파도 싸울 땐 싸워야지.','건드리지 마. 진짜 아프니까.','퇴원? 아직 멀었어.'],woochan:['오늘도 돈 주울 것 같은 느낌.','만원이면 떡볶이가 몇 개야…','줍줍! 이건 내 거야.','운도 실력이다.'],buzzhj:['머리 깎으니까 시원하다.','쓰러져도 괜찮아. 내가 다시 일으켜 줄게.','머리는 다시 자라. 너도 다시 일어나.','새 출발이다. 가자!'],
+const LINES={jrhj:['이 금메달 보여? 줄넘기 우승이야.','쌩쌩이 100회, 숨도 안 쉬고 해.','금메달은 그냥 받은 게 아니야.','줄만 있으면 누구든 이길 수 있어.'],gseungbin:['내 어깨에 올라타. 더 멀리 보여줄게.','쿵… 아, 미안. 방금 바닥 밟았어.','원준아, 궁 또 써. 내가 채워줄게.','크니까 좋은 점? 다 같이 태울 수 있지.'],suheon:['콜록… 링거 좀 갈아줄래?','아파도 싸울 땐 싸워야지.','건드리지 마. 진짜 아프니까.','퇴원? 아직 멀었어.'],woochan:['오늘도 돈 주울 것 같은 느낌.','만원이면 떡볶이가 몇 개야…','줍줍! 이건 내 거야.','운도 실력이다.'],buzzhj:['머리 깎으니까 시원하다.','쓰러져도 괜찮아. 내가 다시 일으켜 줄게.','머리는 다시 자라. 너도 다시 일어나.','새 출발이다. 가자!'],
  wonjun:['차렷! 자세가 그게 뭐냐.','정직하게 살아라. 그게 내 철칙이다.','기강이 해이해졌군… 훈화말씀 1시간 시작한다.','거짓말은 절대 용서 못 해.'],
  purewj:['오늘 하늘 진짜 맑다~','다들 밥은 먹었어? 같이 힘내자!','나쁜 기운은 내가 다 씻어줄게!','응? 나 불렀어?'],
  seungwoo:['…뭘 봐.','어딜 감히 넘보는 것이냐.','내 눈빛을 견딜 수 있겠나?','…시끄럽다.'],
@@ -1378,7 +1378,7 @@ function hallRun(res){return new Promise(done=>{const n=res.length;let skip=fals
 })}
 function hallSfx(r){if(!AU.ctx)return;const t=AU.ctx.currentTime,g=AU.g.battle;const base={1:72,2:76,3:79}[r];note(mf(base),t,.15,'triangle',g,.22);if(r>1)note(mf(base+7),t+.07,.2,'triangle',g,.22);if(r===3)note(mf(base+12),t+.14,.35,'square',g,.25)}
 /* ===== ★5 등장 연출 ===== */
-const REV={jrhj:['…이 금메달이 보이나? 전교 줄넘기 챔피언이다.','화려한 금메달을 든 디버퍼 (성능은 메달만큼은 아님)'],gseungbin:['…위를 봐. 아니, 더 위. 그래, 나야.','동료를 어깨에 태워 끝없이 궁을 돌리는 거인 유틸러'],suheon:['…콜록. 나 아직 퇴원 안 했거든? 건드리면 큰일 나.','아플수록 강해지는 파괴적 탱커'],woochan:['…어? 만원 주웠다. 오늘 운 좋네.','주운 돈만큼 패는 압도적 깡딜러'],buzzhj:['…머리 깎았다. 이제 아무도 안 쓰러지게 해줄게.','쓰러진 동료도 다시 일으키는 압도적 유틸러'],purewj:['…응? 나 불렀어? 다 같이 힘내자!','때 묻지 않은 무한 지원 유틸러'],hyunjun:['…발이 땅에 안 닿네. 같이 날아볼래?','딜까지 넣는 하늘의 미친 서포터'],seungbin:['Yo… 비트 깔아. 다 내 뒤로 숨어.','절대 쓰러지지 않는 힙합 탱커'],wonjun:['차렷! …너희, 기강이 많이 해이해졌구나.','정직함으로 무장한 압도적 딜러'],seungwoo:['…어딜 감히 넘보는 것이냐.','눈빛 하나로 전장을 얼려버리는 디버퍼'],
+const REV={jrhj:['…이 금메달이 보이나? 전교 줄넘기 챔피언이다.','금메달의 위엄으로 적을 무너뜨리는 압도적 디버퍼'],gseungbin:['…위를 봐. 아니, 더 위. 그래, 나야.','동료를 어깨에 태워 끝없이 궁을 돌리는 거인 유틸러'],suheon:['…콜록. 나 아직 퇴원 안 했거든? 건드리면 큰일 나.','아플수록 강해지는 파괴적 탱커'],woochan:['…어? 만원 주웠다. 오늘 운 좋네.','주운 돈만큼 패는 압도적 깡딜러'],buzzhj:['…머리 깎았다. 이제 아무도 안 쓰러지게 해줄게.','쓰러진 동료도 다시 일으키는 압도적 유틸러'],purewj:['…응? 나 불렀어? 다 같이 힘내자!','때 묻지 않은 무한 지원 유틸러'],hyunjun:['…발이 땅에 안 닿네. 같이 날아볼래?','딜까지 넣는 하늘의 미친 서포터'],seungbin:['Yo… 비트 깔아. 다 내 뒤로 숨어.','절대 쓰러지지 않는 힙합 탱커'],wonjun:['차렷! …너희, 기강이 많이 해이해졌구나.','정직함으로 무장한 압도적 딜러'],seungwoo:['…어딜 감히 넘보는 것이냐.','눈빛 하나로 전장을 얼려버리는 디버퍼'],
  inam:['서울에서 전학 왔는데… 여기 분위기 왜 이래?','서울에서 온 냉정한 전학생 딜러'],namgung:['태양은 언제나 정오에 가장 뜨겁지!','한낮의 태양처럼 타오르는 딜러'],igeme:['이게… 뭐람? 설마 내가 뽑힌 거야?','어이없지만 누구보다 든든한 서포터']};
 function revSfx(k){if(!AU.ctx)return;const t=AU.ctx.currentTime,g=AU.g.battle;if(k==='spin'){for(let i=0;i<14;i++)note(mf(60+i*2),t+i*i*.009,.08,'square',g,.12)}else if(k==='boom'){note(60,t,.5,'sawtooth',g,.4);note(45,t,.6,'square',g,.35);[72,76,79,84,88].forEach((m,i)=>note(mf(m),t+.25+i*.08,.35,'triangle',g,.25))}}
 function ssrReveal(id,isNew){return new Promise(done=>{const c=CH[id],[q,tg]=REV[id]||['…드디어 만났네.','부산게이중의 숨은 실력자'];const photo=!!c.lk.img;const silH=photo?avatar({hs:id==='seungwoo'?1:id==='seungbin'?2:0,ey:0,ac:id==='hyunjun'?'cap':id==='woochan'?'glasses mask':'glasses',ut:id==='seungwoo'?1:0,fw:22},c.el,1):avatar(c.lk,c.el,1);
