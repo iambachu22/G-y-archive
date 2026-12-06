@@ -772,7 +772,7 @@ const maxSta=()=>120+S.lv*2;
 const expNeed=()=>S.lv*120;
 function tickSta(){if(S.dev){devFill();return}const m=maxSta();if(S.sta>=m){S.staT=now();return}const n=Math.floor((now()-S.staT)/240000);if(n>0){S.sta=Math.min(m,S.sta+n);S.staT+=n*240000}}
 function addExp(x){S.exp+=x;let up=0;while(S.exp>=expNeed()){S.exp-=expNeed();S.lv++;up++;S.sta+=20}if(up)toast(`계정 레벨 업! Lv.${S.lv} (피로도 +${20*up})`)}
-function give(r){const out=[];if(r.gem){S.gem+=r.gem;out.push('보석 '+fmt(r.gem))}if(r.honey){S.honey+=r.honey;out.push('벌꿀 '+fmt(r.honey))}if(r.tk){S.tk+=r.tk;out.push('게이티켓 '+r.tk)}if(r.ptk){S.ptk+=r.ptk;out.push('픽업티켓 '+r.ptk)}if(r.sta){S.sta+=r.sta;out.push('피로도 '+r.sta)}save();return out.join(', ')}
+function give(r){const out=[];if(r.gem){S.gem+=r.gem;out.push('보석 '+fmt(r.gem))}if(r.honey){S.honey+=r.honey;out.push('벌꿀 '+fmt(r.honey))}if(r.tk){S.tk+=r.tk;out.push('게이티켓 '+r.tk)}if(r.ptk){S.ptk+=r.ptk;out.push('픽업티켓 '+r.ptk)}if(r.awk){S.awkSt=(S.awkSt||0)+r.awk;out.push('각성석 '+r.awk)}if(r.sta){S.sta+=r.sta;out.push('피로도 '+r.sta)}save();return out.join(', ')}
 const rwTxt=r=>[r.gem&&'💎'+fmt(r.gem),r.honey&&'🍯'+fmt(r.honey),r.tk&&'🎫'+r.tk,r.ptk&&'🎟️'+r.ptk,r.sta&&'⚡'+r.sta].filter(Boolean).join(' ');
 function mail(title,body,rw){S.mail.unshift({id:S.mid++,title,body,rw:rw||null,t:now(),cl:false});save()}
 
@@ -955,14 +955,14 @@ function showLobby(){where='lobby';setTimeout(()=>{if(where==='lobby'&&!B)tutLob
  ${S.dev?'<span class="dev" style="position:absolute;left:316px;top:30px;z-index:3">DEV MODE</span>':''}<button class="lvbox" id="pf"><span class="lv lg">Lv.<b>${S.lv}</b></span><span style="flex:1"><b style="font-size:20px">${esc(S.nick)}</b><div class="bar" style="height:6px;margin-top:5px"><i style="width:${S.exp/expNeed()*100}%;background:var(--cyan)"></i></div><span style="font-size:12px;opacity:.7">${S.exp}/${expNeed()}</span></span></button>
  <div class="res"><button class="rc" id="lsta"><span class="ic">⚡</span><span id="sta">${staT()}</span><span class="pl">+</span></button><div class="rc"><span class="ic">🍯</span><span>${honT()}</span></div><div class="rc"><span class="ic">💎</span><span>${gemT()}</span><span class="pl">+</span></div><button class="ibtn" id="lmail" aria-label="우편함">✉️${mailN?'<i class="dot"></i>':''}</button><button class="ibtn" id="gear" aria-label="설정">${ICO.gear}</button></div>
  <div class="lic"><button class="li" id="lnot"><span class="c">${ICO.notice}</span>공지</button><button class="li" id="latt"><span class="c">${ICO.att}</span>출석부${attN?'<i class="dot"></i>':''}</button>${S.beg.day<3?`<button class="li" id="lbeg"><span class="c">${ICO.beg}</span>초보자${begN?'<i class="dot"></i>':''}</button>`:''}
- <button class="li" id="lml"><span class="c">${ICO.mail}</span>우편함${mailN?`<span class="cnt">${mailN}</span>`:''}</button><button class="li" id="lpr"><span class="c">${ICO.prof}</span>프로필</button><button class="li" id="llob"><span class="c">${ICO.team}</span>로비 꾸미기</button>${isOwner?`<button class="li" id="lmsg"><span class="c">${ICO.msg}</span>메세지함${inbox.length?`<span class="cnt">${inbox.reduce((a,b)=>a+(b.msgs||[]).length,0)}</span>`:''}</button>`:''}</div>
+ <button class="li" id="lml"><span class="c">${ICO.mail}</span>우편함${mailN?`<span class="cnt">${mailN}</span>`:''}</button><button class="li" id="lpass"><span class="c" style="font-size:26px">🎫</span>패스${passCan()?'<i class="dot"></i>':''}</button><button class="li" id="lpr"><span class="c">${ICO.prof}</span>프로필</button><button class="li" id="llob"><span class="c">${ICO.team}</span>로비 꾸미기</button>${isOwner?`<button class="li" id="lmsg"><span class="c">${ICO.msg}</span>메세지함${inbox.length?`<span class="cnt">${inbox.reduce((a,b)=>a+(b.msgs||[]).length,0)}</span>`:''}</button>`:''}</div>
  <button class="banr" id="ban"></button><div class="dots" id="dots"></div>
  <div class="side"><button class="pill" style="background:var(--gold)" id="sp1">토벌전 오픈!</button><button class="pill" style="background:var(--pink);color:#fff" id="sp2">픽업 모집 진행중</button></div>
  <div class="npl"><div class="p">${avatar(CH[lc].lk,CH[lc].el)}</div><div><div class="stars">${'★'.repeat(CH[lc].r+2)}</div><b style="font-size:24px">${esc(nm(lc))}</b><div style="font-size:13px;opacity:.8">부산게이중 · ${CH[lc].role} · Lv.${S.owned[lc].lv}</div></div></div>
  <div class="nav"><div class="navb"></div><div class="nv">${[['char','캐릭터',showChars],['team','편성',showTeam],['gacha','모집',()=>showGacha('pu')],['raid','토벌전',showRaid],['honey','벌꿀 수확',showHoney],['inf','무한 모드',showInf],['att','출석',()=>showAtt(false)]].map(([k,t],i)=>`<button class="ni" data-n="${i}"><span class="c">${ICO[k]}</span>${t}${k==='inf'&&!S.infOpen&&!S.dev?' 🔒':''}</button>`).join('')}</div>
  <button class="go lg" id="go">출격<small>STORY</small></button></div></div>`;
  const NV=[showChars,showTeam,()=>showGacha('pu'),showRaid,showHoney,showInf,()=>showAtt(false)];document.querySelectorAll('.ni').forEach(b=>b.onclick=()=>NV[+b.dataset.n]());
- $('#pf').onclick=showProfile;$('#lsta').onclick=showStaShop;$('#lpr').onclick=showProfile;$('#gear').onclick=showSettings;$('#lmail').onclick=showMail;$('#lml').onclick=showMail;$('#lnot').onclick=showNotice;$('#latt').onclick=()=>showAtt(false);
+ $('#pf').onclick=showProfile;$('#lsta').onclick=showStaShop;$('#lpr').onclick=showProfile;$('#lpass').onclick=showPass;$('#gear').onclick=showSettings;$('#lmail').onclick=showMail;$('#lml').onclick=showMail;$('#lnot').onclick=showNotice;$('#latt').onclick=()=>showAtt(false);
  if($('#lbeg'))$('#lbeg').onclick=()=>showAtt(true);if($('#lmsg'))$('#lmsg').onclick=showInbox;$('#go').onclick=()=>{if(!S.tutDone)showTut();else showStory()};$('#sp1').onclick=showRaid;$('#sp2').onclick=()=>showGacha('pu');
  const LC=lobbyList();const say=i=>{const id=LC[i],el=document.querySelector(`.lch[data-i="${i}"]`),b=$('#lbub');if(!el||!b)return;b.textContent=`${nm(id)}: ${pick(LINES[id]||lines)}`;const x=parseFloat(el.dataset.x),w=parseFloat(el.dataset.w);let L=x+w*.22,T=720-LBOT-w-20;b.classList.remove('flip');if(L+300>1260){L=x-w*.22-300;b.classList.add('flip')}b.style.left=L+'px';b.style.top=Math.max(90,T)+'px'};
  document.querySelectorAll('.lch').forEach(el=>el.onclick=()=>say(+el.dataset.i));say(Math.floor(Math.random()*LC.length));
@@ -1392,6 +1392,29 @@ function tutAct(u){if(!B||B.cfg.mode!=='tut'||B.auto||!u||$('#coach'))return;con
  if(n===2){const r=u.c&&u.c.role;if((r==='디버퍼'||r==='서포터')&&!B.tip[r]&&(canUse(u,'s0')||canUse(u,'s1'))){B.tip[r]=1;coach([{sel:'#sks',t:r==='디버퍼'?`<b>${esc(u.name)}</b>는 <b>디버퍼</b>야! 스킬로 적에게 디버프를 걸어 봐. 걸린 적 위에 <b>공↓ 방↓</b>가 표시돼.`:`<b>${esc(u.name)}</b>는 <b>서포터</b>야! 스킬로 아군을 회복하거나 공격력을 올려 줘. 버프는 <b>공↑</b>로 표시돼.`,click:1}])}return}
  if(n===3&&!B.tip.u&&canUse(u,'u')){B.tip.u=1;coach([{sel:'.skc[data-k="u"]',t:'궁극기 게이지가 꽉 찼어! <b>궁극기 카드</b>를 눌러 필살기를 써 봐!',click:1}])}}
 function tutFinish(){showLobby();setTimeout(()=>coach([{t:'🎉 튜토리얼 끝! 초보자 스테이지는 이제 사라졌어.'},{sel:'#go',t:'이제 <b>출격</b>에서 진짜 스토리 1-1부터 시작하자. 스토리 <b>1-7</b> 보스를 잡으면 <b>무한 모드</b>가 열려!'},{t:'피로도로 스테이지를 하고, 벌꿀로 레벨업, 보석으로 모집! 부모님의 원수를 찾아 복수를 시작하자!'}]),600)}
+
+/* ===== 레벨 패스 (계정 레벨 1~30 보상) ===== */
+const PASS_MAX=30;
+const passLv=()=>Math.min(PASS_MAX,S.lv);
+function passRw(l){if(l===30)return{ptk:5,gem:3000,awk:1};
+ if(l%10===0)return{ptk:l/10*2,gem:1000};
+ if(l%5===0)return{ptk:1,gem:300};
+ if(l%3===0)return{honey:30000};
+ return l%2?{gem:150}:{sta:30}}
+const rwChip=r=>Object.entries(r).map(([k,v])=>`<span style="white-space:nowrap">${{gem:'💎',honey:'🍯',sta:'⚡',ptk:'🎟️',tk:'🎫',awk:'💠'}[k]}${fmt(v)}</span>`).join(' ');
+const passGot=()=>{S.lpass=S.lpass||{c:[]};return S.lpass.c};
+const passCan=()=>{const c=passGot();for(let l=1;l<=passLv();l++)if(!c.includes(l))return true;return false};
+function showPass(){const c=passGot(),L=passLv();
+ const rows=Array.from({length:PASS_MAX},(_,i)=>i+1).map(l=>{const ok=l<=L,got=c.includes(l),big=l%10===0;
+  return `<div style="display:grid;grid-template-columns:80px 1fr 90px;gap:12px;align-items:center;padding:9px 14px;border-radius:12px;margin:5px 0;background:${got?'#eefaf1':ok?(big?'#fff4d6':'#f3f7ff'):'#f5f6f9'};opacity:${ok||got?1:.6};border:2px solid ${big?'#ffcf5a':'transparent'}">
+  <div class="lg" style="font-size:22px;color:${ok?'#3f8cff':'#9aa6ba'}">Lv.${l}</div><span style="font-weight:800;font-size:17px">${rwChip(passRw(l))}</span>
+  ${got?'<span style="color:#2fa95a;font-weight:900;text-align:center">✔ 받음</span>':`<button class="bb ${ok?'bp':'bw'}" data-pc="${l}" ${ok?'':'disabled'} style="padding:6px 12px;font-size:14px">${ok?'받기':'🔒'}</button>`}</div>`}).join('');
+ modal('🎫 레벨 패스',`<div class="row" style="gap:16px;align-items:center;margin-bottom:10px"><div class="lg" style="font-size:40px;color:#3f8cff">Lv.${S.lv}</div><div style="flex:1"><div class="bar" style="height:14px"><i style="width:${S.lv>=PASS_MAX?100:S.exp/expNeed()*100}%;background:linear-gradient(90deg,#3f8cff,#a46cff)"></i></div><div class="mut" style="font-size:13px;margin-top:4px">계정 레벨이 오를 때마다 보상을 받아요 (Lv.1~30) · 스테이지를 깨면 계정 경험치가 올라요${S.lv<PASS_MAX?` · 다음 레벨까지 ${fmt(expNeed()-S.exp)} EXP`:' · 모든 보상 해금!'}</div></div><button class="bb bg" id="pall" ${passCan()?'':'disabled'}>모두 받기</button></div>
+  <div style="max-height:420px;overflow:auto">${rows}</div>`,null,'w');
+ const giveL=ls=>{const tot={};for(const l of ls){if(c.includes(l)||l>passLv())continue;c.push(l);const r=passRw(l);for(const x in r)tot[x]=(tot[x]||0)+r[x]}if(!Object.keys(tot).length)return;const g=give(tot);save();toast('받음: '+g);showPass()};
+ document.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>giveL([+b.dataset.pc]));
+ $('#pall').onclick=()=>giveL(Array.from({length:passLv()},(_,i)=>i+1));
+ onClose(()=>{if(where==='lobby')showLobby()})}
 
 /* ===== 무한 모드 랭킹 ===== */
 function pushRank(d,rnd,P){d=Math.round(d||0);if(d<=(S.rkB||0))return;const t=(P||[]).filter(Boolean);const top=t.reduce((a,u)=>(u.bh||0)>((a&&a.bh)||0)?u:a,null);
