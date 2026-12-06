@@ -608,11 +608,11 @@ const CH={};
 for(const [id,name,el,r,role,lk] of BASE)CH[id]={name,el,r,lk,...kitOf(role,r)};
 Object.assign(CH,{
  bksb:{name:'검은 남자 승빈',el:'중',r:3,role:'서포터',pu:1,atk:100,hp:1700,en:75,mx:80,ul:100,lk:{img:'bksb'},
-  pas:{n:'검은 그림자의 가호',nofu:1,bk:1,d:'매 라운드 시작: 체력이 가장 높은 아군 최대 체력 +4%, 체력 비율이 가장 낮은 아군 최대 체력 12% 회복'},
+  pas:{n:'검은 그림자의 가호',nofu:1,bk:1,d:'매 라운드 시작: 체력이 가장 높은 아군 최대 체력 +2%, 체력 비율이 가장 낮은 아군 최대 체력 8% 회복'},
   n:{n:'툭 치기',fx:[{t:'dmg',m:.5}]},
-  s:[{n:'검은 손길',c:30,d:'말없이 다가와 동료들의 상처를 어루만진다',fx:[{t:'healpa',p:.2},{t:'regen',p:.04,d:3}]},
-     {n:'그림자 장막',c:45,d:'검은 그림자로 동료를 감싸 더 단단하게 만든다',fx:[{t:'mhpall',p:.08},{t:'healpa',p:.1}]}],
-  u:{n:'블랙아웃',d:'세상이 까맣게 물들고, 동료들은 다시 일어선다',fx:[{t:'dmg',m:1.2,tg:'all'},{t:'healpa',p:.35},{t:'mhpall',p:.12},{t:'regen',p:.06,d:3}]}},
+  s:[{n:'검은 손길',c:30,d:'말없이 다가와 동료들의 상처를 어루만진다',fx:[{t:'healpa',p:.15},{t:'regen',p:.03,d:3}]},
+     {n:'그림자 장막',c:45,d:'검은 그림자로 동료를 감싸 더 단단하게 만든다',fx:[{t:'mhpall',p:.04},{t:'healpa',p:.1}]}],
+  u:{n:'블랙아웃',d:'세상이 까맣게 물들고, 동료들은 다시 일어선다',fx:[{t:'dmg',m:1.2,tg:'all'},{t:'healpa',p:.25},{t:'mhpall',p:.06},{t:'regen',p:.04,d:3}]}},
  jrhj:{name:'줄넘기현준',el:'게',r:3,role:'디버퍼',pu:1,atk:140,hp:1150,en:45,mx:120,ul:100,lk:{img:'jrhj'},
   pas:{n:'전교 줄넘기 챔피언',nofu:1,d:'금메달을 보면 왠지 엄청 강해진 기분이 든다 (기분만)'},
   n:{n:'줄 휘두르기',fx:[{t:'dmg',m:1}]},
@@ -625,11 +625,11 @@ Object.assign(CH,{
   s:[{n:'목마 태우기',c:25,d:'가장 센 동료를 어깨에 태워 하늘 높이 들어 올린다',fx:[{t:'carry',ug:.5,v:.5,d:2}]},
      {n:'거인의 그림자',c:35,d:'거대한 그림자가 적을 덮쳐 몸을 움츠리게 만든다',fx:[{t:'debuff',s:'def',v:.3,d:3,tg:'all'},{t:'xtra',m:.9,d:3},{t:'energy',v:20}]}],
   u:{n:'쿵! 쿵! 쿵!',d:'거인이 땅을 구르면 적은 무너지고 동료는 날아오른다',fx:[{t:'dmg',m:2.5,tg:'all'},{t:'debuff',s:'def',v:.25,d:2,tg:'all'},{t:'ugall',v:40},{t:'energy',v:30}]}},
- suheon:{name:'환자 수헌',el:'이',r:3,role:'탱커',pu:1,atk:110,hp:2600,en:40,mx:110,ul:100,lk:{img:'suheon'},
-  pas:{n:'중환자의 체력',d:'모든 공격이 공격력이 아니라 자신의 최대 체력에 비례해 들어간다'},
-  n:{n:'링거대 휘두르기',fx:[{t:'hpdmg',p:.08,ls:.3}]},
-  s:[{n:'응급실 직행',c:20,d:'아픈 척 쓰러지며 적을 끌어들이고 건드리면 폭주한다',fx:[{t:'taunt',d:2},{t:'shield',p:.4,tg:'self'},{t:'ctr',p:.07,d:2}]},{n:'링거 폭발',c:30,d:'링거 팩을 터뜨려 주변을 쑥대밭으로 만든다',fx:[{t:'hpdmg',p:.18,tg:'all',ls:.3}]}],
-  u:{n:'퇴원 불가',d:'몸이 아플수록 더 강해지는 기적의 회복력',fx:[{t:'mhpup',p:.4},{t:'hpdmg',p:.35},{t:'hpdmg',p:.25,tg:'all',ls:.3},{t:'taunt',d:2}]}},
+ suheon:{name:'환자 수헌',el:'이',r:3,role:'탱커',pu:1,atk:110,hp:2200,en:40,mx:110,ul:100,lk:{img:'suheon'},
+  pas:{n:'중환자의 체력',nofu:1,d:'모든 공격이 공격력이 아니라 자신의 최대 체력에 비례해 들어간다'},
+  n:{n:'링거대 휘두르기',fx:[{t:'hpdmg',p:.04,ls:.15}]},
+  s:[{n:'응급실 직행',c:20,d:'아픈 척 쓰러지며 적을 끌어들이고 건드리면 폭주한다',fx:[{t:'taunt',d:2},{t:'shield',p:.25,tg:'self'},{t:'ctr',p:.03,d:2}]},{n:'링거 폭발',c:30,d:'링거 팩을 터뜨려 주변을 쑥대밭으로 만든다',fx:[{t:'hpdmg',p:.08,tg:'all',ls:.15}]}],
+  u:{n:'퇴원 불가',d:'몸이 아플수록 더 강해지는 기적의 회복력',fx:[{t:'mhpup',p:.15},{t:'hpdmg',p:.15},{t:'hpdmg',p:.1,tg:'all',ls:.15},{t:'taunt',d:2}]}},
  woochan:{name:'돈 주운 우찬',el:'중',r:3,role:'딜러',pu:1,atk:271,hp:1000,en:40,mx:100,ul:100,lk:{img:'woochan'},
   pas:{n:'줍줍 추격',d:'팀원이 스킬(궁극기 포함)을 쓸 때마다 50% 확률로 자신의 공격력 300% 추가타'},
   n:{n:'지폐 던지기',fx:[{t:'dmg',m:1.4}]},
@@ -1075,7 +1075,7 @@ function honeyInfo(s,i){const H=HONEY[s-1],k=hKey(s,i),es=honeyEnemies(s,i),cost
 
 /* ===== 전투 ===== */
 let B=null;
-function mkAlly(id){const s=stats(id);const c=CH[id];return{id,lv:S.owned[id].lv,side:'p',name:nm(id),el:c.el,lk:c.lk,atk:s.atk,hp:s.hp,mhp:s.hp,en:s.en,mx:s.mx,ug:0,umax:s.ul,st:[],sh:0,alive:true,c}}
+function mkAlly(id){const s=stats(id);const c=CH[id];return{id,lv:S.owned[id].lv,side:'p',name:nm(id),el:c.el,lk:c.lk,atk:s.atk,hp:s.hp,mhp:s.hp,bmhp:s.hp,en:s.en,mx:s.mx,ug:0,umax:s.ul,st:[],sh:0,alive:true,c}}
 function mkEnemy(e,i){const d=EN[e.id];if(d.inf)return{id:e.id,side:'e',name:d.name,el:'무',lk:d.lk,atk:d.atk,batk:d.atk,hp:1e15,mhp:1e15,st:[],sh:0,alive:true,d,t:0,i,boss:true,inf:true};const hp=Math.round(d.hp*e.f*(e.hpx||1));return{id:e.id,side:'e',name:d.name,el:e.el||d.el,lk:d.lk,atk:Math.round(d.atk*(e.af||e.f)),hp,mhp:hp,st:[],sh:0,alive:true,d,t:0,i,boss:!!d.boss}}
 const PPOS=[[590,390],[470,500],[350,380],[230,490],[110,380]];
 function epos(n,i,boss){if(B&&(B.cfg.mode==='raid'||B.cfg.mode==='inf'))return [940,520,1.9];if(boss)return [[760,400,1],[960,500,1.55],[1160,400,1]][i];
@@ -1131,6 +1131,7 @@ const aliveE=()=>B.E.filter(e=>e.alive),aliveP=()=>B.P.filter(p=>p&&p.alive);
 const foes=u=>u.side==='p'?aliveE():aliveP(),friends=u=>u.side==='p'?aliveP():aliveE();
 const stSum=(u,k)=>u.st.filter(s=>s.k===k).reduce((a,s)=>a+s.v,0);
 const atkOf=u=>u.atk*Math.max(.2,1+stSum(u,'atk')-stSum(u,'atkd'));
+const gMhp=(t,p)=>{const cap=(t.bmhp||t.mhp)*2;const add=Math.max(0,Math.min(Math.round(t.mhp*p),Math.round(cap-t.mhp)));t.mhp+=add;t.hp+=add;return add};
 function addSt(u,s){if(s.k==='taunt'||s.k==='stun'){u.st=u.st.filter(x=>x.k!==s.k)}u.st.push(s)}
 function damage(src,tgt,raw,silent){if(!tgt.alive)return 0;let d=Math.round(raw);const dd=tgt.inf?d:Math.min(d,Math.max(0,tgt.hp+tgt.sh));if(src&&src.side==='p'&&tgt.side==='e'){src.dd=(src.dd||0)+dd;B.tot=(B.tot||0)+dd;const kn=B.curSk&&B.actor===src?B.curSk:(B.curSk||'지속 피해');src.sd=src.sd||{};src.sd[kn]=(src.sd[kn]||0)+dd;if(dd>(src.bh||0)){src.bh=dd;src.bhs=kn}}if(tgt.side==='p')tgt.tk=(tgt.tk||0)+dd;if(B.cfg.mode==='raid'&&src.side==='p'){B.dmg+=d}
  if(tgt.sh>0){const a=Math.min(tgt.sh,d);tgt.sh-=a;d-=a}tgt.hp-=d;
@@ -1160,9 +1161,9 @@ async function applyFx(u,fx,chosen){const one0=pickFoe(u,chosen);
   else if(f.t==='selfup'){const k=1+f.v;u.atk=Math.round(u.atk*k);const add=Math.round(u.mhp*f.v);u.mhp+=add;u.hp+=add;u.mx=Math.round(u.mx*k);floatTxt(u,'모든 능력치 +'+Math.round(f.v*100)+'%','#ffd166')}
   else if(f.t==='hpdmg'){for(const t of T){if(!t.alive)continue;const m=f.p*u.mhp/Math.max(1,atkOf(u));const d=hitFx(u,t,m);if(f.ls&&d>0){const h=Math.round(d*f.ls);const hh=Math.max(0,Math.min(h,u.mhp-u.hp));u.hl=(u.hl||0)+hh;u.hp=Math.min(u.mhp,u.hp+h);if(hh>0)floatTxt(u,'+'+fmt(hh),'#5df08c')}}drawUnits()}
   else if(f.t==='ctr'){addSt(u,{k:'ctr',v:Math.round(u.mhp*f.p),d:f.d});floatTxt(u,'반격 태세!','#ff9a5a')}
-  else if(f.t==='mhpall'){for(const t of friends(u)){if(!t.alive)continue;const add=Math.round(t.mhp*f.p);t.mhp+=add;t.hp+=add;floatTxt(t,'최대 체력 +'+fmt(add),'#5df08c')}sfx('heal')}
+  else if(f.t==='mhpall'){for(const t of friends(u)){if(!t.alive)continue;const add=gMhp(t,f.p);if(add)floatTxt(t,'최대 체력 +'+fmt(add),'#5df08c')}sfx('heal')}
   else if(f.t==='regen'){for(const t of friends(u)){if(!t.alive)continue;t.st=t.st.filter(x=>x.k!=='rg');addSt(t,{k:'rg',v:Math.round(t.mhp*f.p),d:f.d,src:u});floatTxt(t,'재생','#5df08c')}}
-  else if(f.t==='mhpup'){const add=Math.round(u.mhp*f.p);u.mhp+=add;u.hp+=add;floatTxt(u,'최대 체력 +'+fmt(add),'#5df08c')}
+  else if(f.t==='mhpup'){const add=gMhp(u,f.p);floatTxt(u,'최대 체력 +'+fmt(add),'#5df08c')}
   else if(f.t==='revive'){let n=0;for(const t of B.P.concat([B.sub]))if(t&&!t.alive&&u.side==='p'){t.alive=true;t.hp=Math.round(t.mhp*f.p);t.st=[];t.sh=0;if(f.en)t.en=t.mx;n++;floatTxt(t,'부활!','#ffd166')}if(n)sfx('win');else floatTxt(u,'쓰러진 동료 없음','#ccc')}
   else if(f.t==='rr'){for(const t of friends(u)){t.st=t.st.filter(x=>x.k!=='rr');addSt(t,{k:'rr',v:f.p,d:f.d})}floatTxt(u,'부활 대기!','#ffd166')}
   else if(f.t==='xtra'){const v=Math.round(atkOf(u)*f.m);for(const t of friends(u)){t.st=t.st.filter(x=>!(x.k==='xtra'&&x.src===u));addSt(t,{k:'xtra',v,d:f.d,src:u})}floatTxt(u,'추가 피해 부여!','#7fe0ff')}
@@ -1191,7 +1192,7 @@ function autoChoice(u){const has=(k,t)=>skillOf(u,k).fx.some(f=>f.t===t);const d
  const low=aliveP().some(p=>p.hp/p.mhp<.55);
  for(const k of['s0','s1']){const sk=skillOf(u,k);if(!canUse(u,k))continue;const heal=sk.fx.some(f=>f.t==='heal');if(heal&&!low)continue;if(heal&&low)return k}
  const ks=['s1','s0'].filter(k=>canUse(u,k)&&!skillOf(u,k).fx.some(f=>f.t==='heal'));if(ks.length&&Math.random()<.75)return ks[0];return 'n'}
-function fxDesc(fx){return fx.map(f=>{if(f.t==='fix')return `적 1명에게 고정 피해 ${fmt(f.min)}~${fmt(f.max)} (레벨 비례)`;if(f.t==='hpdmg')return `${f.tg==='all'?'적 전체':'적 1명'}에게 자신의 최대 체력 ${Math.round(f.p*100)}% 피해${f.ls?` (피해의 ${Math.round(f.ls*100)}% 흡혈)`:''}`;if(f.t==='carry')return `공격력이 가장 높은 아군 1명: 정력 MAX, 궁 게이지 +${Math.round(f.ug*100)}%, 공격력 +${Math.round(f.v*100)}% (${f.d}턴)`;if(f.t==='ugall')return `자신 제외 아군 궁 게이지 +${f.v}`;if(f.t==='xtra')return `아군 전체 공격 시 추가 피해 (공격력 ${Math.round(f.m*100)}%, ${f.d}턴)`;if(f.t==='ctr')return `반격 태세 (${f.d}턴): 맞을 때마다 공격자에게 최대 체력 ${Math.round(f.p*100)}% 고정 피해`;if(f.t==='mhpall')return `아군 전체 최대 체력 +${Math.round(f.p*100)}% (전투 끝까지, 그만큼 회복)`;if(f.t==='regen')return `아군 전체 재생: 매 라운드 끝에 최대 체력 ${Math.round(f.p*100)}% 회복 (${f.d}턴)`;if(f.t==='mhpup')return `자신의 최대 체력 +${Math.round(f.p*100)}% (전투 끝까지, 그만큼 회복)`;if(f.t==='revive')return `쓰러진 아군 전원 부활 (최대 체력 ${Math.round(f.p*100)}%${f.en?', 정력 최대':''})`;if(f.t==='rr')return `아군 전체 부활 대기 (${f.d}턴) — 쓰러지면 체력 ${Math.round(f.p*100)}%로 1회 부활`;if(f.t==='xtra')return `아군 전체에 추가 피해 부여: 공격할 때마다 공격력 ${Math.round(f.m*100)}% 추가 피해 (${f.d}턴)`;if(f.t==='cleanse')return '아군 전체 디버프·기절·지속 피해 해제';if(f.t==='enfull')return '아군 전체 정력 최대로 회복';if(f.t==='ugall')return `다른 아군 전체 궁 게이지 +${f.v}`;if(f.t==='guard')return `${f.tg==='allies'?'아군 전체':'자신'} 받는 피해 -${Math.round(f.v*100)}% (${f.d}턴)`;if(f.t==='thorn')return `받은 피해의 ${Math.round(f.v*100)}% 반사 (${f.d}턴)`;if(f.t==='und')return `자신 불사 — 체력이 1 아래로 안 내려감 (${f.d}턴)`;if(f.t==='healpa')return `아군 전체 각자 최대 체력 ${Math.round(f.p*100)}% 회복`;if(f.t==='pdot')return `적 1명에게 매 라운드 최대 체력 ${Math.round(f.p*100)}% 고정 피해 (${f.d}턴)`;if(f.t==='healp')return `자신의 ${f.cur?'현재':'최대'} 체력 ${Math.round(f.p*100)}% 회복`;if(f.t==='selfup')return `자신의 모든 능력치 +${Math.round(f.v*100)}% (전투 끝까지)`;const tg=f.tg==='top2'?'체력이 높은 적 2명':f.tg==='all'?'적 전체':f.tg==='allies'?'아군 전체':f.tg==='ally'?'체력 낮은 아군':f.tg==='self'?'자신':'적 1명';
+function fxDesc(fx){return fx.map(f=>{if(f.t==='fix')return `적 1명에게 고정 피해 ${fmt(f.min)}~${fmt(f.max)} (레벨 비례)`;if(f.t==='hpdmg')return `${f.tg==='all'?'적 전체':'적 1명'}에게 자신의 최대 체력 ${Math.round(f.p*100)}% 피해${f.ls?` (피해의 ${Math.round(f.ls*100)}% 흡혈)`:''}`;if(f.t==='carry')return `공격력이 가장 높은 아군 1명: 정력 MAX, 궁 게이지 +${Math.round(f.ug*100)}%, 공격력 +${Math.round(f.v*100)}% (${f.d}턴)`;if(f.t==='ugall')return `자신 제외 아군 궁 게이지 +${f.v}`;if(f.t==='xtra')return `아군 전체 공격 시 추가 피해 (공격력 ${Math.round(f.m*100)}%, ${f.d}턴)`;if(f.t==='ctr')return `반격 태세 (${f.d}턴): 맞을 때마다 공격자에게 최대 체력 ${Math.round(f.p*100)}% 고정 피해`;if(f.t==='mhpall')return `아군 전체 최대 체력 +${Math.round(f.p*100)}% (전투 끝까지, 최대 2배까지)`;if(f.t==='regen')return `아군 전체 재생: 매 라운드 끝에 최대 체력 ${Math.round(f.p*100)}% 회복 (${f.d}턴)`;if(f.t==='mhpup')return `자신의 최대 체력 +${Math.round(f.p*100)}% (전투 끝까지, 최대 2배까지)`;if(f.t==='revive')return `쓰러진 아군 전원 부활 (최대 체력 ${Math.round(f.p*100)}%${f.en?', 정력 최대':''})`;if(f.t==='rr')return `아군 전체 부활 대기 (${f.d}턴) — 쓰러지면 체력 ${Math.round(f.p*100)}%로 1회 부활`;if(f.t==='xtra')return `아군 전체에 추가 피해 부여: 공격할 때마다 공격력 ${Math.round(f.m*100)}% 추가 피해 (${f.d}턴)`;if(f.t==='cleanse')return '아군 전체 디버프·기절·지속 피해 해제';if(f.t==='enfull')return '아군 전체 정력 최대로 회복';if(f.t==='ugall')return `다른 아군 전체 궁 게이지 +${f.v}`;if(f.t==='guard')return `${f.tg==='allies'?'아군 전체':'자신'} 받는 피해 -${Math.round(f.v*100)}% (${f.d}턴)`;if(f.t==='thorn')return `받은 피해의 ${Math.round(f.v*100)}% 반사 (${f.d}턴)`;if(f.t==='und')return `자신 불사 — 체력이 1 아래로 안 내려감 (${f.d}턴)`;if(f.t==='healpa')return `아군 전체 각자 최대 체력 ${Math.round(f.p*100)}% 회복`;if(f.t==='pdot')return `적 1명에게 매 라운드 최대 체력 ${Math.round(f.p*100)}% 고정 피해 (${f.d}턴)`;if(f.t==='healp')return `자신의 ${f.cur?'현재':'최대'} 체력 ${Math.round(f.p*100)}% 회복`;if(f.t==='selfup')return `자신의 모든 능력치 +${Math.round(f.v*100)}% (전투 끝까지)`;const tg=f.tg==='top2'?'체력이 높은 적 2명':f.tg==='all'?'적 전체':f.tg==='allies'?'아군 전체':f.tg==='ally'?'체력 낮은 아군':f.tg==='self'?'자신':'적 1명';
  if(f.t==='dmg')return `${tg}에게 공격력 ${Math.round(f.m*100)}%${f.h?` × ${f.h}회`:''} 피해`;if(f.t==='heal')return `${tg} 공격력 ${Math.round(f.m*100)}% 회복`;
  if(f.t==='buff')return `${tg} 공격력 +${f.v*100}% (${f.d}턴)`;if(f.t==='debuff')return `${tg} ${f.s==='atk'?'공격력':'받는 피해'} ${f.s==='atk'?'-':'+'}${f.v*100}% (${f.d}턴)`;
  if(f.t==='shield')return f.p?`${f.tg==='allies'?'아군 전체':'자신'} 보호막 (최대 체력 ${Math.round(f.p*100)}%)`:`${f.tg==='allies'?'아군 전체':'자신'} 보호막 (공격력 ${Math.round((f.m||0)*100)}%)`;if(f.t==='dot')return `${tg} 지속 피해 ${Math.round(f.m*100)}% (${f.d}턴)`;
@@ -1215,7 +1216,7 @@ async function enemyAct(e){e.t++;const d=e.d;let sk;if(e.inf){const m=1.18**(B.r
 function endRound(){B.curSk=null;for(const u of[...B.E,...B.P]){if(!u||!u.alive)continue;for(const s of u.st){if(s.k==='rg'){const h=Math.min(s.v,u.mhp-u.hp);if(s.src)s.src.hl=(s.src.hl||0)+h;u.hp=Math.min(u.mhp,u.hp+s.v);floatTxt(u,'+'+fmt(s.v),'#5df08c')}else if(s.k==='dot'){damage(s.src||u,u,s.v);floatTxt(u,'독 '+fmt(s.v),'#c88cff')}}
   u.st.forEach(s=>{if(s.k!=='stun')s.d--});u.st=u.st.filter(s=>s.d>0)}checkSub()}
 async function battleLoop(){const me=B;const gone=()=>B!==me||me.over;while(!gone()){B.round++;const rd=$('#rd');if(rd)rd.textContent=`ROUND ${B.round}${B.maxR<99?' / '+B.maxR:''}`;
-  for(const g of B.P)if(g&&g.alive&&g.c&&g.c.pas&&g.c.pas.bk){const al=B.P.filter(t=>t&&t.alive);if(!al.length)break;const hi=al.slice().sort((a,b)=>b.hp-a.hp)[0];const ad=Math.round(hi.mhp*.04);hi.mhp+=ad;hi.hp+=ad;floatTxt(hi,'가호 · 최대 체력 +'+fmt(ad),'#5df08c');const lo=al.slice().sort((a,b)=>a.hp/a.mhp-b.hp/b.mhp)[0];const a=Math.round(lo.mhp*.12);g.hl=(g.hl||0)+Math.min(a,lo.mhp-lo.hp);lo.hp=Math.min(lo.mhp,lo.hp+a);floatTxt(lo,'가호 +'+fmt(a),'#5df08c')}
+  for(const g of B.P)if(g&&g.alive&&g.c&&g.c.pas&&g.c.pas.bk){const al=B.P.filter(t=>t&&t.alive);if(!al.length)break;const hi=al.slice().sort((a,b)=>b.hp-a.hp)[0];const ad=gMhp(hi,.02);floatTxt(hi,'가호 · 최대 체력 +'+fmt(ad),'#5df08c');const lo=al.slice().sort((a,b)=>a.hp/a.mhp-b.hp/b.mhp)[0];const a=Math.round(lo.mhp*.08);g.hl=(g.hl||0)+Math.min(a,lo.mhp-lo.hp);lo.hp=Math.min(lo.mhp,lo.hp+a);floatTxt(lo,'가호 +'+fmt(a),'#5df08c')}
   // 1) 선택 단계: 모두 스킬을 고른다
   B.plan=new Map();const order=[];
   for(let i=0;i<B.P.length;i++){if(gone())return;const u=B.P[i];if(!u||!u.alive)continue;
