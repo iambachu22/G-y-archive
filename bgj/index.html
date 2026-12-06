@@ -749,7 +749,7 @@ const JR_BASE=CH.jrhj,JR_AWK={name:'줄넘기 우승 현준',el:'게',r:3,role:'
      {n:'쌩쌩이 100회',c:40,d:'우승을 차지한 필살 쌩쌩이로 모든 적을 휘감는다',fx:[{t:'dmg',m:.45,h:10,tg:'all'},{t:'debuff',s:'def',v:.45,d:3,tg:'all'},{t:'dot',m:1.5,d:3,tg:'all'}]}],
   u:{n:'금메달 세리머니',d:'눈부신 금메달을 들어 올려 모든 적의 기를 꺾는다',fx:[{t:'debuff',s:'def',v:.35,d:3,tg:'all'},{t:'debuff',s:'atk',v:.4,d:2,tg:'all'},{t:'dmg',m:4.5,tg:'all'},{t:'stun',c:1,sure:1,tg:'all'}]}};
 function applyAwk(){const a=S&&S.awk&&S.awk.jrhj;CH.jrhj=(a&&a.has&&a.on)?JR_AWK:JR_BASE}
-load();applyAwk();
+load();if(!Array.isArray(S.teams)||S.teams.length!==3){S.teams=[S.team.slice(),S.team.slice(),S.team.slice()];S.tsel=0}S.tsel=Math.max(0,Math.min(2,S.tsel|0));S.teams[S.tsel]=S.team.slice();applyAwk();
 const nm=id=>CH[id].name;
 
 /* ================= 성장 공식 ================= */
@@ -1501,13 +1501,13 @@ function charDetail(id){applyAwk();where='detail';curDet=id;const c=CH[id],o=S.o
 /* ===== 편성 ===== */
 let selSlot=0,teamBack=null;
 function showTeam(back){if(typeof back==='function')teamBack=back;else if(back!==true)teamBack=null;where='team';const sl=[...S.team];
- page('편성',`<div class="body" style="display:flex;flex-direction:column;gap:18px"><div class="row" style="align-items:flex-end;gap:26px"><div class="slots">${sl.slice(0,5).map((id,i)=>slotH(id,i)).join('')}</div>
+ page('편성',`<div class="body" style="display:flex;flex-direction:column;gap:14px"><div class="tabs">${[0,1,2].map(i=>`<button class="tab ${S.tsel===i?'on':''}" data-ts="${i}">편성 ${i+1}</button>`).join('')}</div><div class="row" style="align-items:flex-end;gap:26px"><div class="slots">${sl.slice(0,5).map((id,i)=>slotH(id,i)).join('')}</div>
  <div class="mut" style="flex:1">5명이 함께 싸워요.<br>칸을 고른 뒤 아래에서 캐릭터를 누르세요.</div></div>
  <div style="flex:1;overflow:auto;background:#ffffffaa;border-radius:12px;padding:14px"><div class="cg" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))"><button class="cc" id="clr"><div class="tok" style="display:grid;place-items:center;font-size:40px;color:#9fb3cf">✕</div><div class="nm">비우기</div></button>${Object.keys(S.owned).map(id=>ccard(id,sl.includes(id)?'sel':'')).join('')}</div></div></div>`,()=>{if(teamBack){const f=teamBack;teamBack=null;f()}else showLobby()});
- document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{selSlot=+b.dataset.i;showTeam(true)});$('#clr').onclick=()=>setSlot(selSlot,null);
+ document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{selSlot=+b.dataset.i;showTeam(true)});document.querySelectorAll('.tab[data-ts]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ts;if(i===S.tsel)return;S.teams[S.tsel]=S.team.slice();S.tsel=i;let t=(S.teams[i]||[]).map(id=>id&&S.owned[id]?id:null);while(t.length<5)t.push(null);if(!t.some(Boolean))t=S.team.slice();S.team=t.slice(0,5);S.teams[i]=S.team.slice();save();toast(`편성 ${i+1} 사용 중`);showTeam(true)});$('#clr').onclick=()=>setSlot(selSlot,null);
  document.querySelectorAll('.cc[data-id]').forEach(b=>b.onclick=()=>setSlot(selSlot,b.dataset.id))}
 function slotH(id,i){return `<button class="slot ${selSlot===i?'on':''}" data-i="${i}"><span class="sl">${'STRIKER '+(i+1)}</span>${id?`<div class="tok" style="margin-top:8px">${avatar(CH[id].lk,CH[id].el)}</div><div class="nm" style="margin-top:4px">${esc(nm(id))}</div><div class="mut" style="font-size:13px">Lv.${S.owned[id].lv} · ${CH[id].role}</div>`:`<div class="mut" style="padding-top:70px">비어 있음</div>`}</button>`}
-function setSlot(i,id){const sl=[...S.team];const j=id?sl.indexOf(id):-1;if(j>=0&&j!==i)sl[j]=sl[i];sl[i]=id;if(!sl.some(Boolean)){toast('최소 1명은 편성해야 해요');return}S.team=sl.slice(0,5);S.sub=null;save();showTeam(true)}
+function setSlot(i,id){const sl=[...S.team];const j=id?sl.indexOf(id):-1;if(j>=0&&j!==i)sl[j]=sl[i];sl[i]=id;if(!sl.some(Boolean)){toast('최소 1명은 편성해야 해요');return}S.team=sl.slice(0,5);if(S.teams)S.teams[S.tsel]=S.team.slice();S.sub=null;save();showTeam(true)}
 
 /* ===== 출석 / 초보자 ===== */
 const ATT=[{gem:300},{sta:15,honey:10000},{gem:500},{honey:50000},{tk:2},{tk:3},{tk:5}];
