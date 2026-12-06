@@ -1512,13 +1512,14 @@ function hallBG(w){return `<svg width="${w}" height="720" viewBox="0 0 ${w} 720"
  <rect x="${i*320}" y="300" width="300" height="20" fill="#3b5590"/><rect x="${i*320+250}" y="270" width="60" height="230" fill="#22355f"/>`).join('')}
  <rect y="500" width="${w}" height="220" fill="url(#hf)"/><g stroke="#4a6aa8" stroke-width="2" opacity=".5">${Array.from({length:Math.ceil(w/80)},(_,i)=>`<path d="M${i*80} 500L${i*80-60} 720"/>`).join('')}<path d="M0 540H${w}M0 610H${w}"/></g>
  <g fill="#fff" opacity=".06">${Array.from({length:Math.ceil(w/320)},(_,i)=>`<polygon points="${i*320+60},0 ${i*320+200},0 ${i*320+260},720 ${i*320},720"/>`).join('')}</g></svg>`}
-function hallRun(res){return new Promise(done=>{const n=res.length;let skip=false;
+function hallRun(res){return new Promise(done=>{const n=res.length;let skip=false;const shown=new Set();
+ const forceNew=async()=>{for(let i=0;i<n;i++){const x=res[i];if(x.r===3&&x.nw&&!shown.has(i)){shown.add(i);await ssrReveal(x.id,x.nw)}}};
  const d=document.createElement('div');d.className='hall';$('#stage').appendChild(d);
  const me=CH[S.prof.icon]||CH.hero,arm=me.lk.uni||'#1d2a44',skin=me.lk.sk||'#f2c9a0';
  d.innerHTML=`<div class="cam"><canvas width="1280" height="720"></canvas><div class="sils">${res.map((x,i)=>`<div class="hs" style="--c:${RCOL[x.r]}"><div class="aura"></div><div class="sb">${personSil(i)}</div><div class="hst">${'★'.repeat(x.r+2)}</div></div>`).join('')}</div></div>
  <div class="spl"></div><div class="arms"><div class="arm a1" style="--u:${arm};--k:${skin}"></div><div class="arm a2" style="--u:${arm};--k:${skin}"></div></div>
  <div class="hhud"><span class="lg">RECRUIT</span><span id="hcnt">0 / ${n}</span></div><button class="rv-skip lg" id="hsk">SKIP ▶▶</button>`;
- d.querySelector('#hsk').onclick=e=>{e.stopPropagation();skip=true;d.remove();done()};
+ d.querySelector('#hsk').onclick=e=>{e.stopPropagation();if(skip)return;skip=true;d.remove();forceNew().then(done)};
  const cv=d.querySelector('canvas'),g=cv.getContext('2d'),cam=d.querySelector('.cam'),sil=[...d.querySelectorAll('.hs')];
  const F=520,CX=640,HY=320,EYE=170,CEIL=230,WX=300,SX=200,PH=210,Z0=420,GAP=270,zEnd=Z0+(n-1)*GAP;
  const Zs=res.map((_,i)=>Z0+i*GAP);let camZ=0,lit=0,last=0,tt=0,stopAt=zEnd-20,stopped=false;const spd=n>1?820:560;
@@ -1547,7 +1548,7 @@ function hallRun(res){return new Promise(done=>{const n=res.length;let skip=fals
  async function finish(){d.querySelector('.spl').style.opacity=0;await sleep(600);if(skip)return;await revealSeq()}
  requestAnimationFrame(step);
  async function revealSeq(){for(let i=0;i<n;i++){if(skip)return;const x=res[i];
-   if(x.r===3){d.style.visibility='hidden';const sk=await ssrReveal(x.id,x.nw);d.style.visibility='';if(sk){skip=true;d.remove();done();return}continue}
+   if(x.r===3){d.style.visibility='hidden';const sk=await ssrReveal(x.id,x.nw);shown.add(i);d.style.visibility='';if(sk){skip=true;d.remove();forceNew().then(done);return}continue}
    await new Promise(r=>{const c=CH[x.id];const o=document.createElement('div');o.className='hcard r'+x.r;o.style.setProperty('--c',RCOL[x.r]);
     o.innerHTML=`<div class="hcn lg">${i+1} / ${n}</div><div class="hca">${avatar(c.lk,c.el,1)}</div><div class="hci"><div class="stars" style="font-size:30px">${'★'.repeat(x.r+2)}</div>${x.nw?'<span class="rv-new lg">NEW</span>':''}<div class="hnm">${esc(nm(x.id))}</div><div class="row" style="gap:8px">${elb(c.el)}<span class="chip">${c.role}</span>${x.hn?`<span class="chip">중복 → 🍯${fmt(x.hn)}</span>`:''}</div></div><div class="rv-tap">터치해서 다음</div>`;
     d.appendChild(o);o.onclick=()=>{o.remove();r()}})}
