@@ -81,11 +81,13 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--cyan);ou
 @keyframes trn{from{offset-distance:0%}to{offset-distance:100%}}
 .tt .train i{position:absolute;inset:0;border-radius:7px;background:linear-gradient(90deg,#ffe9b0,#fff);box-shadow:0 0 18px #ffd79a,0 0 40px #ffb84d}
 .tt .train i::after{content:'';position:absolute;right:100%;top:5px;width:240px;height:4px;background:linear-gradient(90deg,transparent,#ffd79a88)}
-.hlogo{position:absolute;left:96px;top:118px;animation:lgi 1.6s ease-out both}
+.hlogo{position:absolute;left:0;right:0;top:170px;text-align:center;animation:lgi 1.6s ease-out both}
 @keyframes lgi{from{opacity:0;transform:translateY(16px);filter:blur(6px)}}
-.hlogo .sm{font-family:'Cinzel','Noto Serif KR',serif;font-size:18px;letter-spacing:10px;color:#d9c48f;margin-left:6px}
+.hlogo .sm{font-family:'Cinzel','Noto Serif KR',serif;font-size:18px;letter-spacing:10px;color:#d9c48f;margin-left:10px}
 .hlogo .k{display:block;font-family:'Noto Serif KR',serif;font-weight:700;font-size:96px;letter-spacing:10px;line-height:1.15;background:linear-gradient(180deg,#fffaf0 20%,#e9d39a 70%,#b8954f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px #ffe2a055)}
-.hlogo .ln{height:1px;width:520px;margin:6px 0 10px;background:linear-gradient(90deg,#e9d39a,transparent)}
+.hlogo .ln{height:1px;width:560px;margin:6px auto 12px;background:linear-gradient(90deg,transparent,#e9d39a,transparent)}
+.hlogo .nk{margin-top:26px;font-family:'Noto Serif KR',serif;font-size:22px;letter-spacing:6px;color:#fff;opacity:.9}
+.hlogo .nk span{color:#e9d39a}
 .hlogo .sub{font-family:'Noto Serif KR',serif;font-size:24px;letter-spacing:14px;color:#f1e6c8}
 .hlogo .sub b{color:#fff;font-weight:700}
 .tstart{position:absolute;left:0;right:0;bottom:96px;text-align:center;font-family:'Noto Serif KR',serif;font-size:24px;letter-spacing:12px;color:#f3ead2;animation:bl 2.4s ease-in-out infinite;text-shadow:0 0 14px #ffe2a088}
@@ -413,6 +415,28 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--cyan);ou
 .shc:active{transform:translateY(3px);box-shadow:0 1px 0 #cfdcee}.shc[disabled]{opacity:.4;pointer-events:none}
 .shc .shg{background:linear-gradient(#58c0ff,#2478e8);color:#fff;border-radius:8px;padding:4px 14px}
 .shc.full{background:#fff8e1;border-color:#ffd166}
+/* 로비 · 별빛 열차 라운지 */
+.lb .ldrift{animation:ldr 60s linear infinite}@keyframes ldr{to{transform:translateX(-1280px)}}
+.lb .lstreak{animation:lst 2.2s linear infinite}@keyframes lst{from{transform:translateX(200px)}to{transform:translateX(-200px)}}
+.lb .lvbox,.lb .rc,.lb .ibtn,.lb .npl{background:rgba(10,12,34,.72);border:1px solid #c9a96a77;box-shadow:0 4px 14px #0008}
+.lb .lvbox .lv{color:#e9d39a}
+.lb .rc .pl{color:#e9d39a}
+.lb .li{text-shadow:0 1px 4px #000}
+.lb .li .c{background:linear-gradient(#232858,#141838);border:1px solid #c9a96a88;box-shadow:0 3px 10px #0008}
+.lb .li svg{filter:invert(.88) sepia(.45) saturate(1.4) brightness(1.05)}
+.lb .navb{background:rgba(12,14,40,.85);border:1px solid #c9a96a66}
+.lb .nav{background:linear-gradient(transparent,rgba(5,6,18,.7))}
+.lb .ni{color:#f3ead2}
+.lb .ni .c{background:linear-gradient(#232858,#141838);border:1px solid #c9a96a88}
+.lb .ni svg{filter:invert(.88) sepia(.45) saturate(1.4) brightness(1.05)}
+.lb .go{background:linear-gradient(135deg,#2a2468,#0d0f2e);border:2px solid #e9d39a;color:#f3ead2;font-family:'Noto Serif KR',serif;letter-spacing:10px;box-shadow:0 0 24px #e9d39a44,0 4px 0 #000a}
+.lb .go small{color:#e9d39a;letter-spacing:4px}
+.lb .bub{background:rgba(250,246,235,.96);border:1px solid #c9a96a;font-family:'Noto Serif KR',serif}
+.lb .bub::after{border-right-color:rgba(250,246,235,.96)}
+.lb .bub.flip::after{border-right-color:transparent;border-left-color:rgba(250,246,235,.96)}
+.lb .banr{border:1px solid #e9d39a99;box-shadow:0 6px 20px #000a}
+.lb .pill{background:rgba(10,12,34,.8)!important;color:#e9d39a!important;border:1px solid #c9a96a88}
+.lb .lch{filter:drop-shadow(0 0 18px #ffd79a33) drop-shadow(0 18px 20px #000a)}
 .cnav{z-index:3;width:56px;height:90px;font-size:52px}
 .cpos{position:absolute;right:18px;top:16px;z-index:3;background:#10285acc;color:#fff;padding:2px 12px;border-radius:6px;font-size:18px}
 .hall{position:absolute;inset:0;z-index:690;overflow:hidden;background:#0b1630}
@@ -763,15 +787,29 @@ const TITLEBG=(()=>{let st='';const R=(n)=>{let x=Math.sin(n*12.9898)*43758.5453
  <path d="M -80 652 C 300 572, 620 482, 900 392 S 1240 262, 1400 182" fill="none" stroke="url(#trl)" stroke-width="1.5" opacity=".6"/>
  <g fill="#ffe2a0" opacity=".5">${Array.from({length:22},(_,i)=>{const t=i/21,x=-80+t*1480,y=646-t*470+Math.sin(t*3)*30;return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="1.8"/>`}).join('')}</g>
  </svg>`})();
-function lobbyBG(){return `<svg class="bgs" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="lw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3f7a"/><stop offset="1" stop-color="#132c63"/></linearGradient><linearGradient id="ln" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1b40"/><stop offset="1" stop-color="#2a3f86"/></linearGradient></defs>
-<rect width="1280" height="720" fill="url(#lw)"/>
-<rect x="760" y="70" width="460" height="380" fill="url(#ln)" stroke="#2c4f93" stroke-width="10"/><circle cx="1130" cy="140" r="34" fill="#fff6c8"/><g opacity=".9">${towers(770,9,5,'#16306a','#ffd166')}</g>
-<g stroke="#ffd166" stroke-width="2" fill="none" opacity=".8" transform="translate(760 330) scale(.6)"><path d="M0 170Q120 20 120 25Q280 170 440 25Q600 170 760 120"/></g>
-<path d="M990 70V450M760 260H1220" stroke="#2c4f93" stroke-width="10"/>
-<rect x="270" y="100" width="380" height="230" rx="6" fill="#1f4a3c" stroke="#7a4e2d" stroke-width="12"/><g fill="none" stroke="#f4f1e6" stroke-width="3" opacity=".8" font-family="Noto Sans KR" font-weight="700"><text x="295" y="150" font-size="30" fill="#f4f1e6" stroke="none">범인을 찾아라</text><text x="295" y="190" font-size="18" fill="#ffd166" stroke="none">단서: 교표 배지</text><path d="M560 230l40 30-40 30M300 300h80"/></g>
-<rect x="300" y="330" width="320" height="10" fill="#7a4e2d"/>
-<rect y="520" width="1280" height="200" fill="#25397a"/><g stroke="#3b55a6" stroke-width="2">${Array.from({length:13},(_,i)=>`<path d="M${640+(i-6)*60} 520L${640+(i-6)*230} 720"/>`).join('')}${[540,570,610,660,720].map(y=>`<path d="M0 ${y}H1280"/>`).join('')}</g>
-<g fill="#7a4e2d"><rect x="80" y="470" width="190" height="16" rx="3"/><rect x="95" y="486" width="10" height="70"/><rect x="245" y="486" width="10" height="70"/><rect x="1010" y="480" width="200" height="16" rx="3"/><rect x="1025" y="496" width="10" height="70"/><rect x="1185" y="496" width="10" height="70"/></g></svg>`}
+function lobbyBG(){const R=n=>{let x=Math.sin(n*78.233)*43758.5453;return x-Math.floor(x)};let st='';for(let k=0;k<90;k++)st+=`<circle cx="${(R(k)*1280).toFixed(0)}" cy="${(70+R(k+300)*330).toFixed(0)}" r="${(R(k+600)*1.4+.3).toFixed(2)}" fill="#fff" opacity="${(.3+R(k+900)*.7).toFixed(2)}"/>`;
+ return `<svg class="bgs" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"><defs>
+ <linearGradient id="lw2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a3c"/><stop offset="1" stop-color="#0a0d22"/></linearGradient>
+ <radialGradient id="lsp" cx=".6" cy=".4" r=".8"><stop offset="0" stop-color="#2a2468"/><stop offset=".6" stop-color="#0d0f2e"/><stop offset="1" stop-color="#05060f"/></radialGradient>
+ <radialGradient id="lnb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c04f8a" stop-opacity=".55"/><stop offset="1" stop-color="#c04f8a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="lpl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffe7b8"/><stop offset=".4" stop-color="#d88a5a"/><stop offset="1" stop-color="#3a1f4e"/></radialGradient>
+ <radialGradient id="llp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd79a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd79a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="lcp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1630"/><stop offset="1" stop-color="#1a0a18"/></linearGradient>
+ <clipPath id="lwc"><rect x="40" y="70" width="1200" height="330" rx="24"/></clipPath></defs>
+ <rect width="1280" height="720" fill="url(#lw2)"/>
+ <g clip-path="url(#lwc)"><rect x="40" y="70" width="1200" height="330" fill="url(#lsp)"/><ellipse cx="420" cy="200" rx="360" ry="160" fill="url(#lnb)"/><g class="ldrift"><g>${st}</g><g transform="translate(1280 0)">${st}</g></g>
+  <circle cx="1020" cy="330" r="150" fill="url(#lpl)"/><ellipse cx="1020" cy="330" rx="250" ry="40" fill="none" stroke="#ffe2a0" stroke-opacity=".45" stroke-width="2.5" transform="rotate(-12 1020 330)"/>
+  <g class="lstreak" stroke="#fff" stroke-opacity=".35" stroke-width="1.5">${Array.from({length:10},(_,k)=>`<path d="M${(R(k+40)*1200+40).toFixed(0)} ${(90+R(k+80)*290).toFixed(0)}h${(40+R(k+120)*80).toFixed(0)}"/>`).join('')}</g></g>
+ <g fill="none" stroke="#c9a96a" stroke-width="10"><rect x="40" y="70" width="1200" height="330" rx="24"/></g>
+ <g stroke="#c9a96a" stroke-width="8">${[440,840].map(x=>`<path d="M${x} 70V400"/>`).join('')}</g>
+ <g stroke="#e9d39a" stroke-opacity=".35" stroke-width="2">${[440,840].map(x=>`<path d="M${x-12} 74V396M${x+12} 74V396"/>`).join('')}<path d="M44 236H1236" stroke-opacity=".15"/></g>
+ <rect y="30" width="1280" height="14" fill="#c9a96a" opacity=".55"/><rect y="404" width="1280" height="12" fill="#c9a96a" opacity=".7"/>
+ <rect y="416" width="1280" height="110" fill="#1b1a3a"/><g stroke="#c9a96a" stroke-opacity=".35" stroke-width="2">${Array.from({length:9},(_,k)=>`<rect x="${k*150-30}" y="430" width="120" height="80" rx="6" fill="none"/>`).join('')}</g>
+ ${[160,640,1120].map(x=>`<circle cx="${x}" cy="460" r="120" fill="url(#llp)"/><path d="M${x-14} 446h28l-6 22h-16z" fill="#ffe7b0"/><rect x="${x-2}" y="468" width="4" height="22" fill="#c9a96a"/>`).join('')}
+ <path d="M0 526H1280V720H0Z" fill="url(#lcp)"/><g stroke="#c9a96a" stroke-opacity=".25" stroke-width="2">${Array.from({length:13},(_,k)=>`<path d="M${640+(k-6)*70} 526L${640+(k-6)*260} 720"/>`).join('')}<path d="M0 560H1280M0 620H1280" stroke-opacity=".15"/></g>
+ <path d="M0 526H1280" stroke="#e9d39a" stroke-width="3" opacity=".6"/>
+ <g fill="#2a2150"><rect x="20" y="560" width="250" height="70" rx="26"/><rect x="20" y="520" width="70" height="110" rx="26"/><rect x="1010" y="560" width="250" height="70" rx="26"/><rect x="1190" y="520" width="70" height="110" rx="26"/></g>
+ <g fill="#3b2f6e"><rect x="40" y="565" width="210" height="22" rx="10"/><rect x="1030" y="565" width="210" height="22" rx="10"/></g></svg>`}
 function battleBG(k){
  const T={1:{w1:'#f6e2bf',w2:'#dcae74',f1:'#d29559',f2:'#7f512a',ln:'#6b431f',acc:'#ff7a3a',t:'gym'},2:{w1:'#eef5ff',w2:'#b9d3f2',f1:'#9cb9df',f2:'#3f5f95',ln:'#2f4c80',acc:'#3f8cff',t:'hall'},3:{w1:'#3a2a5e',w2:'#1a1230',f1:'#2a1f45',f2:'#0d0818',ln:'#5a3f8a',acc:'#ff3b5c',t:'lab'},r:{w1:'#5fb4ff',w2:'#d6ecff',f1:'#a9bfd6',f2:'#5a7390',ln:'#e6f2ff',acc:'#ffd166',t:'roof'},h:{w1:'#ffcf5a',w2:'#fff3c4',f1:'#c9d96a',f2:'#6f8f2a',ln:'#fff3c4',acc:'#ffb800',t:'roof'}}[k]||{w1:'#eef5ff',w2:'#b9d3f2',f1:'#9cb9df',f2:'#3f5f95',ln:'#2f4c80',acc:'#3f8cff',t:'hall'};
  const id='bb'+k;let props='';
@@ -834,7 +872,7 @@ function showTitle(){where='title';music('title');
  <div class="nb" style="left:-120px;top:-80px;width:620px;height:420px;background:#5a3fd6"></div><div class="nb" style="left:420px;top:180px;width:520px;height:300px;background:#1e6fd0;animation-delay:-5s"></div><div class="nb" style="left:760px;top:-60px;width:460px;height:320px;background:#c04f8a;animation-delay:-9s"></div>
  <div class="shoot" style="left:1100px;top:60px"></div><div class="shoot" style="left:880px;top:20px;animation-delay:3.5s"></div>
  <div class="train"><i></i></div>
- <div class="hlogo"><div class="sm">BUSAN G@Y MIDDLE</div><span class="k">부산게이중</span><div class="ln"></div><div class="sub">복수의 <b>턴</b></div></div>
+ <div class="hlogo"><div class="sm">BUSAN G@Y MIDDLE</div><span class="k">부산게이중</span><div class="ln"></div><div class="sub">복수의 <b>턴</b></div>${S.nick?`<div class="nk">— <span>${esc(S.nick)}</span> 님, 어서 오세요 —</div>`:''}</div>
  <div class="tico"><button id="tn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10v4h4l6 5V5L7 10z"/></svg>공지</button><button id="tm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>설정</button><button id="tmu"><span style="font-size:20px">♪</span><span>${S.mute?'OFF':'ON'}</span></button></div>
  <div class="hint">화면을 터치하면 음악이 재생됩니다</div><div class="tstart">터치하여 시작</div>
  <div class="tinfo">UID ${esc(S.uid.replace(/(\d{2})(\d{3})(\d{3})/,'$1 $2 $3'))}<br>Ver 2.1.0 · KR</div><div class="copy">© 2026 부산게이중</div></div>`;
