@@ -607,12 +607,12 @@ const BASE=[
 const CH={};
 for(const [id,name,el,r,role,lk] of BASE)CH[id]={name,el,r,lk,...kitOf(role,r)};
 Object.assign(CH,{
- jmsh:{name:'잼민이 수현',el:'남',r:3,role:'서포터',pu:1,atk:150,hp:1300,en:50,mx:120,ul:100,lk:{img:'jmsh'},
-  pas:{n:'잼민이의 장난',nofu:1,jm:1,d:'매 라운드 시작마다 랜덤 장난 1개 발동 · 아군이 궁극기를 쓰면 50% 확률로 1번 더 — ① 아군 전체 정력 +15 ② 아군 1명 궁 게이지 +30% ③ 적 전체 공격력 -20% (그 라운드) ④ 아군 전체 정화 + 최대 체력 8% 회복'},
-  n:{n:'딱밤',fx:[{t:'dmg',m:1}]},
-  s:[{n:'장난감 총 난사',c:25,d:'플라스틱 총알을 신나게 쏴 댄다',fx:[{t:'dmg',m:.5,h:4}]},
-     {n:'엄마한테 이를 거야!',c:35,d:'우는 척 소리쳐서 동료들의 승부욕에 불을 지른다',fx:[{t:'buff',s:'atk',v:.3,d:2,tg:'allies'},{t:'energy',v:10}]}],
-  u:{n:'잼민이 대폭주',d:'아무도 못 말리는 잼민이가 전장을 뒤집어 놓는다',fx:[{t:'dmg',m:2,tg:'all'},{t:'jmroll',n:3}]}},
+ jmsh:{name:'잼민이 수현',el:'남',r:3,role:'서포터',pu:1,atk:210,hp:1600,en:60,mx:120,ul:95,lk:{img:'jmsh'},
+  pas:{n:'잼민이의 장난',nofu:1,jm:1,d:'매 라운드 시작마다 랜덤 장난 1개 발동 · 아군이 궁극기를 쓰면 75% 확률로 1번 더 — ① 아군 전체 정력 +25 ② 아군 1명 궁 게이지 +45% ③ 적 전체 공격력 -30% (그 라운드) ④ 아군 전체 정화 + 최대 체력 12% 회복 ⑤ 아군 전체 공격력 +25% (2턴)'},
+  n:{n:'딱밤',fx:[{t:'dmg',m:1.6}]},
+  s:[{n:'장난감 총 난사',c:25,d:'플라스틱 총알을 신나게 쏴 대고 친구들한테도 총을 나눠 준다',fx:[{t:'dmg',m:.9,h:5},{t:'xtra',m:.6,d:2}]},
+     {n:'엄마한테 이를 거야!',c:35,d:'우는 척 소리쳐서 동료들의 승부욕에 불을 지른다',fx:[{t:'buff',s:'atk',v:.45,d:2,tg:'allies'},{t:'energy',v:20},{t:'ugall',v:15}]}],
+  u:{n:'잼민이 대폭주',d:'아무도 못 말리는 잼민이가 전장을 뒤집어 놓는다',fx:[{t:'buff',s:'atk',v:.3,d:2,tg:'allies'},{t:'dmg',m:4,tg:'all'},{t:'jmroll',n:4}]}},
  bksb:{name:'검은 남자 승빈',el:'중',r:3,role:'서포터',pu:1,atk:100,hp:1700,en:75,mx:80,ul:100,lk:{img:'bksb'},
   pas:{n:'검은 그림자의 가호',nofu:1,bk:1,d:'매 라운드 시작: 체력이 가장 높은 아군 최대 체력 +2.5%, 체력 비율이 가장 낮은 아군 최대 체력 10% 회복'},
   n:{n:'툭 치기',fx:[{t:'dmg',m:.5}]},
@@ -1139,10 +1139,11 @@ const stSum=(u,k)=>u.st.filter(s=>s.k===k).reduce((a,s)=>a+s.v,0);
 const atkOf=u=>u.atk*Math.max(.2,1+stSum(u,'atk')-stSum(u,'atkd'));
 const gMhp=(t,p)=>{const add=Math.max(0,Math.round(t.mhp*p));t.mhp+=add;t.hp+=add;return add};
 function jmRoll(g){const al=B.P.filter(t=>t&&t.alive),es=B.E.filter(t=>t&&t.alive);if(!al.length)return;const r=Math.random();
- if(r<.25){for(const t of al)t.en=Math.min(t.mx,t.en+15);floatTxt(g,'잼민 응원! 정력 +15','#ffd166')}
- else if(r<.5){const t=al[Math.floor(Math.random()*al.length)];t.ug=Math.min(t.umax,t.ug+Math.round(t.umax*.3));floatTxt(t,'선물! 궁 +30%','#ffd166')}
- else if(r<.75){for(const e of es)addSt(e,{k:'atkd',v:.2,d:1});floatTxt(g,'떼쓰기! 적 공격력 -20%','#ff9aa8')}
- else{for(const t of al){t.st=t.st.filter(x=>!['atkd','def','dot','stun'].includes(x.k));const a=Math.round(t.mhp*.08);g.hl=(g.hl||0)+Math.max(0,Math.min(a,t.mhp-t.hp));t.hp=Math.min(t.mhp,t.hp+a)}floatTxt(g,'호~ 해줄게! 정화 + 회복','#5df08c')}}
+ if(r<.2){for(const t of al)t.en=Math.min(t.mx,t.en+25);floatTxt(g,'잼민 응원! 정력 +25','#ffd166')}
+ else if(r<.4){const t=al[Math.floor(Math.random()*al.length)];t.ug=Math.min(t.umax,t.ug+Math.round(t.umax*.45));floatTxt(t,'선물! 궁 +45%','#ffd166')}
+ else if(r<.6){for(const e of es)addSt(e,{k:'atkd',v:.3,d:1});floatTxt(g,'떼쓰기! 적 공격력 -30%','#ff9aa8')}
+ else if(r<.8){for(const t of al)addSt(t,{k:'atk',v:.25,d:2});floatTxt(g,'으쌰으쌰! 공격력 +25%','#ffd166')}
+ else{for(const t of al){t.st=t.st.filter(x=>!['atkd','def','dot','stun'].includes(x.k));const a=Math.round(t.mhp*.12);g.hl=(g.hl||0)+Math.max(0,Math.min(a,t.mhp-t.hp));t.hp=Math.min(t.mhp,t.hp+a)}floatTxt(g,'호~ 해줄게! 정화 + 회복','#5df08c')}}
 function addSt(u,s){if(s.k==='taunt'||s.k==='stun'){u.st=u.st.filter(x=>x.k!==s.k)}u.st.push(s)}
 function damage(src,tgt,raw,silent){if(!tgt.alive)return 0;let d=Math.round(raw);const dd=tgt.inf?d:Math.min(d,Math.max(0,tgt.hp+tgt.sh));if(src&&src.side==='p'&&tgt.side==='e'){src.dd=(src.dd||0)+dd;B.tot=(B.tot||0)+dd;const kn=B.curSk&&B.actor===src?B.curSk:(B.curSk||'지속 피해');src.sd=src.sd||{};src.sd[kn]=(src.sd[kn]||0)+dd;if(dd>(src.bh||0)){src.bh=dd;src.bhs=kn}}if(tgt.side==='p')tgt.tk=(tgt.tk||0)+dd;if(B.cfg.mode==='raid'&&src.side==='p'){B.dmg+=d}
  if(tgt.sh>0){const a=Math.min(tgt.sh,d);tgt.sh-=a;d-=a}tgt.hp-=d;
@@ -1213,7 +1214,7 @@ async function act(u,k){const sk=skillOf(u,k);B.curSk=sk.n;u.uses=u.uses||{};u.u
  if(k==='u'){u.ug=0;sfx('ult')}else u.ug=Math.min(u.umax,u.ug+20);
  log(`${u.name}의 ${k==='u'?'궁극기 ':''}「${sk.n}」!`);if(k==='u')await cutIn(u,sk);const el=unitEl(u);if(el)el.classList.add(u.side==='p'?'lu':'ld');await W(220);if(el)el.classList.remove('lu','ld');
  await applyFx(u,sk.fx,B.target);
- if(k==='u'&&u.side==='p'){for(const g of B.P)if(g&&g.alive&&g.c&&g.c.pas&&g.c.pas.jm&&Math.random()<.5)jmRoll(g);const g=aliveP().find(f=>f!==u&&f.c&&f.c.pas&&f.c.pas.ugr);if(g&&u.alive){u.ug=Math.min(u.umax,u.ug+Math.round(u.umax*.4));floatTxt(u,'거인의 어깨! 궁 +40%','#ffd166')}}
+ if(k==='u'&&u.side==='p'){for(const g of B.P)if(g&&g.alive&&g.c&&g.c.pas&&g.c.pas.jm&&Math.random()<.75)jmRoll(g);const g=aliveP().find(f=>f!==u&&f.c&&f.c.pas&&f.c.pas.ugr);if(g&&u.alive){u.ug=Math.min(u.umax,u.ug+Math.round(u.umax*.4));floatTxt(u,'거인의 어깨! 궁 +40%','#ffd166')}}
  if(u.side==='p'&&k!=='n'){for(const f of aliveP()){if(f===u||!f.c||!f.c.pas||f.c.pas.nofu||!aliveE().length)continue;if(Math.random()<.5){const t=pickFoe(f,B.target);if(!t)continue;const pv=B.curSk,pa=B.actor;B.curSk=f.c.pas.n;B.actor=f;log(`${f.name}의 「${f.c.pas.n}」 추가타!`);const el=unitEl(f);if(el)el.classList.add('lu');await W(160);hitFx(f,t,3);if(el)el.classList.remove('lu');B.curSk=pv;B.actor=pa;drawUnits();await W(200)}}}
  await W(380);checkSub()}
 function checkSub(){B.P.forEach((p,i)=>{if(p&&!p.alive&&B.sub&&!B.subUsed){B.subUsed=true;B.P[i]=B.sub;if(B.all&&!B.all.includes(B.sub))B.all.push(B.sub);log(`${B.sub.name} 서브 투입!`);toast(`${B.sub.name} 투입!`)}});drawUnits()}
