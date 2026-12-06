@@ -592,7 +592,7 @@ const KIT={
 function kitOf(role,r){const k=KIT[role],up=r===2?1.2:1,fm=r===2?1.15:1;const sc=fx=>fx.map(f=>(f.m?{...f,m:+(f.m*fm).toFixed(2)}:{...f}));
  return{role,atk:Math.round(k.atk*up),hp:Math.round(k.hp*up),en:k.en,mx:k.mx,ul:k.ul,n:{n:k.n.n,fx:sc(k.n.fx)},s:k.s.map(x=>({n:x.n,c:x.c,fx:sc(x.fx)})),u:{n:k.u.n,fx:sc(k.u.fx)}}}
 const BASE=[
- ['hero','@','게',1,'딜러',{sk:'#f3cda6',hr:'#15151a',hs:1,ey:1,ac:'scar',uni:'#1d2a44',mo:2}],
+ ['hero','주인공','게',1,'딜러',{sk:'#f3cda6',hr:'#15151a',hs:1,ey:1,ac:'scar',uni:'#1d2a44',mo:2}],
  ['namjung','남중이','남',1,'딜러',{sk:'#e9b98c',hr:'#3a2a1a',hs:4,ey:0,mo:1,ac:'aid'}],
  ['jungnam','중남이','중',1,'탱커',{sk:'#d7a57c',hr:'#111',hs:3,ey:1,mo:2,uni:'#2a3b2a'}],
  ['namnam','남남이','이',1,'서포터',{sk:'#f6d3b3',hr:'#a8643a',hs:2,ey:2,mo:1,ac:'bow',uni:'#f0f0f0'}],
@@ -738,7 +738,7 @@ const JR_BASE=CH.jrhj,JR_AWK={name:'줄넘기 우승 현준',el:'게',r:3,role:'
   u:{n:'금메달 세리머니',d:'눈부신 금메달을 들어 올려 모든 적의 기를 꺾는다',fx:[{t:'debuff',s:'def',v:.35,d:3,tg:'all'},{t:'debuff',s:'atk',v:.4,d:2,tg:'all'},{t:'dmg',m:4.5,tg:'all'},{t:'stun',c:1,sure:1,tg:'all'}]}};
 function applyAwk(){const a=S&&S.awk&&S.awk.jrhj;CH.jrhj=(a&&a.has&&a.on)?JR_AWK:JR_BASE}
 load();applyAwk();
-const nm=id=>id==='hero'?(S.nick||'주인공'):CH[id].name;
+const nm=id=>CH[id].name;
 
 /* ================= 성장 공식 ================= */
 const MAXLV=80;const LVC=(()=>{const a=[];let sum=0;for(let l=1;l<MAXLV;l++){const c=Math.round(416*1.04**(l-1));a[l]=c;sum+=c}a[MAXLV-1]+=220000-sum;return a})(); // 1→80 총 220,000 벌꿀
