@@ -1344,7 +1344,7 @@ async function syncRank(){if(!S.rkPend&&(S.inf.best||0)>(S.rkB||0)){S.rkPend={ni
 function showRank(){modal('🏆 무한 모드 랭킹',`<div id="rkb" class="mut" style="padding:30px;text-align:center;font-weight:800">랭킹 불러오는 중...</div>`,null,'w');
  if(!DB){$('#rkb').textContent='지금 이 화면에서는 랭킹 서버에 연결할 수 없어요. (로그인이 필요해요)';return}
  let done=false,un=null;const tm=setTimeout(()=>{if(!done&&$('#rkb'))$('#rkb').textContent='랭킹을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'},10000);
- syncRank().then(()=>{un=DB.collection('ranks').onSnapshot(q=>{if(done)return;done=true;clearTimeout(tm);try{un&&un()}catch(e){}setTimeout(()=>{try{un&&un()}catch(e){}},0);drawRank(q.docs.map(x=>({id:x.id,...x.data()})))},()=>{clearTimeout(tm);if($('#rkb'))$('#rkb').textContent='랭킹 서버에 연결하지 못했어요.'})})}
+ syncRank().then(()=>{un=DB.collection('ranks').onSnapshot(q=>{if(!$('#rkb')){try{un&&un()}catch(e){}return}done=true;clearTimeout(tm);drawRank(q.docs.map(x=>({id:x.id,...x.data()})))},()=>{clearTimeout(tm);if($('#rkb')&&!done)$('#rkb').textContent='랭킹 서버에 연결하지 못했어요.'});onClose(()=>{try{un&&un()}catch(e){}})})}
 function drawRank(L){const el=$('#rkb');if(!el)return;L=L.filter(r=>r&&typeof r.best==='number'&&r.best>0).sort((a,b)=>b.best-a.best).slice(0,50);
  if(!L.length){el.textContent='아직 랭킹 기록이 없어요. 무한 모드에 도전해 보세요!';return}
  const md=i=>i<3?['🥇','🥈','🥉'][i]:(i+1);
