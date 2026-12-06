@@ -782,13 +782,14 @@ const AU={ctx:null,g:{},cur:null,step:0,next:0,timer:null};
 const TR={
  title:{bpm:66,w:'triangle',bw:'sine',lead:[76,0,0,79,0,0,83,0,0,81,0,0,79,0,0,0,74,0,0,76,0,0,79,0,0,78,0,0,76,0,0,0],bass:[52,0,0,0,0,0,0,0,48,0,0,0,0,0,0,0,50,0,0,0,0,0,0,0,47,0,0,0,0,0,0,0]},
  lobby:{bpm:112,w:'square',bw:'triangle',lead:[72,74,76,79,76,74,72,0,74,76,77,81,77,76,74,0,76,77,79,84,79,77,76,74,72,0,79,0,72,0,0,0],bass:[48,0,55,0,48,0,55,0,50,0,57,0,50,0,57,0,53,0,60,0,53,0,60,0,55,0,55,0,48,0,0,0]},
+ gacha:{bpm:92,g:'lobby',w:'triangle',bw:'sine',lead:[69,0,72,0,76,0,72,0,71,0,74,0,77,0,74,0,72,0,76,0,79,0,76,0,74,0,77,0,81,0,0,0],bass:[45,0,0,0,45,0,0,0,43,0,0,0,43,0,0,0,41,0,0,0,41,0,0,0,40,0,0,0,40,0,44,0]},
  battle:{bpm:150,w:'square',bw:'sawtooth',lead:[76,0,76,79,0,76,74,71,72,0,72,76,0,72,71,67,69,0,69,72,0,74,76,79,78,76,75,0,71,0,0,0],bass:[40,40,52,40,40,52,40,52,36,36,48,36,36,48,36,48,33,33,45,33,33,45,33,45,35,35,47,35,35,47,35,47]}
 };
 function auInit(){if(AU.ctx)return;try{const C=window.AudioContext||window.webkitAudioContext;AU.ctx=new C();const m=AU.ctx.createGain();AU.m=m;m.gain.value=S.mute?0:.5;m.connect(AU.ctx.destination);for(const k of['title','lobby','battle']){const g=AU.ctx.createGain();g.gain.value=S.vol[k]*.35;g.connect(m);AU.g[k]=g}
  AU.timer=setInterval(auTick,30)}catch(e){AU.ctx=null}}
 function note(freq,t,d,w,g,v){const o=AU.ctx.createOscillator(),e=AU.ctx.createGain();o.type=w;o.frequency.value=freq;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.01);e.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(e);e.connect(g);o.start(t);o.stop(t+d+.02)}
 const mf=m=>440*2**((m-69)/12);
-function auTick(){if(!AU.ctx||!AU.cur)return;const tr=TR[AU.cur],dt=60/tr.bpm/2,g=AU.g[AU.cur];while(AU.next<AU.ctx.currentTime+.12){const i=AU.step%32;if(tr.lead[i])note(mf(tr.lead[i]),AU.next,dt*.9,tr.w,g,.18);if(tr.bass[i])note(mf(tr.bass[i]),AU.next,dt*1.6,tr.bw,g,.22);AU.step++;AU.next+=dt}}
+function auTick(){if(!AU.ctx||!AU.cur)return;const tr=TR[AU.cur];if(!tr)return;const dt=60/tr.bpm/2,g=AU.g[tr.g||AU.cur];while(AU.next<AU.ctx.currentTime+.12){const i=AU.step%32;if(tr.lead[i])note(mf(tr.lead[i]),AU.next,dt*.9,tr.w,g,.18);if(tr.bass[i])note(mf(tr.bass[i]),AU.next,dt*1.6,tr.bw,g,.22);AU.step++;AU.next+=dt}}
 function music(k){auInit();if(!AU.ctx)return;if(AU.ctx.state==='suspended')AU.ctx.resume().catch(()=>{});if(AU.cur===k)return;AU.cur=k;AU.step=0;AU.next=AU.ctx.currentTime+.05}
 function setVol(k,v){S.vol[k]=v;if(AU.g[k])AU.g[k].gain.value=v*.35;save()}
 function sfx(kind){if(!AU.ctx)return;const t=AU.ctx.currentTime,g=AU.g.battle;if(kind==='hit'){note(180,t,.12,'square',g,.3);note(90,t,.15,'sawtooth',g,.25)}else if(kind==='ult'){[60,64,67,72].forEach((m,i)=>note(mf(m+12),t+i*.06,.25,'square',g,.25))}else if(kind==='heal'){note(mf(84),t,.2,'triangle',g,.25);note(mf(88),t+.08,.25,'triangle',g,.25)}else if(kind==='win'){[72,76,79,84].forEach((m,i)=>note(mf(m),t+i*.12,.3,'square',g,.3))}}
@@ -1494,7 +1495,7 @@ function showRaid(){where='raid';if(S.raid.day!==today()){S.raid.day=today();S.r
 
 /* ===== 모집(뽑기) ===== */
 const GB=[{id:'jmsh',t:'잼민이 수현 등장!',bg:'linear-gradient(120deg,#fff6e6,#ffd9a0 40%,#5bc06a)'},{id:'bksb',t:'검은 남자 승빈 등장!',bg:'linear-gradient(120deg,#e8e8ee,#6b6b80 40%,#111118)'},{id:'jrhj',t:'줄넘기현준 등장!',bg:'linear-gradient(120deg,#fff8e0,#ffcf4a 40%,#e0342a)'},{id:'gseungbin',t:'거대한 승빈 등장!',bg:'linear-gradient(120deg,#fff4e0,#f0c27a 40%,#8a5a2f)'},{id:'suheon',t:'환자 수헌 등장!',bg:'linear-gradient(120deg,#f0fbff,#bfe6f0 40%,#2f8a9a)'},{id:'woochan',t:'돈 주운 우찬 등장!',bg:'linear-gradient(120deg,#e8ffe0,#9fe08a 40%,#2f8a3a)'},{id:'purewj',t:'순수한 원준 등장!',bg:'linear-gradient(120deg,#fffaf0,#d6f5e6 40%,#7fd8b0)'}];
-function showGacha(b){where='gacha';if(!b||b==='pu'||(b!=='std'&&!GB.some(x=>x.id===b)))b=GB[0].id;const pu=b!=='std';const G=GB.find(x=>x.id===b);const tick=pu?S.ptk:S.tk;const pity=S.pity[pu?'pu':'std'];const show=pu?[b]:POOL.SSR.slice();
+function showGacha(b){where='gacha';music('gacha');if(!b||b==='pu'||(b!=='std'&&!GB.some(x=>x.id===b)))b=GB[0].id;const pu=b!=='std';const G=GB.find(x=>x.id===b);const tick=pu?S.ptk:S.tk;const pity=S.pity[pu?'pu':'std'];const show=pu?[b]:POOL.SSR.slice();
  page('모집',`<div class="gw"><div class="gban" style="background:${pu?G.bg:'linear-gradient(120deg,#e6fff0,#8fe0b0 40%,#2fbf6e)'}">
  <div style="position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 80px,#ffffff30 80px 84px)"></div>
  <div class="pv" style="left:${pu?380:330}px;width:520px">${avatar(CH[show[0]].lk,CH[show[0]].el,1)}</div>${show[1]?`<div class="pv" style="left:620px;width:440px;height:460px;opacity:.95">${avatar(CH[show[1]].lk,CH[show[1]].el,1)}</div>`:''}</div>
@@ -1512,7 +1513,7 @@ function hallBG(w){return `<svg width="${w}" height="720" viewBox="0 0 ${w} 720"
  <rect x="${i*320}" y="300" width="300" height="20" fill="#3b5590"/><rect x="${i*320+250}" y="270" width="60" height="230" fill="#22355f"/>`).join('')}
  <rect y="500" width="${w}" height="220" fill="url(#hf)"/><g stroke="#4a6aa8" stroke-width="2" opacity=".5">${Array.from({length:Math.ceil(w/80)},(_,i)=>`<path d="M${i*80} 500L${i*80-60} 720"/>`).join('')}<path d="M0 540H${w}M0 610H${w}"/></g>
  <g fill="#fff" opacity=".06">${Array.from({length:Math.ceil(w/320)},(_,i)=>`<polygon points="${i*320+60},0 ${i*320+200},0 ${i*320+260},720 ${i*320},720"/>`).join('')}</g></svg>`}
-function hallRun(res){return new Promise(done=>{const n=res.length;let skip=false;const shown=new Set();
+function hallRun(res){return new Promise(done0=>{const n=res.length;let skip=false;const shown=new Set();const stopT=hallTension();let shakeT=0;const done=()=>{stopT();music('gacha');done0()};
  const forceNew=async()=>{for(let i=0;i<n;i++){const x=res[i];if(x.r===3&&x.nw&&!shown.has(i)){shown.add(i);await ssrReveal(x.id,x.nw)}}};
  const d=document.createElement('div');d.className='hall';$('#stage').appendChild(d);
  const me=CH[S.prof.icon]||CH.hero,arm=me.lk.uni||'#1d2a44',skin=me.lk.sk||'#f2c9a0';
@@ -1541,11 +1542,11 @@ function hallRun(res){return new Promise(done=>{const n=res.length;let skip=fals
    el.style.display='';el.style.width=w+'px';el.style.height=h+'px';el.style.left=(CX+sd*SX*sc-w/2)+'px';el.style.top=(HY+EYE*sc-h)+'px';el.style.zIndex=Math.round(10000-dz);el.style.filter=`brightness(${Math.min(1,.35+sc*1.2)})`})}
  function step(t){if(skip)return;const dt=last?Math.min(50,t-last):16;last=t;tt+=dt;
   if(!stopped){camZ=Math.min(stopAt,camZ+spd*dt/1000);if(camZ>=stopAt)stopped=true}
-  while(lit<n&&Zs[lit]-camZ<360){sil[lit].classList.add('lit','r'+res[lit].r);if(res[lit].r===3){d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash')}hallSfx(res[lit].r);lit++;d.querySelector('#hcnt').textContent=`${lit} / ${n}`}
-  const bob=stopped?0:Math.sin(tt/1000*15);cam.style.transform=`translate(${bob*4}px,${Math.abs(bob)*10}px) rotate(${bob*.6}deg)`;
+  while(lit<n&&Zs[lit]-camZ<360){sil[lit].classList.add('lit','r'+res[lit].r);if(res[lit].r===3){d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash');shakeT=34;if(AU.ctx){const t=AU.ctx.currentTime;note(45,t,.6,'sawtooth',AU.g.battle,.4)}}else if(res[lit].r===2)shakeT=Math.max(shakeT,12);hallSfx(res[lit].r);lit++;d.querySelector('#hcnt').textContent=`${lit} / ${n}`}
+  const bob=stopped?0:Math.sin(tt/1000*15);const pr=Math.min(1,camZ/Math.max(1,stopAt)),sway=Math.sin(tt/1000*1.4)*18*(1-pr*.5),sh=shakeT>0?(Math.random()-.5)*shakeT:0;shakeT=Math.max(0,shakeT-dt*.06);cam.style.transform=`translate(${bob*4+sway+sh}px,${Math.abs(bob)*10+sh*.7}px) rotate(${bob*.6+sway*.05}deg) scale(${1+pr*.14})`;
   d.querySelector('.a1').style.transform=`translateY(${stopped?140:40+bob*50}px) rotate(${-12+bob*10}deg)`;d.querySelector('.a2').style.transform=`translateY(${stopped?140:40-bob*50}px) rotate(${12+bob*10}deg)`;
-  draw();if(!stopped)requestAnimationFrame(step);else finish()}
- async function finish(){d.querySelector('.spl').style.opacity=0;await sleep(600);if(skip)return;await revealSeq()}
+  draw();if(!stopped||shakeT>0)requestAnimationFrame(step);else finish()}
+ async function finish(){stopT();d.querySelector('.spl').style.opacity=0;await sleep(600);if(skip)return;await revealSeq()}
  requestAnimationFrame(step);
  async function revealSeq(){for(let i=0;i<n;i++){if(skip)return;const x=res[i];
    if(x.r===3){d.style.visibility='hidden';const sk=await ssrReveal(x.id,x.nw);shown.add(i);d.style.visibility='';if(sk){skip=true;d.remove();forceNew().then(done);return}continue}
@@ -1554,6 +1555,13 @@ function hallRun(res){return new Promise(done=>{const n=res.length;let skip=fals
     d.appendChild(o);o.onclick=()=>{o.remove();r()}})}
   if(!skip){d.remove();done()}}
 })}
+function hallTension(){if(!AU.ctx)return()=>{};const c=AU.ctx,g=AU.g.battle,t0=c.currentTime;AU.cur='hall';
+ const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(180,t0);lp.frequency.linearRampToValueAtTime(1400,t0+4.5);
+ const vg=c.createGain();vg.gain.setValueAtTime(0,t0);vg.gain.linearRampToValueAtTime(.13,t0+1.2);lp.connect(vg);vg.connect(g);
+ const os=[55,55.6,82.4].map((f,i)=>{const o=c.createOscillator();o.type=i<2?'sawtooth':'triangle';o.frequency.setValueAtTime(f,t0);o.frequency.linearRampToValueAtTime(f*1.5,t0+5);o.connect(lp);o.start(t0);return o});
+ let beat=720,alive=true,stepT=0;const hb=()=>{if(!alive)return;const t=c.currentTime;note(62,t,.18,'sine',g,.55);note(52,t+.16,.2,'sine',g,.42);beat=Math.max(330,beat*.9);setTimeout(hb,beat)};hb();
+ const fs=setInterval(()=>{if(!alive)return;const t=c.currentTime;note(mf(stepT++%2?38:36),t,.05,'square',g,.1)},240);
+ return()=>{if(!alive)return;alive=false;clearInterval(fs);const t=c.currentTime;vg.gain.cancelScheduledValues(t);vg.gain.setValueAtTime(vg.gain.value,t);vg.gain.linearRampToValueAtTime(0,t+.4);os.forEach(o=>o.stop(t+.45));if(AU.cur==='hall')AU.cur=null}}
 function hallSfx(r){if(!AU.ctx)return;const t=AU.ctx.currentTime,g=AU.g.battle;const base={1:72,2:76,3:79}[r];note(mf(base),t,.15,'triangle',g,.22);if(r>1)note(mf(base+7),t+.07,.2,'triangle',g,.22);if(r===3)note(mf(base+12),t+.14,.35,'square',g,.25)}
 /* ===== ★5 등장 연출 ===== */
 const REV={jmsh:['…헐?! 나 뽑은 거야? 대박!!','무슨 장난이 나올지 모르는 패시브 서포터'],bksb:['…모자 아래를 들여다보지 마. 그냥 옆에 있어 줄게.','말없이 동료를 지키는 검은 그림자 서포터'],jrhj:['…이 금메달이 보이나? 전교 줄넘기 챔피언이다.','금메달을 든 디버퍼 · 각성하면 진짜 실력이 드러난다'],gseungbin:['…위를 봐. 아니, 더 위. 그래, 나야.','동료를 어깨에 태워 끝없이 궁을 돌리는 거인 유틸러'],suheon:['…콜록. 나 아직 퇴원 안 했거든? 건드리면 큰일 나.','아플수록 강해지는 파괴적 탱커'],woochan:['…어? 만원 주웠다. 오늘 운 좋네.','주운 돈만큼 패는 압도적 깡딜러'],buzzhj:['…머리 깎았다. 이제 아무도 안 쓰러지게 해줄게.','쓰러진 동료도 다시 일으키는 압도적 유틸러'],purewj:['…응? 나 불렀어? 다 같이 힘내자!','때 묻지 않은 무한 지원 유틸러'],hyunjun:['…발이 땅에 안 닿네. 같이 날아볼래?','딜까지 넣는 하늘의 미친 서포터'],seungbin:['Yo… 비트 깔아. 다 내 뒤로 숨어.','절대 쓰러지지 않는 힙합 탱커'],wonjun:['차렷! …너희, 기강이 많이 해이해졌구나.','정직함으로 무장한 압도적 딜러'],seungwoo:['…어딜 감히 넘보는 것이냐.','눈빛 하나로 전장을 얼려버리는 디버퍼'],
