@@ -1,0 +1,16 @@
+{
+ "name": "부산게이중 복수의 턴",
+ "short_name": "부산게이중",
+ "description": "턴제 복수 RPG",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#0b1b40",
+ "theme_color": "#0b1b40",
+ "icons": [
+  {"src": "icon-192.png","sizes": "192x192","type": "image/png","purpose": "any"},
+  {"src": "icon-512.png","sizes": "512x512","type": "image/png","purpose": "any maskable"}
+ ]
+}
