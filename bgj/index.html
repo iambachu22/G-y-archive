@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>부산게이중 복수의 턴</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Noto+Sans+KR:wght@500;700;900&family=Noto+Serif+KR:wght@400;700&family=Cinzel:wght@500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 블루 아카이브풍 학원 수집형 — 밝고 경쾌하지만 복수극 긴장감
    IDEA: G@Y Archive와 같은 하늘색 타이틀·남색 로비·파란 헤더 팝업의 1280x720 가로 게임 화면
@@ -69,20 +69,37 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--cyan);ou
 <div id="rot" hidden><div class="ph"></div><div style="font-size:22px">기기를 가로로 돌려서 플레이해 주세요</div><div style="opacity:.7;font-size:15px">이 게임은 가로 화면 기준이에요</div><button id="rotok">이대로 하기</button></div>
 
 <style>
-/* 타이틀 */
-.tt{position:absolute;inset:0;cursor:pointer}
+/* 타이틀 (우주 · 별빛 철도 무드) */
+.tt{position:absolute;inset:0;cursor:pointer;background:#05060f;overflow:hidden;color:#fff}
 .tt svg.bgs{position:absolute;inset:0}
-.logo{position:absolute;left:70px;top:50px;color:#fff}
-.logo .k{font-family:var(--fu);font-weight:900;font-size:104px;line-height:1;transform:skewX(-10deg);display:block;-webkit-text-stroke:3px #1e6fd0;text-shadow:5px 6px 0 #1e6fd0,0 10px 30px #0a3c8a66;letter-spacing:-2px}
-.logo .k b{color:var(--gold);-webkit-text-stroke:3px #c07a00;text-shadow:5px 6px 0 #c07a00}
-.logo .e{font-size:30px;letter-spacing:3px;margin:8px 0 0 12px;color:#e9f6ff;text-shadow:0 2px 0 #1e6fd0}
-.uid{position:absolute;right:28px;top:20px;text-align:right;color:var(--ink);font-weight:900;font-size:18px;line-height:1.35;text-shadow:0 1px 0 #fff}
-.tag{display:inline-block;margin-top:6px;background:var(--pink);color:#fff;padding:3px 14px;border-radius:5px;letter-spacing:3px;font-size:16px}
-.tap{position:absolute;left:0;right:0;bottom:72px;text-align:center;font-size:46px;color:#fff;letter-spacing:4px;text-shadow:0 3px 0 #2a78d8,0 0 18px #fff;animation:bl 1.6s infinite}
-@keyframes bl{50%{opacity:.35}}
-.copy{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-weight:900;font-size:16px;color:var(--ink)}
-.tbtn{position:absolute;left:34px;background:#fff;color:var(--ink);padding:8px 22px;border-radius:6px;font-size:20px;box-shadow:0 4px 0 #b9cde6}
-.hint{position:absolute;left:0;right:0;bottom:130px;text-align:center;color:#fff;font-weight:700;font-size:18px;text-shadow:0 1px 3px #0006}
+.tt .nb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;mix-blend-mode:screen;animation:nbm 16s ease-in-out infinite}
+@keyframes nbm{50%{transform:translate(30px,-20px) scale(1.08)}}
+.tt .tw{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}
+.tt .shoot{position:absolute;width:220px;height:2px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(-24deg);opacity:0;animation:sh 7s linear infinite}
+@keyframes sh{0%{opacity:0;translate:0 0}3%{opacity:1}12%{opacity:0;translate:-520px 230px}100%{opacity:0;translate:-520px 230px}}
+.tt .train{offset-path:path('M -80 640 C 300 560, 620 470, 900 380 S 1240 250, 1400 170');animation:trn 18s linear infinite;position:absolute;left:0;top:0;width:90px;height:14px}
+@keyframes trn{from{offset-distance:0%}to{offset-distance:100%}}
+.tt .train i{position:absolute;inset:0;border-radius:7px;background:linear-gradient(90deg,#ffe9b0,#fff);box-shadow:0 0 18px #ffd79a,0 0 40px #ffb84d}
+.tt .train i::after{content:'';position:absolute;right:100%;top:5px;width:240px;height:4px;background:linear-gradient(90deg,transparent,#ffd79a88)}
+.hlogo{position:absolute;left:96px;top:118px;animation:lgi 1.6s ease-out both}
+@keyframes lgi{from{opacity:0;transform:translateY(16px);filter:blur(6px)}}
+.hlogo .sm{font-family:'Cinzel','Noto Serif KR',serif;font-size:18px;letter-spacing:10px;color:#d9c48f;margin-left:6px}
+.hlogo .k{display:block;font-family:'Noto Serif KR',serif;font-weight:700;font-size:96px;letter-spacing:10px;line-height:1.15;background:linear-gradient(180deg,#fffaf0 20%,#e9d39a 70%,#b8954f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px #ffe2a055)}
+.hlogo .ln{height:1px;width:520px;margin:6px 0 10px;background:linear-gradient(90deg,#e9d39a,transparent)}
+.hlogo .sub{font-family:'Noto Serif KR',serif;font-size:24px;letter-spacing:14px;color:#f1e6c8}
+.hlogo .sub b{color:#fff;font-weight:700}
+.tstart{position:absolute;left:0;right:0;bottom:96px;text-align:center;font-family:'Noto Serif KR',serif;font-size:24px;letter-spacing:12px;color:#f3ead2;animation:bl 2.4s ease-in-out infinite;text-shadow:0 0 14px #ffe2a088}
+.tstart::before,.tstart::after{content:'';display:inline-block;width:90px;height:1px;background:linear-gradient(90deg,transparent,#e9d39a);vertical-align:middle;margin:0 22px}
+.tstart::after{background:linear-gradient(90deg,#e9d39a,transparent)}
+@keyframes bl{50%{opacity:.3}}
+.tico{position:absolute;right:26px;top:22px;display:flex;gap:14px}
+.tico button{width:54px;height:54px;border-radius:50%;border:1px solid #ffffff40;background:#ffffff12;color:#f3ead2;font-size:13px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;backdrop-filter:blur(4px)}
+.tico button svg{width:20px;height:20px}
+.tico button:hover{background:#ffffff26}
+.tinfo{position:absolute;left:26px;bottom:20px;font-size:13px;color:#ffffff99;letter-spacing:1px;line-height:1.6}
+.copy{position:absolute;right:26px;bottom:20px;font-size:13px;color:#ffffff80;letter-spacing:1px}
+.hint{position:absolute;left:0;right:0;bottom:62px;text-align:center;color:#ffffff70;font-size:14px;letter-spacing:2px}
+.uid,.tag,.tap,.tbtn,.logo{}
 </style>
 
 <style>
@@ -684,7 +701,7 @@ function mail(title,body,rw){S.mail.unshift({id:S.mid++,title,body,rw:rw||null,t
 /* ================= 오디오 ================= */
 const AU={ctx:null,g:{},cur:null,step:0,next:0,timer:null};
 const TR={
- title:{bpm:84,w:'triangle',bw:'sine',lead:[69,0,72,0,76,0,74,72,71,0,69,0,64,0,0,0,65,0,69,0,72,0,71,69,68,0,71,0,76,0,0,0],bass:[45,0,0,0,45,0,0,0,41,0,0,0,41,0,0,0,38,0,0,0,38,0,0,0,40,0,0,0,40,0,0,0]},
+ title:{bpm:66,w:'triangle',bw:'sine',lead:[76,0,0,79,0,0,83,0,0,81,0,0,79,0,0,0,74,0,0,76,0,0,79,0,0,78,0,0,76,0,0,0],bass:[52,0,0,0,0,0,0,0,48,0,0,0,0,0,0,0,50,0,0,0,0,0,0,0,47,0,0,0,0,0,0,0]},
  lobby:{bpm:112,w:'square',bw:'triangle',lead:[72,74,76,79,76,74,72,0,74,76,77,81,77,76,74,0,76,77,79,84,79,77,76,74,72,0,79,0,72,0,0,0],bass:[48,0,55,0,48,0,55,0,50,0,57,0,50,0,57,0,53,0,60,0,53,0,60,0,55,0,55,0,48,0,0,0]},
  battle:{bpm:150,w:'square',bw:'sawtooth',lead:[76,0,76,79,0,76,74,71,72,0,72,76,0,72,71,67,69,0,69,72,0,74,76,79,78,76,75,0,71,0,0,0],bass:[40,40,52,40,40,52,40,52,36,36,48,36,36,48,36,48,33,33,45,33,33,45,33,45,35,35,47,35,35,47,35,47]}
 };
@@ -729,15 +746,23 @@ const ICO={
 function cloud(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})" fill="#fff"><ellipse cx="0" cy="0" rx="70" ry="22"/><ellipse cx="-30" cy="-14" rx="34" ry="22"/><ellipse cx="22" cy="-20" rx="40" ry="28"/></g>`}
 function towers(x0,n,seed,col,win){let o='';let x=x0;for(let i=0;i<n;i++){const w=50+((seed*(i+3)*37)%40),h=120+((seed*(i+7)*53)%220);o+=`<rect x="${x}" y="${600-h}" width="${w}" height="${h}" fill="${col}"/>`;
  for(let yy=600-h+14;yy<590;yy+=22)for(let xx=x+8;xx<x+w-10;xx+=14)o+=`<rect x="${xx}" y="${yy}" width="7" height="11" fill="${win}"/>`;x+=w+6}return o}
-const TITLEBG=`<svg class="bgs" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ts" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa6ec"/><stop offset=".55" stop-color="#9dd3f7"/><stop offset="1" stop-color="#e6f5ff"/></linearGradient><radialGradient id="sun" cx=".82" cy=".08" r=".35"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb4ff"/><stop offset="1" stop-color="#bfe4ff"/></linearGradient></defs>
-<rect width="1280" height="720" fill="url(#ts)"/><rect width="1280" height="720" fill="url(#sun)"/>
-${cloud(250,210,1.2)}${cloud(620,90,.8)}${cloud(1150,140,1)}${cloud(860,250,.7)}<g fill="#fff" opacity=".6">${Array.from({length:30},(_,i)=>`<circle cx="${(i*197)%1280}" cy="${(i*71)%320}" r="${1+i%3}"/>`).join('')}</g>
-<g opacity=".55" fill="#d6ecff">${towers(820,9,7,'#d6ecff','#eef7ff')}</g>
-<g><rect x="1000" y="120" width="44" height="480" fill="#e8f4ff"/><path d="M1000 120L1022 40L1044 120Z" fill="#e8f4ff"/><rect x="1018" y="8" width="8" height="40" fill="#fff"/>${towers(880,8,3,'#cfe6fb','#9ccaf3')}</g>
-<g stroke="#ffffff" stroke-width="5" fill="none"><path d="M-20 540H760"/></g><g fill="#eaf6ff"><rect x="110" y="330" width="22" height="210"/><rect x="430" y="330" width="22" height="210"/></g>
-<g stroke="#ffffffcc" stroke-width="2.5" fill="none"><path d="M-20 520Q121 330 121 335Q280 520 441 335Q600 520 760 470"/>${Array.from({length:22},(_,i)=>{const x=i*36-10;const y=x<121?520-(x+20)*1.3:x<441?335+Math.sin((x-121)/320*Math.PI)*170:335+(x-441)*.6;return `<path d="M${x} ${Math.min(y,540)}V540"/>`}).join('')}</g>
-<rect y="560" width="1280" height="160" fill="url(#sea)"/><g stroke="#fff" stroke-width="3" opacity=".6">${Array.from({length:12},(_,i)=>`<path d="M${i*110+20} ${600+(i%3)*30}h50"/>`).join('')}</g>
-<rect y="640" width="1280" height="80" fill="#ffffffb0"/><path d="M0 640H1280" stroke="#fff" stroke-width="4"/></svg>`;
+const TITLEBG=(()=>{let st='';const R=(n)=>{let x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)};
+ for(let k=0;k<260;k++){const x=R(k)*1280,y=R(k+500)*720,r=R(k+900)*1.6+.3,o=.35+R(k+1300)*.65;st+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${o.toFixed(2)}" ${k%5===0?`class="tw" style="animation-delay:${(R(k+77)*3).toFixed(2)}s"`:''}/>`}
+ return `<svg class="bgs" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"><defs>
+ <radialGradient id="tsk" cx=".7" cy=".3" r=".9"><stop offset="0" stop-color="#1d1f4a"/><stop offset=".5" stop-color="#0b0c24"/><stop offset="1" stop-color="#03040b"/></radialGradient>
+ <radialGradient id="tpl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffe7b8"/><stop offset=".35" stop-color="#d88a5a"/><stop offset=".75" stop-color="#5a2f5e"/><stop offset="1" stop-color="#1a1030"/></radialGradient>
+ <radialGradient id="tgl" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#ffcf8a" stop-opacity=".45"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="trl" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffe2a0" stop-opacity="0"/><stop offset=".4" stop-color="#ffe2a0" stop-opacity=".9"/><stop offset="1" stop-color="#9fd0ff" stop-opacity=".15"/></linearGradient>
+ <clipPath id="tpc"><circle cx="1080" cy="560" r="250"/></clipPath></defs>
+ <rect width="1280" height="720" fill="url(#tsk)"/>${st}
+ <circle cx="1080" cy="560" r="330" fill="url(#tgl)"/><circle cx="1080" cy="560" r="250" fill="url(#tpl)"/>
+ <g clip-path="url(#tpc)" opacity=".16" fill="none" stroke="#2a1640" stroke-width="16">${[0,1,2,3,4,5].map(i=>`<path d="M820 ${430+i*45} Q1080 ${400+i*45} 1340 ${440+i*45}"/>`).join('')}</g>
+ <ellipse cx="1080" cy="560" rx="420" ry="70" fill="none" stroke="#ffe2a0" stroke-opacity=".5" stroke-width="3" transform="rotate(-14 1080 560)"/>
+ <ellipse cx="1080" cy="560" rx="470" ry="82" fill="none" stroke="#9fd0ff" stroke-opacity=".25" stroke-width="1.5" transform="rotate(-14 1080 560)"/>
+ <path d="M -80 640 C 300 560, 620 470, 900 380 S 1240 250, 1400 170" fill="none" stroke="url(#trl)" stroke-width="3"/>
+ <path d="M -80 652 C 300 572, 620 482, 900 392 S 1240 262, 1400 182" fill="none" stroke="url(#trl)" stroke-width="1.5" opacity=".6"/>
+ <g fill="#ffe2a0" opacity=".5">${Array.from({length:22},(_,i)=>{const t=i/21,x=-80+t*1480,y=646-t*470+Math.sin(t*3)*30;return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="1.8"/>`}).join('')}</g>
+ </svg>`})();
 function lobbyBG(){return `<svg class="bgs" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="lw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3f7a"/><stop offset="1" stop-color="#132c63"/></linearGradient><linearGradient id="ln" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1b40"/><stop offset="1" stop-color="#2a3f86"/></linearGradient></defs>
 <rect width="1280" height="720" fill="url(#lw)"/>
 <rect x="760" y="70" width="460" height="380" fill="url(#ln)" stroke="#2c4f93" stroke-width="10"/><circle cx="1130" cy="140" r="34" fill="#fff6c8"/><g opacity=".9">${towers(770,9,5,'#16306a','#ffd166')}</g>
@@ -806,14 +831,15 @@ function areaArt(n){
 /* ===== 타이틀 ===== */
 function showTitle(){where='title';music('title');
  scr().innerHTML=`<div class="tt" id="tt">${TITLEBG}
- <div class="logo"><span class="k">부산<b>게이</b>중</span><div class="e lg">BUSAN G@Y MIDDLE · 복수의 턴</div></div>
- <div class="uid">UID : ${esc(S.uid.replace(/(\d{2})(\d{3})(\d{3})/,'$1 $2 $3'))}<br>Ver : 2.0.0<br>Region : kr<br><span class="tag lg">TURN RPG</span></div>
- <div class="hint">화면을 한 번 터치하면 음악이 재생됩니다</div><div class="tap lg">TAP TO START</div>
- <button class="tbtn lg sk" style="bottom:104px" id="tn"><span>공지</span></button><button class="tbtn lg sk" style="bottom:52px" id="tm"><span>MENU</span></button>
- <button class="tbtn lg sk" style="left:auto;right:34px;bottom:52px" id="tmu"><span>${S.mute?'♪ OFF':'♪ ON'}</span></button>
- <div class="copy">© 2026 부산게이중. All Rights Reserved.</div></div>`;
+ <div class="nb" style="left:-120px;top:-80px;width:620px;height:420px;background:#5a3fd6"></div><div class="nb" style="left:420px;top:180px;width:520px;height:300px;background:#1e6fd0;animation-delay:-5s"></div><div class="nb" style="left:760px;top:-60px;width:460px;height:320px;background:#c04f8a;animation-delay:-9s"></div>
+ <div class="shoot" style="left:1100px;top:60px"></div><div class="shoot" style="left:880px;top:20px;animation-delay:3.5s"></div>
+ <div class="train"><i></i></div>
+ <div class="hlogo"><div class="sm">BUSAN G@Y MIDDLE</div><span class="k">부산게이중</span><div class="ln"></div><div class="sub">복수의 <b>턴</b></div></div>
+ <div class="tico"><button id="tn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10v4h4l6 5V5L7 10z"/></svg>공지</button><button id="tm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>설정</button><button id="tmu"><span style="font-size:20px">♪</span><span>${S.mute?'OFF':'ON'}</span></button></div>
+ <div class="hint">화면을 터치하면 음악이 재생됩니다</div><div class="tstart">터치하여 시작</div>
+ <div class="tinfo">UID ${esc(S.uid.replace(/(\d{2})(\d{3})(\d{3})/,'$1 $2 $3'))}<br>Ver 2.1.0 · KR</div><div class="copy">© 2026 부산게이중</div></div>`;
  $('#tn').onclick=e=>{e.stopPropagation();showNotice()};$('#tm').onclick=e=>{e.stopPropagation();showSettings()};
- $('#tmu').onclick=e=>{e.stopPropagation();S.mute=!S.mute;save();music('title');applyMute();$('#tmu').firstChild.textContent=S.mute?'♪ OFF':'♪ ON'};
+ $('#tmu').onclick=e=>{e.stopPropagation();S.mute=!S.mute;save();music('title');applyMute();$('#tmu').lastChild.textContent=S.mute?'OFF':'ON'};
  $('#tt').onclick=()=>{music('title');applyMute();if(!S.nick)askNick();else showLobby()}}
 function showNotice(){modal('공지',`<div class="col"><div class="card"><b>v2.0.0 업데이트</b><div class="mut">· 가로 화면 전용으로 전체 화면 개편<br>· 로비 / 임무 / 전투 / 모집 화면 디자인 변경<br>· 스토리 대화 삭제 — 스테이지 전투만 진행</div></div><div class="card"><b>부산게이중 입학 이벤트</b><div class="mut">우편함의 오픈 기념 선물과 쿠폰 코드 WELCOME 을 확인하세요.</div></div></div>`,'','s')}
 function askNick(){modal('선생님… 아니, 학생 등록',`<div class="col"><div style="font-weight:700">부산게이중에서 쓸 닉네임을 정해 주세요. (2~10자)</div><input id="nk" maxlength="10" placeholder="닉네임 입력" autocomplete="off"></div>`,`<button class="bb" id="nkok">결정</button>`,'s',1);
