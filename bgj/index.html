@@ -452,8 +452,8 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--cyan);ou
 .cpos{position:absolute;right:18px;top:16px;z-index:3;background:#10285acc;color:#fff;padding:2px 12px;border-radius:6px;font-size:18px}
 .hall{position:absolute;inset:0;z-index:690;overflow:hidden;background:#0b1630}
 .hall .cam{position:absolute;inset:-30px;transform-origin:50% 60%}
-.hall .cam canvas{position:absolute;left:30px;top:30px;width:1280px;height:720px}
-.hall .sils{position:absolute;left:30px;top:30px;width:1280px;height:720px}
+.hall .cam canvas{position:absolute;left:50%;margin-left:-640px;top:30px;width:1280px;height:720px;transform:scale(var(--hk,1))}
+.hall .sils{position:absolute;left:50%;margin-left:-640px;top:30px;width:1280px;height:720px;transform:scale(var(--hk,1))}
 .hall .hs{position:absolute;top:0;width:auto;height:auto}
 .hall .hs .sb{height:100%}
 .hall .hs .hst{top:-30px;font-size:22px}
@@ -503,7 +503,7 @@ const HOUR=36e5,DAY=864e5;
 
 /* ===== 화면 맞춤 (가로 1280x720) ===== */
 let rotOk=false;
-function fit(){const st=$('#stage');const vv=window.visualViewport;const W=vv?vv.width:innerWidth,H=vv?vv.height:innerHeight;const pad=matchMedia('(pointer:coarse)').matches?Math.round(H*.06):0;const s=Math.min(W/1280,(H-pad)/720);st.style.top=((H-pad)/2)+'px';st.style.transform=`translate(-50%,-50%) scale(${s})`;$('#rot').hidden=rotOk||!(innerHeight>innerWidth)}
+function fit(){const st=$('#stage');const vv=window.visualViewport;const W=vv?vv.width:innerWidth,H=vv?vv.height:innerHeight;const SW=Math.round(Math.max(1280,Math.min(1600,720*W/Math.max(1,H))));st.style.width=SW+'px';const s=Math.min(W/SW,H/720);st.style.top=(H/2)+'px';st.style.transform=`translate(-50%,-50%) scale(${s})`;$('#rot').hidden=rotOk||!(innerHeight>innerWidth)}
 addEventListener('resize',fit);if(/github\.io$/.test(location.hostname)){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l)}if(window.visualViewport)visualViewport.addEventListener('resize',fit);$('#rotok').onclick=()=>{rotOk=true;fit()};fit();
 
 /* ================= 속성 ================= */
@@ -1362,12 +1362,12 @@ function coach(steps){return new Promise(res=>{let i=0,tries=0,cur=null;const st
  const run=()=>{if(cur){cur.remove();cur=null}if(i>=steps.length){res();return}const p=steps[i];const el=p.sel?document.querySelector(p.sel):null;
   if(p.sel&&!el&&tries<15){tries++;setTimeout(run,200);return}tries=0;
   const d=document.createElement('div');d.id='coach';d.style.cssText='position:absolute;inset:0;z-index:9999;pointer-events:none';
-  const sr=stg.getBoundingClientRect(),sc=sr.width/1280;let Rr=null;
+  const SWd=stg.offsetWidth||1280,sr=stg.getBoundingClientRect(),sc=sr.width/SWd;let Rr=null;
   if(el){const r=el.getBoundingClientRect();if(r.width>0)Rr={x:(r.left-sr.left)/sc-6,y:(r.top-sr.top)/sc-6,w:r.width/sc+12,h:r.height/sc+12}}
   const dim='rgba(5,10,30,.62)',blk=(x,y,w,h,bg)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${Math.max(0,w)}px;height:${Math.max(0,h)}px;background:${bg};pointer-events:auto"></div>`;let h='';
-  if(Rr){h=blk(0,0,1280,Rr.y,dim)+blk(0,Rr.y+Rr.h,1280,720-(Rr.y+Rr.h),dim)+blk(0,Rr.y,Rr.x,Rr.h,dim)+blk(Rr.x+Rr.w,Rr.y,1280-(Rr.x+Rr.w),Rr.h,dim)+`<div style="position:absolute;left:${Rr.x}px;top:${Rr.y}px;width:${Rr.w}px;height:${Rr.h}px;border:3px solid #ffd166;border-radius:14px;animation:cpul 1s infinite;pointer-events:none"></div>`;if(!p.click)h+=blk(Rr.x,Rr.y,Rr.w,Rr.h,'transparent')}
-  else h=blk(0,0,1280,720,dim);
-  const by=Rr?(Rr.y+Rr.h+190<720?Rr.y+Rr.h+14:Math.max(10,Rr.y-196)):250,bx=Rr?Math.min(720,Math.max(20,Rr.x+Rr.w/2-270)):370;
+  if(Rr){h=blk(0,0,SWd,Rr.y,dim)+blk(0,Rr.y+Rr.h,SWd,720-(Rr.y+Rr.h),dim)+blk(0,Rr.y,Rr.x,Rr.h,dim)+blk(Rr.x+Rr.w,Rr.y,SWd-(Rr.x+Rr.w),Rr.h,dim)+`<div style="position:absolute;left:${Rr.x}px;top:${Rr.y}px;width:${Rr.w}px;height:${Rr.h}px;border:3px solid #ffd166;border-radius:14px;animation:cpul 1s infinite;pointer-events:none"></div>`;if(!p.click)h+=blk(Rr.x,Rr.y,Rr.w,Rr.h,'transparent')}
+  else h=blk(0,0,SWd,720,dim);
+  const by=Rr?(Rr.y+Rr.h+190<720?Rr.y+Rr.h+14:Math.max(10,Rr.y-196)):250,bx=Rr?Math.min(SWd-560,Math.max(20,Rr.x+Rr.w/2-270)):SWd/2-270;
   h+=`<div style="position:absolute;left:${bx}px;top:${by}px;width:540px;background:#fff;border-radius:18px;padding:14px 20px;box-shadow:0 10px 30px #0007;border:3px solid #3f8cff;color:#10285a;pointer-events:auto"><div style="font-weight:900;color:#3f8cff;font-size:14px">📘 초보자 가이드</div><div style="font-size:18px;font-weight:700;margin-top:6px;line-height:1.45">${p.t}</div>${p.click?'<div style="margin-top:8px;font-size:14px;color:#e0661a;font-weight:900">👆 빛나는 곳을 눌러 주세요</div>':'<div style="text-align:right;margin-top:8px"><button class="bb bp" id="cnext">다음 ▶</button></div>'}</div>`;
   d.innerHTML=h;stg.appendChild(d);cur=d;
   if(p.click&&el){let fin=false;const go=()=>{if(fin)return;fin=true;clearInterval(wt);if(cur){cur.remove();cur=null}i++;setTimeout(run,p.wait||500)};el.addEventListener('click',()=>{if(p.pre)p.pre();go()},{once:true,capture:true});const wt=setInterval(()=>{if(!document.body.contains(el)||(B&&B.auto&&B.cfg&&B.cfg.mode==='tut'))go()},400)}
@@ -1515,7 +1515,7 @@ function hallBG(w){return `<svg width="${w}" height="720" viewBox="0 0 ${w} 720"
  <g fill="#fff" opacity=".06">${Array.from({length:Math.ceil(w/320)},(_,i)=>`<polygon points="${i*320+60},0 ${i*320+200},0 ${i*320+260},720 ${i*320},720"/>`).join('')}</g></svg>`}
 function hallRun(res){return new Promise(done0=>{const n=res.length;let skip=false;const shown=new Set();const stopT=hallTension();let shakeT=0;const done=()=>{stopT();music('gacha');done0()};
  const forceNew=async()=>{for(let i=0;i<n;i++){const x=res[i];if(x.r===3&&x.nw&&!shown.has(i)){shown.add(i);await ssrReveal(x.id,x.nw)}}};
- const d=document.createElement('div');d.className='hall';$('#stage').appendChild(d);
+ const d=document.createElement('div');d.className='hall';d.style.setProperty('--hk',($('#stage').offsetWidth||1280)/1280);$('#stage').appendChild(d);
  const me=CH[S.prof.icon]||CH.hero,arm=me.lk.uni||'#1d2a44',skin=me.lk.sk||'#f2c9a0';
  d.innerHTML=`<div class="cam"><canvas width="1280" height="720"></canvas><div class="sils">${res.map((x,i)=>`<div class="hs" style="--c:${RCOL[x.r]}"><div class="aura"></div><div class="sb">${personSil(i)}</div><div class="hst">${'★'.repeat(x.r+2)}</div></div>`).join('')}</div></div>
  <div class="spl"></div><div class="arms"><div class="arm a1" style="--u:${arm};--k:${skin}"></div><div class="arm a2" style="--u:${arm};--k:${skin}"></div></div>
