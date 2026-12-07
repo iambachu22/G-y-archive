@@ -1015,12 +1015,12 @@ let stCh=1,stHard=false;
 function unlocked(ch,st,hard){if(hard&&!S.clear.n[`${ch}-${st}`])return false;const m=hard?S.clear.h:S.clear.n;if(st>1)return !!m[`${ch}-${st-1}`];if(ch>1){const p=CHAP[ch-2];return !!m[`${ch-1}-${p.c}`]}return true}
 const staCost=(boss,h)=>(boss?10:6)*(h?2:1);
 const stageRw=(boss,h)=>{const m=h?2:1;return boss?{gem:300*m,honey:5000*m}:{gem:100*m,honey:1000*m}};
-const STMUL={1:4,2:10,3:10,4:20,5:35};
-function stageEnemies(ch,st,hard){const gi=gIndex(ch,st),c=CHAP[ch-1],boss=st===c.c;const f=(1+.12*gi)*(hard?2.2:1)*(STMUL[ch]||1);
+const STMUL={1:1.2,2:2.3,3:2.6,4:2.1,5:2};
+function stageEnemies(ch,st,hard){const gi=gIndex(ch,st),c=CHAP[ch-1],boss=st===c.c;const f=(1+.12*gi)*(hard?1.2:1)*(STMUL[ch]||1);
  const list=[];if(boss){list.push(['s1',EL[gi%4]],[c.boss,EN[c.boss].el],['s3',EL[(gi+2)%4]])}else{const n=gi<2?2:gi<8?3:4;for(let k=0;k<n;k++)list.push([['s1','s2','s3'][(gi+k)%3],EL[(gi*3+k)%4]])}
  return list.map(([id,el])=>({id,el,f}))}
 const teamAvg=()=>{const t=S.team.filter(Boolean);return t.length?Math.round(t.reduce((a,id)=>a+S.owned[id].lv,0)/t.length):1};
-const recLv=(ch,s,h)=>Math.max(1,Math.min(80,Math.round(1+((STMUL[ch]||1)*(1+.12*gIndex(ch,s))*(h?2.2:1)/3-1)/.05)));
+const recLv=(ch,s,h)=>Math.max(1,Math.min(80,Math.round(6*(STMUL[ch]||1)*(1+.12*gIndex(ch,s))*(h?1.2:1))));
 function showStory(){where='story';const c=CHAP[stCh-1];const cl=stHard?S.clear.h:S.clear.n;let got=0;for(let s=1;s<=c.c;s++)if(cl[`${c.n}-${s}`])got++;const bd=EN[c.boss];const av=teamAvg();
  page('임무',`<div class="body"><div class="mis">
  <div class="area"><div class="ah"><div class="an">Area<b>${c.n}</b></div><div style="flex:1"><b style="font-size:26px">제 ${c.n}챕터 · ${esc(c.t)}</b><div class="mut">${['선도부의 비밀을 쫓아','학생회 장부를 노려라','교감의 지하실로','교장실의 문을 열어라','부모님의 원수를 찾아서'][c.n-1]}</div></div>${stHard?'<span class="hdt lg">HARD</span>':''}</div>
