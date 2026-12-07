@@ -1468,18 +1468,21 @@ function pushRank(d,rnd,P){d=Math.round(d||0);if(d<=(S.rkB||0))return;const t=(P
  S.rkPend={nick:S.nick,best:d,round:rnd||0,bh:Math.round((top&&top.bh)||0),bhn:top?top.name:'',bhs:top?(top.bhs||''):'',team:t.map(u=>u.id),dev:!!(isOwner||S.dev),upd:now()};S.rkB=d;save();syncRank()}
 async function syncRank(){if(!S.rkPend&&(S.inf.best||0)>(S.rkB||0)){S.rkPend={nick:S.nick,best:Math.round(S.inf.best),round:0,bh:0,bhn:'',bhs:'',team:[],dev:!!(isOwner||S.dev),upd:now()};S.rkB=S.inf.best;save()}
  const doc=S.rkPend;if(!doc||!DB||!uid)return;try{doc.nick=S.nick;await DB.doc('ranks/'+uid).set(doc);S.rkPend=null;save()}catch(e){}}
-function showRank(){modal('🏆 무한 모드 랭킹',`<div id="rkb" class="mut" style="padding:30px;text-align:center;font-weight:800">랭킹 불러오는 중...</div>`,null,'w');
+function showRank(){modal('🏆 무한 모드 랭킹',`<div class="mut" style="margin-bottom:6px;font-weight:700">🏆 매일 랭킹 1위에게 💎 300 (우편함) · 개발자 기록은 0위로 표시되고 순위에서 제외돼요</div><div id="rkb" class="mut" style="padding:30px;text-align:center;font-weight:800">랭킹 불러오는 중...</div>`,null,'w');
  if(!DB){$('#rkb').textContent='지금 이 화면에서는 랭킹 서버에 연결할 수 없어요. (로그인이 필요해요)';return}
  let done=false,un=null;const tm=setTimeout(()=>{if(!done&&$('#rkb'))$('#rkb').textContent='랭킹을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'},10000);
  syncRank().then(()=>{un=DB.collection('ranks').onSnapshot(q=>{if(!$('#rkb')){try{un&&un()}catch(e){}return}done=true;clearTimeout(tm);drawRank(q.docs.map(x=>({id:x.id,...x.data()})))},()=>{clearTimeout(tm);if($('#rkb')&&!done)$('#rkb').textContent='랭킹 서버에 연결하지 못했어요.'});onClose(()=>{try{un&&un()}catch(e){}})})}
+function rk1Check(){if(!DB||!uid||S.rk1Day===today())return;let un=null,last=null;try{un=DB.collection('ranks').onSnapshot(q=>{last=q.docs.map(x=>({id:x.id,...x.data()}))},()=>{})}catch(e){return}
+ setTimeout(()=>{try{un&&un()}catch(e){}if(!last||S.rk1Day===today())return;const O=last.filter(r=>r&&!r.dev&&typeof r.best==='number'&&r.best>0).sort((a,b)=>b.best-a.best);if(O[0]&&O[0].id===uid){S.rk1Day=today();mail('🏆 무한 모드 랭킹 1위 보상','무한 모드 랭킹 1위를 지키고 있어요! 오늘의 1위 보상이에요.',{gem:300});save();toast('🏆 랭킹 1위 보상 💎300이 우편함에 도착했어요')}},4000)}
 function drawRank(L){const el=$('#rkb');if(!el)return;L=L.filter(r=>r&&typeof r.best==='number'&&r.best>0).sort((a,b)=>b.best-a.best).slice(0,50);
  if(!L.length){el.textContent='아직 랭킹 기록이 없어요. 무한 모드에 도전해 보세요!';return}
  const md=i=>i<3?['🥇','🥈','🥉'][i]:(i+1);
  el.className='';el.style.cssText='text-align:left;padding:0';
- el.innerHTML=L.map((r,i)=>{const me=r.id===uid;const tm=Array.isArray(r.team)?r.team.slice(0,5):[];
-  return `<div style="display:flex;gap:14px;align-items:center;padding:12px 14px;margin:6px 0;border-radius:14px;background:${me?'#fff4d6':i<3?'#f3f7ff':'#fff'};border:2px solid ${me?'#ffb800':i<3?'#cfe0ff':'#e6ecf5'}">
-  <div style="width:46px;text-align:center;font-size:${i<3?30:22}px;font-weight:900;color:#2a3a5a">${md(i)}</div>
-  <div style="flex:1;min-width:0"><div style="font-weight:900;font-size:18px">${esc(String(r.nick||'???').slice(0,12))}${me?' <span style="color:#e08a00">(나)</span>':''}${r.dev?' <span style="font-size:12px;background:#2a3a5a;color:#fff;border-radius:6px;padding:1px 6px">개발자</span>':''}</div>
+ const D=L.filter(r=>r.dev),O=L.filter(r=>!r.dev);L=D.concat(O);
+ el.innerHTML=L.map(r=>{const i=r.dev?-1:O.indexOf(r);const me=r.id===uid;const tm=Array.isArray(r.team)?r.team.slice(0,5):[];
+  return `<div style="display:flex;gap:14px;align-items:center;padding:12px 14px;margin:6px 0;border-radius:14px;background:${i<0?'#efe8ff':me?'#fff4d6':i<3?'#f3f7ff':'#fff'};border:2px solid ${i<0?'#a46cff':me?'#ffb800':i<3?'#cfe0ff':'#e6ecf5'}">
+  <div style="width:46px;text-align:center;font-size:${i<3?30:22}px;font-weight:900;color:#2a3a5a">${i<0?'<span style="font-size:20px;color:#7a3de0">0위</span>':md(i)}</div>
+  <div style="flex:1;min-width:0"><div style="font-weight:900;font-size:18px">${esc(String(r.nick||'???').slice(0,12))}${me?' <span style="color:#e08a00">(나)</span>':''}${r.dev?' <span style="font-size:12px;background:#2a3a5a;color:#fff;border-radius:6px;padding:1px 6px">개발자</span>':''}${i===0?' <span style="font-size:12px;background:#3f8cff;color:#fff;border-radius:6px;padding:1px 6px">💎 매일 300</span>':''}</div>
    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px">${tm.length?tm.map(id=>`<span style="font-size:12px;font-weight:800;padding:2px 8px;border-radius:8px;background:#eef2fa;color:#34476b">${esc(CH[id]?CH[id].name:'?')}</span>`).join(''):'<span class="mut" style="font-size:12px">조합 기록 없음</span>'}</div></div>
   <div style="text-align:right;min-width:230px"><div style="font-size:22px;font-weight:900;color:#6a3de0;font-style:italic">${fmt(r.best)}</div>
    <div class="mut" style="font-size:12px">${r.round?fmt(r.round)+'라운드 · ':''}최고 딜</div>
@@ -1706,11 +1709,11 @@ const FDB={doc:p=>({get:async()=>{const d=await fsReq('GET',p);return d?{exists:
   delete:()=>fsReq('DELETE',p)}),
  collection:p=>({onSnapshot:(next)=>{const run=async()=>{try{const d=await fsReq('GET',p,null,'pageSize=300');next({docs:((d&&d.documents)||[]).map(x=>({id:x.name.split('/').pop(),data:()=>dj(x)}))})}catch(e){}};run();const t=setInterval(run,30000);return()=>clearInterval(t)}})};
 async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function initApp(){try{const c=await (await fetch('https://iambachu22.github.io/G-y-archive/fb.json?t='+now(),{cache:'no-store'})).json();FB.cfg=c;await fbAuth();DB=FDB;uid=FB.uid;isOwner=!!S.devOK;setTimeout(syncRank,1500);
+async function initApp(){try{const c=await (await fetch('https://iambachu22.github.io/G-y-archive/fb.json?t='+now(),{cache:'no-store'})).json();FB.cfg=c;await fbAuth();DB=FDB;uid=FB.uid;isOwner=!!S.devOK;setTimeout(syncRank,1500);setTimeout(rk1Check,5000);
  if(isOwner)DB.collection('inquiries').onSnapshot(q=>{inbox=q.docs.map(d=>({id:d.id,...d.data()}));if(where==='lobby'&&!B&&!$('#modal').classList.contains('on'))showLobby()});
  if(where==='lobby'&&!B&&!$('#modal').classList.contains('on'))showLobby();checkReplies();setInterval(checkReplies,60000)}catch(e){const m=$('#iqm');if(m)m.textContent='서버에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.'}}
 async function initServer(){if(APP){initApp();return}try{for(let i=0;i<30&&!(window.claude&&window.claude.use);i++)await sleep(200);if(!window.claude||!window.claude.use){const m=$('#iqm');if(m)m.textContent='지금 이 화면에서는 서버에 연결할 수 없어요.';return}USER=await window.claude.use('user');DB=await window.claude.use('db');
- if(USER){try{uid=await USER.id()}catch(e){}try{isOwner=!!(await USER.isOwner())}catch(e){}}setTimeout(syncRank,1500);
+ if(USER){try{uid=await USER.id()}catch(e){}try{isOwner=!!(await USER.isOwner())}catch(e){}}setTimeout(syncRank,1500);setTimeout(rk1Check,5000);
  if(DB&&isOwner){DB.collection('inquiries').onSnapshot(q=>{inbox=q.docs.map(d=>({id:d.id,...d.data()}));if(where==='lobby'&&!B&&!$('#modal').classList.contains('on'))showLobby();else if($('#modal').innerHTML.includes('개발자 전용')&&document.activeElement.tagName!=='INPUT')showInbox()},()=>{})}
  if(where==='lobby'&&!B&&!$('#modal').classList.contains('on'))showLobby();checkReplies();setInterval(checkReplies,60000)}catch(e){}}
 
